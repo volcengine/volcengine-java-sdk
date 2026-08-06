@@ -379,7 +379,7 @@ public class SampleCode {
 
 - `AK` / 空值
 - `StsToken`
-- `RamRoleArn`（委托给 `StsAssumeRoleProvider`）
+- `iamrole`（委托给 `StsAssumeRoleProvider`）
   - 必填：`access-key`、`secret-key`、`role-name`、`account-id`
   - 可选：`session-token` —— 当源 `access-key` / `secret-key` 本身是 STS 临时凭证（比如 SSO/OIDC 下发的），这个 token 会带到链式 AssumeRole 请求的 `X-Security-Token` header。
 - `OIDC`（委托给 `OidcCredentialProvider`）

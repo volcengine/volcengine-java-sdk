@@ -278,7 +278,8 @@ public class CLIConfigCredentialProvider implements Provider {
                 return new StaticCredentialProvider(
                         new CredentialValue(ak, sk, sessionToken, PROVIDER_NAME), 0);
             }
-            case "ramrolearn": {
+            case "ramrolearn":
+            case "iamrole": {
                 String ak = getStringValue(profileData, "access-key");
                 String sk = getStringValue(profileData, "secret-key");
                 String sourceSessionToken = getStringValue(profileData, "session-token");
@@ -286,10 +287,10 @@ public class CLIConfigCredentialProvider implements Provider {
                 String accountId = getStringValue(profileData, "account-id");
 
                 if (isNullOrEmpty(ak) || isNullOrEmpty(sk)) {
-                    throw new ApiException(PROVIDER_NAME + ": access-key and secret-key are required for RamRoleArn mode in profile '" + profile + "'");
+                    throw new ApiException(PROVIDER_NAME + ": access-key and secret-key are required for iamrole mode in profile '" + profile + "'");
                 }
                 if (isNullOrEmpty(roleName) || isNullOrEmpty(accountId)) {
-                    throw new ApiException(PROVIDER_NAME + ": role-name and account-id are required for RamRoleArn mode in profile '" + profile + "'");
+                    throw new ApiException(PROVIDER_NAME + ": role-name and account-id are required for iamrole mode in profile '" + profile + "'");
                 }
 
                 Provider d = new StsAssumeRoleProvider(ak, sk,
