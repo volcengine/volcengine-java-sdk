@@ -62,6 +62,7 @@ setx VOLCENGINE_SESSION_TOKEN yourSessionToken /M
 | `SamlCredentialProvider` | STS AssumeRoleWithSAML | 是 | SAML 联邦身份 |
 | `EnvironmentVariableCredentialProvider` | 从环境变量读取 AK/SK(/Token) | 否 | CI/CD、容器注入 |
 | `CLIConfigCredentialProvider` | 读取 `$HOME/.volcengine/config.json` | 取决于 mode | 复用 CLI 配置和登录态 |
+| `CLIOrDefaultCredentialProvider` | 按 `ve` CLI 规则选择 profile，未选中时使用默认凭证链 | 取决于选择结果 | 需要与 `ve` 一致选择凭证的工具 |
 | `EcsRoleCredentialProvider` | 从 ECS IMDS 获取凭证 | 是 | ECS 实例角色 |
 | `DefaultCredentialProvider` | 默认凭证链包装 | 取决于代理 Provider | 业务代码不写 AK/SK |
 
@@ -80,6 +81,8 @@ setx VOLCENGINE_SESSION_TOKEN yourSessionToken /M
 - CLI 配置：
   - `VOLCENGINE_CLI_CONFIG_FILE`
   - `VOLCENGINE_PROFILE`
+  - `VOLCSTACK_PROFILE`（`VOLCENGINE_PROFILE` 的后备，仅 `CLIOrDefaultCredentialProvider` 使用）
+  - `VOLCENGINE_DISABLE_DEFAULT_CREDENTIALS`（仅 `CLIOrDefaultCredentialProvider` 使用）
 - ECS 元数据：
   - `VOLCENGINE_ECS_METADATA`
   - `VOLCENGINE_ECS_METADATA_DISABLED`
@@ -381,8 +384,8 @@ public class SampleCode {
   - 可选：`session-token` —— 当源 `access-key` / `secret-key` 本身是 STS 临时凭证（比如 SSO/OIDC 下发的），这个 token 会带到链式 AssumeRole 请求的 `X-Security-Token` header。
 - `OIDC`（委托给 `OidcCredentialProvider`）
 - `EcsRole`（委托给 `EcsRoleCredentialProvider`）
-- `SSO`（从 CLI sso 缓存读取 STS 凭证；SDK 自动在内存中刷新 access token，永不写入缓存文件）
-- `console-login`（从 CLI console-login 缓存读取 STS 凭证；SDK 通过 OAuth `refresh_token` 在内存中自动刷新，永不写入缓存文件）
+- `SSO`（从 CLI sso 缓存读取 STS 凭证；SDK 默认在内存中刷新 access token；`refreshCliCredentials` 可刷新并写回缓存）
+- `console-login`（从 CLI console-login 缓存读取 STS 凭证；SDK 默认通过 OAuth `refresh_token` 在内存中刷新；`refreshCliCredentials` 可刷新并写回缓存）
 
 > mode 不区分大小写。
 
@@ -408,27 +411,113 @@ public class SampleCode {
 
 #### 运行时刷新行为（sso / console-login）
 
-`sso` 与 `console-login` 模式下，SDK 自管理刷新，且**永不写入任何本地文件**：
+`sso` 与 `console-login` 模式下，SDK 提供两种刷新方式：
 
-- **配置响应式刷新**：每次凭证过期时，SDK 重新读取 `config.json` 并重建凭证
-  代理，使 profile、mode 或 AK 的变更在下次刷新时自动生效。在单次过期周期内，
-  代理会在内存中维护 token cache 的快照；周期结束、代理重建后，该快照将被丢弃。
-- **只读磁盘**：每次凭证刷新时都会读取 `config.json`、
-  `~/.volcengine/sso/cache/*.json` 与 `~/.volcengine/login/cache/*.json`；当
-  OAuth 服务端拒绝 refresh token 时，各模式还会再读一次磁盘执行 fallback（见
-  下文）。SDK 永不写入。
-- **内存刷新**：缓存的 `access_token` 进入到期窗口（60 秒）后，SDK 用内存中
-  的 `refresh_token` 调 OAuth `/token` 端点续期，仅更新内存状态。SSO 模式还
-  会接着调 Portal `GetRoleCredentials` 拿 STS 三元组。
-- **invalid_grant fallback**（`sso` 与 `console-login` 均适用）：当 OAuth
-  服务端拒绝 refresh token 时，SDK 重新读取一次磁盘 cache。若磁盘上的
-  `refresh_token` 与内存不同（说明 `ve login` / `ve sso login` 在期间更新过），
-  则用磁盘 RT 再尝试一次刷新；否则报错并提示用户重跑 `ve login`
-  （console-login）或 `ve sso login`（SSO）。
-- **refresh_token 过期**：当内存与磁盘上的 refresh_token 都被服务端拒绝时，
-  SDK 抛出明确错误，提示用户重跑 `ve login`（console-login）或 `ve sso login`
-  （SSO）。
-- **并发**：每进程加锁，保证多个调用方共享单次 in-flight refresh。
+- **默认（`CLIConfigCredentialProvider` / 默认凭证链）：只在内存中刷新**。
+  每次凭证过期时，SDK 重新读取 `config.json` 并重建凭证代理，使 profile、mode
+  或 AK 的变更在下次刷新时自动生效；同时重新读取 `~/.volcengine/login/cache/*.json`
+  （console-login）或 `~/.volcengine/sso/cache/*.json`（SSO）。缓存中的
+  `access_token` 尚未进入到期窗口（60 秒）时直接使用，否则用缓存中的
+  `refresh_token` 调 OAuth `/token` 续期，结果只保存在内存中，不写任何文件、
+  不创建锁文件。SSO 模式续期后再调 Portal `GetRoleCredentials` 获取 STS 三元组。
+- **主动刷新（`CLIConfigCredentialProvider.refreshCliCredentials`）：刷新并写回缓存**。
+  适用于接入 CLI 凭证的命令行工具：在每次命令开始时调用，`access_token` 过期时
+  续期并写回缓存，后续进程（包括默认方式）直接复用，不必每次都刷新。返回值
+  `CLIRefreshResult` 包含凭证（`getValue()`）以及 `isRefreshed()`、`isPersisted()`、
+  `getPersistError()`。其他 mode 不涉及 token 缓存，直接返回凭证。
+
+主动刷新遵循 ve 与各语言 SDK 共用的共享缓存协议（实现见
+[`CLITokenCacheStore.java`](https://github.com/volcengine/volcengine-java-sdk/blob/master/volcengine-java-sdk-core/src/main/java/com/volcengine/auth/CLITokenCacheStore.java)）：
+
+- 刷新 OAuth token 不加锁；写回时持有 `<缓存文件>.lock`（以 CREATE_NEW 原子创建）。
+  锁已存在时跳过写回；锁文件超过 10 秒（按修改时间）视为残留，删除后再试一次。
+  持锁后重读缓存。最终 rename 前再次确认锁仍属于自己、缓存与持锁时重读的内容逐字节
+  一致；期间若执行了 `ve login` / `ve logout`，则跳过写回（凭证照常返回）。这只能缩小、
+  不能完全消除与 login/logout 并发时的窗口：极端时序下，logout 后缓存可能被写回
+  一次，或一次新的 login 被覆盖；重新执行 `ve logout` / `ve login` 即可。
+- 缓存已被删除（`ve logout` / `ve sso logout`）则不重建；缓存已被其他进程更新
+  则放弃写回。这两种情况以及其他进程正在写回时，`isPersisted()` 为 `false`，
+  `getPersistError()` 为 `null`。
+- 写回以磁盘上的最新内容为基底，只覆盖本次更新的字段，原样保留其他字段（包括
+  大整数），并通过同目录临时文件 + 原子 rename 整文件替换（权限 0600），多个进程
+  并发写入时文件始终完整，最后一次替换生效。
+- 目录不可写、磁盘已满等写回失败时，`getPersistError()` 给出原因；返回的凭证
+  仍然可用，缓存文件保持原样，下一个进程会重新刷新。
+- 需要长期复用同一凭证对象（如长时间运行的进程）时，可使用
+  `CLIConfigCredentialProvider.createPersistent(profileName, configPath)`（同样用
+  `CredentialProvider` 包装），首次获取与后续到期续期都会写回缓存；最近一次写回
+  失败的原因可通过 `getLastPersistError()` 获取。
+- 写入或删除缓存的登录 / 登出类工具可使用 `CLITokenCacheStore.saveTokenCacheFile` /
+  `removeTokenCacheFile`：先删除锁文件，再原子写入或删除缓存，不等待锁。
+- SDK 不写 `config.json`；SSO 的角色 STS 只保存在内存中。
+
+两种方式的共同行为：
+
+- **登出**：缓存被删除后，SDK 不会再用内存中的 `refresh_token` 续期，下次刷新时
+  报错并提示重跑 `ve login`（console-login）或 `ve sso login`（SSO）；已经取得的
+  STS 在到期前仍可使用。
+- **refresh_token 失效**：服务端拒绝 `refresh_token` 时，SDK 报错并提示重跑
+  `ve login`（console-login）或 `ve sso login`（SSO）。
+- **并发**：进程内由 `CredentialProvider` 的读写锁串行化刷新。
+
+```java
+import com.volcengine.auth.CLIConfigCredentialProvider;
+import com.volcengine.auth.CLIRefreshResult;
+
+CLIRefreshResult result = CLIConfigCredentialProvider.refreshCliCredentials(null, null); // 默认配置文件；profile 依次取 VOLCENGINE_PROFILE > current > "default"
+if (result.getPersistError() != null) {
+    // 凭证可用，只是未能写回缓存
+}
+System.out.println(result.getValue().getAk());
+```
+
+### CLI 优先、默认凭证链兜底的 Provider
+
+`CLIOrDefaultCredentialProvider` 按 `ve` CLI 调用 API 时的规则选择凭证：选中了
+CLI profile 时使用该 profile，否则使用默认凭证链。适用于需要与 `ve` 保持一致
+凭证选择行为的工具。
+
+选择在构造时一次性完成：
+
+1. 配置文件：构造参数 `configPath` > `VOLCENGINE_CLI_CONFIG_FILE` >
+   `$HOME/.volcengine/config.json`（与 `CLIConfigCredentialProvider` 相同）。文件不存在
+   视为没有配置；文件无法读取、不是合法 JSON，或 `current` / `profiles` 的 JSON
+   类型不正确时，同样视为没有配置（CLI 也会忽略无法解析的配置文件）。
+2. 显式 `profileName`（去除首尾空白后非空）：该 profile 必须存在于配置文件中，
+   否则构造时抛出 `ApiException`，消息为 `profile '<name>' not found in config file.`；
+   来源为 `explicit`。
+3. 否则 profile 名依次取配置文件的 `current`、`VOLCENGINE_PROFILE`、`VOLCSTACK_PROFILE`
+   （`current` 优先于环境变量）。该 profile 存在时使用它（来源为 `current`、
+   `env:VOLCENGINE_PROFILE` 或 `env:VOLCSTACK_PROFILE`）；不存在时使用默认凭证链，不报错。
+4. 选中的 profile 由 `CLIConfigCredentialProvider` 解析，并显式传入 profile 名，
+   因此 `VOLCENGINE_ACCESS_KEY` / `VOLCENGINE_SECRET_KEY` 等环境变量凭证不会覆盖它。
+5. 未选中 profile 时：`VOLCENGINE_DISABLE_DEFAULT_CREDENTIALS` 恰好为 `true` 则构造时
+   抛出 `ApiException`；否则使用 `DefaultCredentialProvider`（来源为
+   `default-chain`），其中的 `CLIConfigCredentialProvider` 一步仍按上文的 profile
+   优先级解析。
+
+可通过 `getProfileName()`（使用默认凭证链时为 `null`）、`getSource()` 和
+`usesDefaultChain()` 查看选择结果。刷新只在内存中进行，不写任何文件；如需将
+sso / console-login 刷新后的 token 写回缓存，请使用
+`CLIConfigCredentialProvider.refreshCliCredentials`。
+
+```java
+import com.volcengine.ApiClient;
+import com.volcengine.auth.CLIOrDefaultCredentialProvider;
+import com.volcengine.auth.CredentialProvider;
+
+public class SampleCode {
+    public static void main(String[] args) throws Exception {
+        // null：不指定 profile；null：使用默认配置文件
+        CLIOrDefaultCredentialProvider provider = new CLIOrDefaultCredentialProvider(null, null);
+        System.out.println(provider.getSource() + " " + provider.getProfileName());
+
+        ApiClient apiClient = new ApiClient()
+            .setCredentialProvider(new CredentialProvider(provider))
+            .setRegion("cn-beijing");
+    }
+}
+```
 
 ### ECS Role 凭证 Provider
 

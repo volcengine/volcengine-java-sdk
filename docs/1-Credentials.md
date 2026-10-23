@@ -62,6 +62,7 @@ setx VOLCENGINE_SESSION_TOKEN yourSessionToken /M
 | `SamlCredentialProvider` | STS AssumeRoleWithSAML | Yes | SAML federation |
 | `EnvironmentVariableCredentialProvider` | Read AK/SK(/Token) from env | No | CI/CD and container env injection |
 | `CLIConfigCredentialProvider` | Read from `$HOME/.volcengine/config.json` | Depends on mode | Reuse CLI profile and login state |
+| `CLIOrDefaultCredentialProvider` | CLI profile selected like the `ve` CLI, else the default chain | Depends on selection | Tools that pick credentials like `ve` |
 | `EcsRoleCredentialProvider` | Read from ECS IMDS | Yes | ECS instance role credentials |
 | `DefaultCredentialProvider` | Default chain wrapper | Depends on delegated provider | No AK/SK in application code |
 
@@ -80,6 +81,8 @@ setx VOLCENGINE_SESSION_TOKEN yourSessionToken /M
 - CLI config:
   - `VOLCENGINE_CLI_CONFIG_FILE`
   - `VOLCENGINE_PROFILE`
+  - `VOLCSTACK_PROFILE` (fallback of `VOLCENGINE_PROFILE`, used by `CLIOrDefaultCredentialProvider`)
+  - `VOLCENGINE_DISABLE_DEFAULT_CREDENTIALS` (`CLIOrDefaultCredentialProvider` only)
 - ECS metadata:
   - `VOLCENGINE_ECS_METADATA`
   - `VOLCENGINE_ECS_METADATA_DISABLED`
@@ -378,8 +381,8 @@ Supported profile `mode`:
   - Optional: `session-token` — when the source `access-key` / `secret-key` are themselves STS temporaries (e.g. issued by SSO/OIDC), this token is forwarded to the chained AssumeRole call as `X-Security-Token`.
 - `OIDC` (delegates to `OidcCredentialProvider`)
 - `EcsRole` (delegates to `EcsRoleCredentialProvider`)
-- `SSO` (reads STS credentials from the CLI sso cache; SDK refreshes access token in-memory and never writes the cache file)
-- `console-login` (reads STS credentials from the CLI console-login cache; SDK refreshes via OAuth `refresh_token` in-memory and never writes the cache file)
+- `SSO` (reads STS credentials from the CLI sso cache; SDK refreshes the access token in memory by default; `refreshCliCredentials` refreshes and writes back to the cache)
+- `console-login` (reads STS credentials from the CLI console-login cache; SDK refreshes via OAuth `refresh_token` in memory by default; `refreshCliCredentials` refreshes and writes back to the cache)
 
 > Mode matching is case-insensitive.
 
@@ -405,35 +408,139 @@ public class SampleCode {
 
 #### Runtime Refresh Behavior (sso / console-login)
 
-For `sso` and `console-login` modes the SDK owns refresh in-memory and
-never writes any local file. Key invariants:
+For `sso` and `console-login` modes the SDK offers two ways to refresh:
 
-- **Config-responsive refresh**: on each credential expiry the SDK re-reads
-  `config.json` and rebuilds the credential delegate, so any profile, mode,
-  or AK change is picked up automatically at the next refresh boundary. Within
-  a single expiry cycle the delegate keeps an in-memory snapshot of the token
-  cache; that snapshot is discarded when the cycle ends and the delegate is
-  rebuilt.
-- **Read-only on disk**: `config.json`, `~/.volcengine/sso/cache/*.json` and
-  `~/.volcengine/login/cache/*.json` are read on each credential refresh and
-  once more per mode if the OAuth server rejects the in-memory refresh token
-  (the invalid-grant fallback described below). They are never written by the
-  SDK.
-- **In-memory refresh**: when the cached `access_token` is past its expiry
-  buffer (60 seconds), the SDK exchanges the cached `refresh_token` at the
-  OAuth `/token` endpoint and updates its in-memory state. SSO then calls
-  the Portal `GetRoleCredentials` API for the STS triple.
-- **Invalid-grant fallback** (both `sso` and `console-login`): when the OAuth
-  server rejects the refresh token, the SDK re-reads the cache file from disk
-  once. If the disk `refresh_token` differs from the in-memory one (i.e.
-  `ve login` / `ve sso login` rotated it under the SDK), the SDK retries with
-  the disk RT; otherwise it reports an actionable error pointing at
+- **Default (`CLIConfigCredentialProvider` / default credential chain):
+  in-memory refresh only.** On each credential expiry the SDK re-reads
+  `config.json` and rebuilds the credential delegate, so profile, mode or AK
+  changes are picked up at the next refresh boundary; it also re-reads
+  `~/.volcengine/login/cache/*.json` (console-login) or
+  `~/.volcengine/sso/cache/*.json` (SSO). If the cached `access_token` is not
+  within its expiry buffer (60 seconds) it is used as is; otherwise the SDK
+  exchanges the cached `refresh_token` at the OAuth `/token` endpoint and keeps
+  the result in memory without writing any file or creating a lock file. SSO
+  then calls the Portal `GetRoleCredentials` API for the STS triple.
+- **Explicit refresh (`CLIConfigCredentialProvider.refreshCliCredentials`):
+  refresh and write back.** Intended for command-line tools that reuse CLI
+  credentials: call it at the start of each command. When the `access_token`
+  has expired it is renewed and written back to the cache, so later processes
+  (including the default mode) reuse it instead of refreshing again. The
+  returned `CLIRefreshResult` carries the credentials (`getValue()`) plus
+  `isRefreshed()`, `isPersisted()` and `getPersistError()`. Other modes do not
+  use a token cache and return their credentials directly.
+
+The explicit refresh follows the shared cache protocol used by `ve` and the
+SDKs in every language (see
+[`CLITokenCacheStore.java`](https://github.com/volcengine/volcengine-java-sdk/blob/master/volcengine-java-sdk-core/src/main/java/com/volcengine/auth/CLITokenCacheStore.java)):
+
+- OAuth refreshes are not locked. The write-back holds `<cache file>.lock`
+  (created atomically with CREATE_NEW). If the lock exists the write-back is
+  skipped; a lock file older than 10 seconds (by modification time) is treated
+  as stale, removed, and acquisition is retried once. The cache is re-read
+  under the lock. Right before the final rename the SDK checks again that the
+  lock is still its own and the cache is byte-identical to what it re-read; if
+  `ve login` / `ve logout` ran in between, the write-back is skipped
+  (credentials are still returned). This narrows, but cannot fully close, the
+  window against a concurrent login / logout: in rare timing, a cache may
+  reappear once after logout, or one new login may be overwritten; simply run
+  `ve logout` / `ve login` again.
+- A deleted cache (`ve logout` / `ve sso logout`) is not recreated, and a cache
+  already updated by another process is left untouched. In both cases, and when
+  another process holds the lock, `isPersisted()` is `false` and
+  `getPersistError()` is `null`.
+- The write is based on the latest content on disk, updates only the refreshed
+  fields, preserves all other fields verbatim (including big integers), and
+  replaces the whole file through a temp file in the same directory and an
+  atomic rename (mode 0600), so concurrent writers never corrupt it; the last
+  replacement wins.
+- If the write-back fails (read-only directory, disk full, ...),
+  `getPersistError()` reports the cause; the returned credentials are still
+  valid, the cache file is left unchanged, and the next process refreshes again.
+- For long-lived credential objects, use
+  `CLIConfigCredentialProvider.createPersistent(profileName, configPath)`
+  (wrapped in a `CredentialProvider` as usual); the first retrieval and later
+  renewals are written back, and `getLastPersistError()` reports the latest
+  write-back failure.
+- Login / logout style tools that write or delete a cache can use
+  `CLITokenCacheStore.saveTokenCacheFile` / `removeTokenCacheFile`: they remove
+  the lock file first and then write or delete the cache atomically, without
+  waiting for the lock.
+- The SDK never writes `config.json`; SSO role STS credentials stay in memory.
+
+Behavior common to both modes:
+
+- **Logout**: once the cache is deleted, the SDK no longer renews with the
+  in-memory `refresh_token`; the next refresh fails with an error pointing at
+  `ve login` (console-login) or `ve sso login` (SSO). STS credentials already
+  obtained remain usable until they expire.
+- **Refresh-token rejection**: when the authorization service rejects the
+  `refresh_token`, the SDK raises an error instructing the user to run
   `ve login` (console-login) or `ve sso login` (SSO).
-- **Refresh-token expiry**: when the SDK exhausts both the in-memory and
-  disk refresh tokens, it raises a clear error instructing the user to run
-  `ve login` (console-login) or `ve sso login` (SSO).
-- **Concurrency**: a per-process lock serializes refreshes so concurrent
-  callers share a single in-flight refresh.
+- **Concurrency**: refreshes are serialized within a process by the
+  `CredentialProvider` read-write lock.
+
+```java
+import com.volcengine.auth.CLIConfigCredentialProvider;
+import com.volcengine.auth.CLIRefreshResult;
+
+CLIRefreshResult result = CLIConfigCredentialProvider.refreshCliCredentials(null, null); // default config file; profile: VOLCENGINE_PROFILE > current > "default"
+if (result.getPersistError() != null) {
+    // credentials are usable; they just could not be written back
+}
+System.out.println(result.getValue().getAk());
+```
+
+### CLI-or-Default Credential Provider
+
+`CLIOrDefaultCredentialProvider` selects credentials the same way the `ve` CLI
+does for an API call: a CLI profile when one is selected, otherwise the default
+credential chain. Use it in tools that should pick credentials like `ve`.
+
+The selection happens once, in the constructor:
+
+1. Config file: constructor `configPath` > `VOLCENGINE_CLI_CONFIG_FILE` >
+   `$HOME/.volcengine/config.json` (same as `CLIConfigCredentialProvider`). A missing
+   file means there is no config. A file that cannot be read, is not valid JSON,
+   or whose `current` / `profiles` have the wrong JSON type is also treated as no
+   config, as the CLI ignores a config file it cannot decode.
+2. Explicit `profileName` (trimmed, non-empty): the profile must exist in the
+   config file, otherwise the constructor throws `ApiException` with the message
+   `profile '<name>' not found in config file.` Source: `explicit`.
+3. Otherwise the profile name is `current` in the config file, else
+   `VOLCENGINE_PROFILE`, else `VOLCSTACK_PROFILE` (`current` takes precedence over the environment
+   variables). If that profile exists it is used (source `current`,
+   `env:VOLCENGINE_PROFILE` or `env:VOLCSTACK_PROFILE`); if it does not exist, the default chain is
+   used. This is not an error.
+4. A selected profile is resolved by `CLIConfigCredentialProvider` with the
+   profile name passed explicitly, so environment credentials such as
+   `VOLCENGINE_ACCESS_KEY` / `VOLCENGINE_SECRET_KEY` never override it.
+5. Without a profile: if `VOLCENGINE_DISABLE_DEFAULT_CREDENTIALS` is exactly `true`
+   the constructor throws `ApiException`; otherwise `DefaultCredentialProvider`
+   is used (source `default-chain`). Its `CLIConfigCredentialProvider` step keeps
+   its own profile order described above.
+
+`getProfileName()` (`null` for the default chain), `getSource()` and
+`usesDefaultChain()` report the selection. Refreshes stay in memory and no file
+is written; to write refreshed sso / console-login tokens back to the token
+cache, use `CLIConfigCredentialProvider.refreshCliCredentials`.
+
+```java
+import com.volcengine.ApiClient;
+import com.volcengine.auth.CLIOrDefaultCredentialProvider;
+import com.volcengine.auth.CredentialProvider;
+
+public class SampleCode {
+    public static void main(String[] args) throws Exception {
+        // null: no explicit profile; null: default config file
+        CLIOrDefaultCredentialProvider provider = new CLIOrDefaultCredentialProvider(null, null);
+        System.out.println(provider.getSource() + " " + provider.getProfileName());
+
+        ApiClient apiClient = new ApiClient()
+            .setCredentialProvider(new CredentialProvider(provider))
+            .setRegion("cn-beijing");
+    }
+}
+```
 
 ### ECS Role Credential Provider
 

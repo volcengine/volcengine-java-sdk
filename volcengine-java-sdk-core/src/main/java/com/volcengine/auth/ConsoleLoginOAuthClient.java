@@ -102,8 +102,8 @@ class ConsoleLoginOAuthClient {
                 }
                 return parsed;
             }
-            // Surface 400 invalid_grant separately so the caller can run the
-            // disk-reload fallback before giving up.
+            // Surface 400 invalid_grant separately so the caller can report a
+            // clear "please run 've login'" error.
             String errCode = "";
             try {
                 JsonObject obj = new JsonParser().parse(respBody).getAsJsonObject();

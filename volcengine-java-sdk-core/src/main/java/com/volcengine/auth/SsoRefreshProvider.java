@@ -2,32 +2,34 @@ package com.volcengine.auth;
 
 import com.volcengine.ApiException;
 import com.google.gson.Gson;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonPrimitive;
 
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
+import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.time.Instant;
+import java.util.Map;
 
 /**
- * SSO {@link Provider} that owns a long-lived in-memory snapshot of the SSO
- * token cache and silently refreshes STS credentials via the CloudIdentity
- * OAuth endpoint and Portal GetRoleCredentials. Mirrors
+ * SSO {@link Provider} that resolves STS credentials from the SSO token cache
+ * via the CloudIdentity OAuth endpoint and Portal GetRoleCredentials. Mirrors
  * {@link ConsoleLoginRefreshProvider} for the SSO flow.
  *
  * <p>Contract:
  * <ul>
- *   <li>The token cache is read from disk on bootstrap only (and once more on
- *       the invalid_grant fallback); this provider never writes the cache file.
- *       ve cli remains the sole writer.</li>
- *   <li>When the SSO access token expires, the provider exchanges the cached
- *       refresh_token at the CloudIdentity OAuth endpoint, updates in-memory
- *       state, then calls Portal GetRoleCredentials for fresh STS credentials.</li>
- *   <li>If the OAuth server rejects the refresh_token with an invalid_grant-
- *       equivalent error, the provider re-reads the SSO cache file from disk
- *       once. If the disk refresh_token differs from the in-memory one (i.e.
- *       ve sso login rotated it), the provider retries once with the disk state;
- *       otherwise it throws an actionable "please run 've sso login'" error.</li>
+ *   <li>Every refresh re-reads the token cache from disk, so tokens refreshed
+ *       by ve or other processes are reused. A deleted cache (ve sso logout)
+ *       is an error; the old refresh_token is never reused.</li>
+ *   <li>Fast path: if the cached access token is outside its 60-second expiry
+ *       buffer the OAuth refresh is skipped; Portal GetRoleCredentials is
+ *       still called for the STS triple.</li>
+ *   <li>Slow path: OAuth refresh. When {@code persist} is set (explicit
+ *       refresh, see {@link CLIConfigCredentialProvider#refreshCliCredentials})
+ *       the new token is written back per the shared cache protocol
+ *       ({@link CLITokenCacheStore}) before Portal GetRoleCredentials is
+ *       called. Role STS credentials are kept in memory only.</li>
  * </ul>
  *
  * <p>{@code refresh()} is the only mutating method; {@code isExpired()} and
@@ -39,24 +41,37 @@ class SsoRefreshProvider implements Provider {
     private static final String PROVIDER_NAME = "CLIConfigCredentialProvider";
     private static final long EXPIRE_BUFFER_SECONDS = 60;
 
+    /** Fields that must be unchanged on disk before a write-back. */
+    static final String[] BASELINE_KEYS = {
+            "start_url", "session_name", "client_id", "client_secret",
+            "access_token", "refresh_token", "expires_at",
+    };
+
+    private final Path tokenCachePath;
     private final String accountId;
     private final String roleName;
     private final String region;
-    private final Path tokenCachePath; // used for the invalid_grant disk-reload fallback
-
-    // in-memory authoritative state (set once on bootstrap, mutated on refresh)
-    private SsoTokenCache tokenCache;
+    private final SsoPortalClientFactory clientFactory;
+    private final boolean persist;
 
     private CredentialValue credentials;
     private long expirationEpoch; // seconds since epoch; 0 = not yet set
+    private CLITokenCacheStore.Outcome lastOutcome = new CLITokenCacheStore.Outcome();
 
-    SsoRefreshProvider(SsoTokenCache tokenCache, String accountId, String roleName,
-                       String region, Path tokenCachePath) {
-        this.tokenCache = tokenCache;
+    SsoRefreshProvider(Path tokenCachePath, String accountId, String roleName,
+                       String region, boolean persist) {
+        this(tokenCachePath, accountId, roleName, region, DEFAULT_FACTORY, persist);
+    }
+
+    /** Test-only constructor accepting a client factory for HTTP injection. */
+    SsoRefreshProvider(Path tokenCachePath, String accountId, String roleName,
+                       String region, SsoPortalClientFactory clientFactory, boolean persist) {
+        this.tokenCachePath = tokenCachePath;
         this.accountId = accountId;
         this.roleName = roleName;
         this.region = region;
-        this.tokenCachePath = tokenCachePath;
+        this.clientFactory = clientFactory;
+        this.persist = persist;
     }
 
     @Override
@@ -76,54 +91,50 @@ class SsoRefreshProvider implements Provider {
         return credentials;
     }
 
+    /** Refresh / write-back result of the latest {@link #refresh()}. */
+    CLITokenCacheStore.Outcome getLastOutcome() {
+        return lastOutcome;
+    }
+
     @Override
     public void refresh() throws ApiException {
-        String accessToken = tokenCache.getAccessToken();
-        if (isNullOrEmpty(accessToken)) {
-            throw new ApiException(PROVIDER_NAME
-                    + ": SSO token cache missing access_token, please run 've sso login'");
-        }
+        CLITokenCacheStore.Outcome outcome = new CLITokenCacheStore.Outcome();
+        lastOutcome = outcome;
 
-        // If the in-memory access token is not expired, skip OAuth refresh and
-        // go straight to GetRoleCredentials.
-        if (!isTokenExpired(tokenCache.getExpiresAt())) {
+        // 1) Always reload the disk cache (a deleted cache is an error).
+        JsonObject raw = loadCacheFromDisk();
+        SsoTokenCache tokenCache = toTokenCache(raw);
+        String accessToken = tokenCache.getAccessToken();
+
+        // 2) Fast path: cached access token still within TTL. A missing or
+        //    empty access token is treated as expired (matches Go).
+        if (accessToken != null && !accessToken.trim().isEmpty()
+                && !isTokenExpired(tokenCache.getExpiresAt())) {
             fetchRoleCredentials(accessToken);
             return;
         }
 
-        // Access token expired: attempt OAuth refresh.
-        try {
-            accessToken = doRefreshAccessToken(tokenCache);
-        } catch (InvalidGrantException e) {
-            // Fallback: reload disk; if ve sso login wrote a different RT, retry once.
-            SsoTokenCache disk = loadCacheFromDisk();
-            if (isNullOrEmpty(disk.getRefreshToken())) {
-                throw new ApiException(PROVIDER_NAME
-                        + ": SSO refresh token rejected and disk cache lacks refresh_token;"
-                        + " please run 've sso login'.");
+        // 3) Slow path: OAuth refresh (not locked).
+        SsoPortalClient.OAuthTokenResponse resp = doRefreshAccessToken(tokenCache);
+        String expiresAt = CLITokenCacheStore.rfc3339(Instant.now().plusSeconds(resp.expiresIn));
+        outcome.refreshed = true;
+
+        // 4) Explicit refresh: write back the OAuth token before calling Portal.
+        if (persist) {
+            Map<String, JsonElement> patch = CLITokenCacheStore.newPatch();
+            patch.put("access_token", new JsonPrimitive(resp.accessToken));
+            patch.put("expires_at", new JsonPrimitive(expiresAt));
+            if (resp.refreshToken != null && !resp.refreshToken.trim().isEmpty()) {
+                patch.put("refresh_token", new JsonPrimitive(resp.refreshToken));
             }
-            if (disk.getRefreshToken().equals(tokenCache.getRefreshToken())) {
-                throw new ApiException(PROVIDER_NAME
-                        + ": SSO refresh token rejected by OAuth server"
-                        + " (disk cache has the same RT); please run 've sso login'."
-                        + " underlying error: " + e.getMessage());
-            }
-            // Disk has a different RT — ve sso login rotated it under us.
-            tokenCache = disk;
-            try {
-                accessToken = doRefreshAccessToken(tokenCache);
-            } catch (InvalidGrantException retryEx) {
-                throw new ApiException(PROVIDER_NAME
-                        + ": SSO refresh token rejected; reloaded disk cache but new RT also failed;"
-                        + " please run 've sso login'. underlying error: " + retryEx.getMessage());
-            }
+            CLITokenCacheStore.persistRefresh(tokenCachePath, raw, BASELINE_KEYS, patch, outcome, PROVIDER_NAME);
         }
 
-        fetchRoleCredentials(accessToken);
+        fetchRoleCredentials(resp.accessToken);
     }
 
     private void fetchRoleCredentials(String accessToken) throws ApiException {
-        SsoPortalClient portalClient = new SsoPortalClient(region);
+        SsoPortalClient portalClient = clientFactory.create(region);
         SsoPortalClient.RoleCredentialsResult creds;
         try {
             creds = portalClient.getRoleCredentials(accessToken, accountId, roleName);
@@ -140,12 +151,8 @@ class SsoRefreshProvider implements Provider {
         expirationEpoch = expirationSeconds;
     }
 
-    /**
-     * Attempts OAuth token refresh. Throws {@link InvalidGrantException} when the
-     * server signals invalid_grant (HTTP 4xx with "invalid_grant" in the message),
-     * and {@link ApiException} for all other failures.
-     */
-    private String doRefreshAccessToken(SsoTokenCache cache) throws ApiException, InvalidGrantException {
+    /** Exchanges the cached refresh_token at the OAuth token endpoint. */
+    private SsoPortalClient.OAuthTokenResponse doRefreshAccessToken(SsoTokenCache cache) throws ApiException {
         String refreshToken = cache.getRefreshToken();
         if (isNullOrEmpty(refreshToken)) {
             throw new ApiException(PROVIDER_NAME
@@ -166,74 +173,53 @@ class SsoRefreshProvider implements Provider {
                     + ": SSO token cache missing client_id or client_secret, please run 've sso login'");
         }
 
-        SsoPortalClient portalClient = new SsoPortalClient(region);
-        SsoPortalClient.OAuthTokenResponse resp;
+        SsoPortalClient portalClient = clientFactory.create(region);
         try {
-            resp = portalClient.refreshToken(clientId, clientSecret, refreshToken);
+            return portalClient.refreshToken(clientId, clientSecret, refreshToken);
         } catch (ApiException e) {
-            // Surface invalid_grant-equivalent errors as InvalidGrantException so the
-            // caller can attempt the disk-reload fallback.
             String msg = e.getMessage() != null ? e.getMessage() : "";
             if (msg.contains("invalid_grant") || msg.contains("InvalidGrant")
                     || msg.contains("status 400") || msg.contains("status 401")) {
-                throw new InvalidGrantException(msg);
+                throw new ApiException(PROVIDER_NAME
+                        + ": SSO refresh token rejected by OAuth server; please run 've sso login'."
+                        + " underlying error: " + msg);
             }
             throw new ApiException(PROVIDER_NAME
                     + ": SSO access token refresh failed, please run 've sso login'. Cause: " + msg);
         }
-
-        String newAccessToken = resp.accessToken;
-        String newRefreshToken = isNullOrEmpty(resp.refreshToken)
-                ? cache.getRefreshToken() : resp.refreshToken;
-        String newExpiresAt = Instant.now().plusSeconds(resp.expiresIn).toString();
-
-        cache.setAccessToken(newAccessToken);
-        cache.setRefreshToken(newRefreshToken);
-        cache.setExpiresAt(newExpiresAt);
-
-        return newAccessToken;
     }
 
-    private SsoTokenCache loadCacheFromDisk() throws ApiException {
-        if (tokenCachePath == null) {
-            throw new ApiException(PROVIDER_NAME
-                    + ": SSO cache path not available for disk reload; please run 've sso login'");
-        }
-        if (!Files.exists(tokenCachePath)) {
+    private JsonObject loadCacheFromDisk() throws ApiException {
+        try {
+            return CLITokenCacheStore.readObject(tokenCachePath);
+        } catch (NoSuchFileException e) {
             throw new ApiException(PROVIDER_NAME
                     + ": SSO token cache file not found: " + tokenCachePath
                     + ", please run 've sso login'");
-        }
-        String tokenContent;
-        try {
-            tokenContent = new String(Files.readAllBytes(tokenCachePath), StandardCharsets.UTF_8);
         } catch (IOException e) {
             throw new ApiException(PROVIDER_NAME
-                    + ": failed to read SSO token cache for disk reload: " + tokenCachePath
+                    + ": failed to read SSO token cache: " + tokenCachePath
                     + " - please run 've sso login'. Cause: " + e.getMessage());
         }
-        SsoTokenCache loaded;
-        try {
-            loaded = new Gson().fromJson(tokenContent, SsoTokenCache.class);
-        } catch (Exception e) {
-            throw new ApiException(PROVIDER_NAME
-                    + ": failed to parse SSO token cache during disk reload"
-                    + " - please run 've sso login'. Cause: " + e.getMessage());
-        }
-        if (loaded == null) {
-            throw new ApiException(PROVIDER_NAME
-                    + ": SSO token cache file is empty during disk reload, please run 've sso login'");
-        }
-        return loaded;
     }
 
+    private static SsoTokenCache toTokenCache(JsonObject raw) throws ApiException {
+        try {
+            return new Gson().fromJson(raw, SsoTokenCache.class);
+        } catch (Exception e) {
+            throw new ApiException(PROVIDER_NAME
+                    + ": failed to parse SSO token cache - please run 've sso login'. Cause: " + e.getMessage());
+        }
+    }
+
+    /** True when {@code expiresAt} is missing, unparsable or within the 60-second buffer. */
     private static boolean isTokenExpired(String expiresAt) {
         if (isNullOrEmpty(expiresAt)) {
             return true;
         }
         try {
-            java.time.Instant exp = java.time.Instant.parse(expiresAt.trim());
-            return java.time.Instant.now().isAfter(exp);
+            Instant exp = Instant.parse(expiresAt.trim());
+            return !Instant.now().plusSeconds(EXPIRE_BUFFER_SECONDS).isBefore(exp);
         } catch (java.time.format.DateTimeParseException e) {
             return true;
         }
@@ -254,10 +240,16 @@ class SsoRefreshProvider implements Provider {
         return s == null || s.isEmpty();
     }
 
-    /** Sentinel for invalid_grant-equivalent OAuth errors, enabling the disk-reload fallback. */
-    private static class InvalidGrantException extends Exception {
-        InvalidGrantException(String msg) {
-            super(msg);
-        }
+    /** Pluggable client factory; production uses DEFAULT_FACTORY. */
+    interface SsoPortalClientFactory {
+        SsoPortalClient create(String region);
     }
+
+    private static final SsoPortalClientFactory DEFAULT_FACTORY =
+            new SsoPortalClientFactory() {
+                @Override
+                public SsoPortalClient create(String region) {
+                    return new SsoPortalClient(region);
+                }
+            };
 }
