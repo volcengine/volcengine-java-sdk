@@ -657,16 +657,33 @@ public class ApiClient {
             throw new IllegalArgumentException("useStream cannot be 0, session cannot be null");
         }
 
+        debugLogModerateStreamMessage(session.isDebug(), "current_increment", request.getMessage());
+
         if (session.getRequest() == null) {
             session.setRequest(new ModerateV2Request(request));
         } else {
             session.appendRequestContent(request);
-            if (session.getStreamSendLen() >= session.getCurrentSendWindow() || session.getRequest().getUseStream() == 2) {
-                session.growSendWindow();
-            } else {
-                return session.getDefaultOut();
-            }
         }
+        if (session.useFixedSendWindow() && session.getSendWindowBytes() <= 0) {
+            session.setSendWindowBytes(10);
+        }
+        if (!session.isNeedSend()) {
+            debugLogModerateStreamResult(session.isDebug(), "returned_incremental", null);
+            if (session.useNilOnNotSend()) {
+                return null;
+            }
+            if (session.useIncrementalReturn()) {
+                return emptyIncrementalModerateStreamResponse(session.getDefaultOut());
+            }
+            return session.getDefaultOut();
+        }
+        session.setStreamSendLen(0);
+        if (!session.useFixedSendWindow() && session.getCurrentSendWindow() > 0) {
+            session.growSendWindow();
+        }
+
+        debugLogModerateStreamMessage(session.isDebug(), "actual_submit", session.getRequest().getMessage());
+        final boolean flushTail = request.getUseStream() == 2;
 
         String requestBody = OBJECT_MAPPER.writeValueAsString(session.getRequest());
 
@@ -692,11 +709,218 @@ public class ApiClient {
                     throw new IOException("HTTP request failed with status code: " + statusCode + ", response: " + responseBody);
                 }
                 ModerateV2Response moderateResponse = OBJECT_MAPPER.readValue(responseBody, ModerateV2Response.class);
+                debugLogModerateStreamResult(finalSession.isDebug(), "current_response", moderateResponse);
+                if (finalSession.useIncrementalReturn()) {
+                    int cacheWindowBytes = finalSession.useResponseCache() ? finalSession.getCacheWindowBytes() : 0;
+                    moderateResponse = trimModerateStreamResponseIncrement(
+                            moderateResponse,
+                            finalSession,
+                            cacheWindowBytes,
+                            flushTail
+                    );
+                }
+                debugLogModerateStreamResult(finalSession.isDebug(), "returned_incremental", moderateResponse);
                 finalSession.setDefaultOut(moderateResponse);
                 finalSession.setStreamSendLen(0);
                 return moderateResponse;
             }
         });
+    }
+
+    private static ModerateV2Response trimModerateStreamResponseIncrement(
+            ModerateV2Response response,
+            ModerateV2StreamSession session,
+            int cacheWindowBytes,
+            boolean flushTail
+    ) throws IOException {
+        if (response == null) {
+            return null;
+        }
+
+        ModerateV2Response trimmed = cloneModerateV2Response(response);
+        if (trimmed == null) {
+            return response;
+        }
+
+        String[] contentParts = applyModerateStreamCacheWindow(
+                session.getPendingContentTail(),
+                incrementalStreamString(session.getLastContentInfo(), safeContentInfo(response)),
+                cacheWindowBytes,
+                flushTail
+        );
+        trimmed.getResult().setContentInfo(contentParts[0]);
+        session.setPendingContentTail(contentParts[1]);
+        session.setLastContentInfo(safeContentInfo(response));
+
+        MessageV2 replacement = getModerateReplacementMessage(trimmed);
+        MessageV2 fullReplacement = getModerateReplacementMessage(response);
+        if (replacement != null && fullReplacement != null) {
+            String[] replacementParts = applyModerateStreamCacheWindow(
+                    session.getPendingReplacementTail(),
+                    incrementalStreamString(session.getLastReplacementContent(), nullToEmpty(fullReplacement.getContent())),
+                    cacheWindowBytes,
+                    flushTail
+            );
+            replacement.setContent(replacementParts[0]);
+            session.setPendingReplacementTail(replacementParts[1]);
+            session.setLastReplacementContent(nullToEmpty(fullReplacement.getContent()));
+        }
+
+        return trimmed;
+    }
+
+    private static String safeContentInfo(ModerateV2Response response) {
+        if (response == null || response.getResult() == null || response.getResult().getContentInfo() == null) {
+            return "";
+        }
+        return response.getResult().getContentInfo();
+    }
+
+    private static MessageV2 getModerateReplacementMessage(ModerateV2Response response) {
+        if (response == null
+                || response.getResult() == null
+                || response.getResult().getDecision() == null
+                || response.getResult().getDecision().getDetail() == null
+                || response.getResult().getDecision().getDetail().getReplaceDetail() == null) {
+            return null;
+        }
+        return response.getResult().getDecision().getDetail().getReplaceDetail().getReplacement();
+    }
+
+    private static ModerateV2Response cloneModerateV2Response(ModerateV2Response response) throws IOException {
+        if (response == null) {
+            return null;
+        }
+        byte[] raw = OBJECT_MAPPER.writeValueAsBytes(response);
+        return OBJECT_MAPPER.readValue(raw, ModerateV2Response.class);
+    }
+
+    private static String incrementalStreamString(String previous, String current) {
+        current = nullToEmpty(current);
+        previous = nullToEmpty(previous);
+        if (current.isEmpty()) {
+            return "";
+        }
+        if (previous.isEmpty()) {
+            return current;
+        }
+
+        int prefixLen = commonPrefixLen(previous, current);
+        if (prefixLen >= current.length()) {
+            return "";
+        }
+        return current.substring(prefixLen);
+    }
+
+    private static String[] applyModerateStreamCacheWindow(String previousTail, String delta, int cacheWindowBytes, boolean flushTail) {
+        String combined = nullToEmpty(previousTail) + nullToEmpty(delta);
+        if (combined.isEmpty()) {
+            return new String[]{"", ""};
+        }
+        if (flushTail || cacheWindowBytes <= 0) {
+            return new String[]{combined, ""};
+        }
+        return splitModerateStreamTail(combined, cacheWindowBytes);
+    }
+
+    private static String[] splitModerateStreamTail(String content, int cacheWindowBytes) {
+        if (content == null || content.isEmpty() || cacheWindowBytes <= 0) {
+            return new String[]{nullToEmpty(content), ""};
+        }
+
+        int idx = content.length();
+        int heldBytes = 0;
+        while (idx > 0 && heldBytes < cacheWindowBytes) {
+            int codePoint = content.codePointBefore(idx);
+            int charCount = Character.charCount(codePoint);
+            String rune = content.substring(idx - charCount, idx);
+            idx -= charCount;
+            heldBytes += rune.getBytes(StandardCharsets.UTF_8).length;
+        }
+        if (idx < 0) {
+            idx = 0;
+        }
+        return new String[]{content.substring(0, idx), content.substring(idx)};
+    }
+
+    private static ModerateV2Response emptyIncrementalModerateStreamResponse(ModerateV2Response base) throws IOException {
+        if (base == null) {
+            return null;
+        }
+        ModerateV2Response empty = cloneModerateV2Response(base);
+        if (empty == null) {
+            return null;
+        }
+        if (empty.getResult() != null) {
+            empty.getResult().setContentInfo("");
+        }
+        MessageV2 replacement = getModerateReplacementMessage(empty);
+        if (replacement != null) {
+            replacement.setContent("");
+        }
+        return empty;
+    }
+
+    private static void debugLogModerateStreamMessage(boolean enabled, String stage, MessageV2 message) {
+        if (!enabled) {
+            return;
+        }
+        System.out.printf("[llmshield][stream debug] %s content=%s%n", stage, marshalModerateStreamDebugMessage(message));
+    }
+
+    private static void debugLogModerateStreamResult(boolean enabled, String stage, ModerateV2Response response) {
+        if (!enabled) {
+            return;
+        }
+        String contentInfo = response == null ? "" : safeContentInfo(response);
+        String replacement = response == null || getModerateReplacementMessage(response) == null
+                ? ""
+                : nullToEmpty(getModerateReplacementMessage(response).getContent());
+        System.out.printf("[llmshield][stream debug] %s content_info=\"%s\" replacement=\"%s\"%n", stage, contentInfo, replacement);
+    }
+
+    private static String marshalModerateStreamDebugMessage(MessageV2 message) {
+        if (message == null) {
+            return "null";
+        }
+        try {
+            Map<String, Object> payload = new java.util.LinkedHashMap<String, Object>();
+            payload.put("role", message.getRole());
+            payload.put("content", message.getContent());
+            payload.put("content_type", message.getContentType());
+            if (message.getMultiPart() != null && !message.getMultiPart().isEmpty()) {
+                payload.put("multi_part", message.getMultiPart());
+            }
+            return OBJECT_MAPPER.writeValueAsString(payload);
+        } catch (Exception e) {
+            return "\"" + nullToEmpty(message.getContent()) + "\"";
+        }
+    }
+
+    private static int commonPrefixLen(String left, String right) {
+        int leftOffset = 0;
+        int rightOffset = 0;
+        int matchedChars = 0;
+        while (leftOffset < left.length() && rightOffset < right.length()) {
+            int leftCodePoint = left.codePointAt(leftOffset);
+            int rightCodePoint = right.codePointAt(rightOffset);
+            if (leftCodePoint != rightCodePoint) {
+                break;
+            }
+            int leftChars = Character.charCount(leftCodePoint);
+            int rightChars = Character.charCount(rightCodePoint);
+            if (leftChars != rightChars) {
+                break;
+            }
+            matchedChars += leftChars;
+            leftOffset += leftChars;
+            rightOffset += rightChars;
+        }
+        return matchedChars;
+    }
+
+    private static String nullToEmpty(String value) {
+        return value == null ? "" : value;
     }
 
     /**

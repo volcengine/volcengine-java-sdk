@@ -5,8 +5,16 @@ public class ModerateV2StreamSession {
     private static final int LLM_STREAM_SEND_EXPONENT_V2 = 2 ;
     private ModerateV2Request request;
     private int streamSendLen = 0;
+    private boolean enableAdvancedMode = false;
+    private int sendWindowBytes = 0;
+    private int cacheWindowBytes = 0;
+    private boolean debug = false;
     private ModerateV2Response defaultOut = null;
     private int  currentSendWindow = LLM_STREAM_SEND_BASE_WINDOW_V2;
+    private String lastContentInfo = "";
+    private String lastReplacementContent = "";
+    private String pendingContentTail = "";
+    private String pendingReplacementTail = "";
 
 
     // 获取请求
@@ -30,6 +38,38 @@ public class ModerateV2StreamSession {
         this.streamSendLen = streamSendLen;
     }
 
+    public boolean isEnableAdvancedMode() {
+        return enableAdvancedMode;
+    }
+
+    public void setEnableAdvancedMode(boolean enableAdvancedMode) {
+        this.enableAdvancedMode = enableAdvancedMode;
+    }
+
+    public int getSendWindowBytes() {
+        return sendWindowBytes;
+    }
+
+    public void setSendWindowBytes(int sendWindowBytes) {
+        this.sendWindowBytes = sendWindowBytes;
+    }
+
+    public int getCacheWindowBytes() {
+        return cacheWindowBytes;
+    }
+
+    public void setCacheWindowBytes(int cacheWindowBytes) {
+        this.cacheWindowBytes = cacheWindowBytes;
+    }
+
+    public boolean isDebug() {
+        return debug;
+    }
+
+    public void setDebug(boolean debug) {
+        this.debug = debug;
+    }
+
     // 获取发送窗口长度
     public int getCurrentSendWindow() {
         return this.currentSendWindow;
@@ -39,6 +79,7 @@ public class ModerateV2StreamSession {
     public void setCurrentSendWindow(int currentSendWindow) {
         this.currentSendWindow = currentSendWindow;
     }
+
     // 窗口增长
     public  void growSendWindow(){
         this.currentSendWindow = currentSendWindow * LLM_STREAM_SEND_EXPONENT_V2;
@@ -81,6 +122,72 @@ public class ModerateV2StreamSession {
      */
     private boolean isBlank(String str) {
         return str == null || str.length() == 0;
+    }
+
+    public String getLastContentInfo() {
+        return lastContentInfo;
+    }
+
+    public void setLastContentInfo(String lastContentInfo) {
+        this.lastContentInfo = lastContentInfo;
+    }
+
+    public String getLastReplacementContent() {
+        return lastReplacementContent;
+    }
+
+    public void setLastReplacementContent(String lastReplacementContent) {
+        this.lastReplacementContent = lastReplacementContent;
+    }
+
+    public String getPendingContentTail() {
+        return pendingContentTail;
+    }
+
+    public void setPendingContentTail(String pendingContentTail) {
+        this.pendingContentTail = pendingContentTail;
+    }
+
+    public String getPendingReplacementTail() {
+        return pendingReplacementTail;
+    }
+
+    public void setPendingReplacementTail(String pendingReplacementTail) {
+        this.pendingReplacementTail = pendingReplacementTail;
+    }
+
+    public boolean isAdvancedModeEnabled() {
+        return enableAdvancedMode;
+    }
+
+    public boolean useFixedSendWindow() {
+        return isAdvancedModeEnabled();
+    }
+
+    public boolean useIncrementalReturn() {
+        return isAdvancedModeEnabled();
+    }
+
+    public boolean useResponseCache() {
+        return isAdvancedModeEnabled() && cacheWindowBytes > 0;
+    }
+
+    public boolean useNilOnNotSend() {
+        return isAdvancedModeEnabled();
+    }
+
+    public boolean isNeedSend() {
+        if (this.request == null) {
+            return false;
+        }
+        if (useFixedSendWindow()) {
+            int sendWindow = sendWindowBytes > 0 ? sendWindowBytes : LLM_STREAM_SEND_BASE_WINDOW_V2;
+            return this.streamSendLen >= sendWindow || isBlank(this.request.getMsgID()) || this.request.getUseStream() == 2;
+        }
+        if (this.currentSendWindow <= 0) {
+            this.currentSendWindow = LLM_STREAM_SEND_BASE_WINDOW_V2;
+        }
+        return this.streamSendLen >= this.currentSendWindow || isBlank(this.request.getMsgID()) || this.request.getUseStream() == 2;
     }
 
     public void appendRequestContent(ModerateV2Request request) {
