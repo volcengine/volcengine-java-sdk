@@ -2,6 +2,12 @@
 
 # Volcengine SDK for Java
 
+> 火山引擎统一 Java SDK（`volcengine-java-sdk`，137 个 `volcengine-java-sdk-*` 子模块），基于 OpenAPI 生成。**Java 新项目请优先使用本体系**；旧体系 `com.volcengine:volc-sdk-java` 继续维护，供存量集成沿用。TOS、TLS appender 等未覆盖产品请使用对应产品专属 SDK。
+>
+> - 当前版本：v2.0.35（见 [GitHub Releases](https://github.com/volcengine/volcengine-java-sdk/releases)）
+> - 安装：在 `pom.xml` 按需依赖 `com.volcengine:volcengine-java-sdk-<service>`，详见下文
+> - 官方文档：[SDK 接入文档（中文）](./docs/0-Overview-zh.md) | [English](./docs/0-Overview.md)
+
 ## Table of Contents
 
 * Requirements

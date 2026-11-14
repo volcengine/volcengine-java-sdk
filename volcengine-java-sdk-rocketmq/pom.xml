@@ -10,6 +10,12 @@
     <artifactId>volcengine-java-sdk-rocketmq</artifactId>
     <name>volcengine-java-sdk-rocketmq</name>
     <description>The Java SDK for Volcengine rocketmq</description>
+    <url>https://github.com/volcengine/volcengine-java-sdk</url>
+    <scm>
+        <url>scm:git:https://github.com/volcengine/volcengine-java-sdk.git</url>
+        <connection>scm:git:https://github.com/volcengine/volcengine-java-sdk.git</connection>
+        <developerConnection>scm:https://github.com/volcengine/volcengine-java-sdk.git</developerConnection>
+    </scm>
     <dependencies>
         <dependency>
             <groupId>com.volcengine</groupId>

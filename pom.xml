@@ -6,8 +6,8 @@
     <packaging>pom</packaging>
     <version>2.0.37</version>
     <name>volcengine-java-sdk</name>
-    <url>https://open.volcengineapi.com</url>
-    <description>The Java SDK For Volcengine</description>
+    <url>https://github.com/volcengine/volcengine-java-sdk</url>
+    <description>Volcengine unified Java SDK covering all current cloud services. New projects should use volcengine-java-sdk-* modules; the legacy com.volcengine:volc-sdk-java remains supported for existing integrations.</description>
     <licenses>
         <license>
             <name>The Apache Software License, Version 2.0</name>

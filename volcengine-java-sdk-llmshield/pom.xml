@@ -9,6 +9,12 @@
     <artifactId>volcengine-java-sdk-llmshield</artifactId>
     <name>volcengine-java-sdk-llmshield</name>
     <description>The Java SDK for Volcengine llmshield</description>
+    <url>https://github.com/volcengine/volcengine-java-sdk</url>
+    <scm>
+        <url>scm:git:https://github.com/volcengine/volcengine-java-sdk.git</url>
+        <connection>scm:git:https://github.com/volcengine/volcengine-java-sdk.git</connection>
+        <developerConnection>scm:https://github.com/volcengine/volcengine-java-sdk.git</developerConnection>
+    </scm>
     <properties>
         <jackson.version>2.15.4</jackson.version>
         <okhttp3-version>4.12.0</okhttp3-version>

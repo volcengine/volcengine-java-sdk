@@ -38,6 +38,9 @@ jobs:
           echo "version=$VERSION" >> $GITHUB_OUTPUT
           echo "tag=$VERSION" >> $GITHUB_OUTPUT
 
+      - name: Check POM metadata
+        run: python3 scripts/check_pom_metadata.py
+
       - name: Build and Test
         run: mvn clean verify -B
 

@@ -2,6 +2,12 @@ English | [中文](README.md)
 
 # Volcengine SDK for Java
 
+> Volcengine unified Java SDK (`volcengine-java-sdk`, 137 `volcengine-java-sdk-*` submodules), generated from OpenAPI. **New Java projects should use these modules.** The legacy `com.volcengine:volc-sdk-java` remains supported for existing integrations. For TOS, TLS appenders and other products not covered here, use the corresponding product-specific SDK.
+>
+> - Current version: v2.0.35 (see [GitHub Releases](https://github.com/volcengine/volcengine-java-sdk/releases))
+> - Install: add `com.volcengine:volcengine-java-sdk-<service>` dependencies in `pom.xml` as needed, see below
+> - Official docs: [SDK Guide (English)](./docs/0-Overview.md) | [中文](./docs/0-Overview-zh.md)
+
 ## Table of Contents
 
 * Requirements

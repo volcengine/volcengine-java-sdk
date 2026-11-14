@@ -10,6 +10,12 @@
     <artifactId>volcengine-java-sdk-bytehousece20240831</artifactId>
     <name>volcengine-java-sdk-bytehousece20240831</name>
     <description>The Java SDK for Volcengine bytehousece20240831</description>
+    <url>https://github.com/volcengine/volcengine-java-sdk</url>
+    <scm>
+        <url>scm:git:https://github.com/volcengine/volcengine-java-sdk.git</url>
+        <connection>scm:git:https://github.com/volcengine/volcengine-java-sdk.git</connection>
+        <developerConnection>scm:https://github.com/volcengine/volcengine-java-sdk.git</developerConnection>
+    </scm>
     <dependencies>
         <dependency>
             <groupId>com.volcengine</groupId>

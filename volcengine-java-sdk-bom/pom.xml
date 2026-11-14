@@ -11,6 +11,12 @@
     <packaging>pom</packaging>
     <name>Volcengine SDK for Java - BOM</name>
     <description>The Volcengine SDK for Java - BOM module holds the dependency mangements for individual java clients.</description>
+    <url>https://github.com/volcengine/volcengine-java-sdk</url>
+    <scm>
+        <url>scm:git:https://github.com/volcengine/volcengine-java-sdk.git</url>
+        <connection>scm:git:https://github.com/volcengine/volcengine-java-sdk.git</connection>
+        <developerConnection>scm:https://github.com/volcengine/volcengine-java-sdk.git</developerConnection>
+    </scm>
     <dependencyManagement>
         <dependencies>
             <dependency>
