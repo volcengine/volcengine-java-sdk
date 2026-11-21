@@ -64,7 +64,6 @@ SDK 详细使用文档（凭证配置、Endpoint、Transport、超时、重试�
 
 ##### Importing the pom #####
 
-以下示例中的 `x.y.z` 请替换为 Maven Central 上的最新版本。
 
 ```xml
 
