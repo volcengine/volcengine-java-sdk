@@ -2,9 +2,8 @@ English | [中文](README.md)
 
 # Volcengine SDK for Java
 
-> Volcengine unified Java SDK (`volcengine-java-sdk`, 137 `volcengine-java-sdk-*` submodules), generated from OpenAPI. **New Java projects should use these modules.** The legacy `com.volcengine:volc-sdk-java` remains supported for existing integrations. For TOS, TLS appenders and other products not covered here, use the corresponding product-specific SDK.
+> Volcengine unified Java SDK (`volcengine-java-sdk`, split into per-service `volcengine-java-sdk-*` submodules), generated from OpenAPI. **New Java projects should use these modules.** The legacy `com.volcengine:volc-sdk-java` remains supported for existing integrations. For TOS, TLS appenders and other products not covered here, use the corresponding product-specific SDK.
 >
-> - Current version: v2.0.35 (see [GitHub Releases](https://github.com/volcengine/volcengine-java-sdk/releases))
 > - Install: add `com.volcengine:volcengine-java-sdk-<service>` dependencies in `pom.xml` as needed, see below
 > - Official docs: [SDK Guide (English)](./docs/0-Overview.md) | [中文](./docs/0-Overview-zh.md)
 
@@ -59,13 +58,15 @@ If your version is **0.1.27 or earlier**, you need ByteDance Maven repository. I
 
 ##### Importing the BOM
 
+Replace `x.y.z` with the latest version available on Maven Central.
+
 ```xml
 <dependencyManagement>
     <dependencies>
         <dependency>
             <groupId>com.volcengine</groupId>
             <artifactId>volcengine-java-sdk-bom</artifactId>
-            <version>1.0.12</version>
+            <version>x.y.z</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -80,12 +81,12 @@ If your version is **0.1.27 or earlier**, you need ByteDance Maven repository. I
     <dependency>
         <groupId>com.volcengine</groupId>
         <artifactId>volcengine-java-sdk-vpc</artifactId>
-        <version>1.0.12</version>
+        <version>x.y.z</version>
     </dependency>
     <dependency>
         <groupId>com.volcengine</groupId>
         <artifactId>volcengine-java-sdk-ecs</artifactId>
-        <version>1.0.12</version>
+        <version>x.y.z</version>
     </dependency>
 </dependencies>
 ```
