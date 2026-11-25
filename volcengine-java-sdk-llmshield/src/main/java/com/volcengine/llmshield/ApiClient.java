@@ -672,9 +672,6 @@ public class ApiClient {
             if (session.useNilOnNotSend()) {
                 return null;
             }
-            if (session.useIncrementalReturn()) {
-                return emptyIncrementalModerateStreamResponse(session.getDefaultOut());
-            }
             return session.getDefaultOut();
         }
         session.setStreamSendLen(0);
@@ -711,13 +708,7 @@ public class ApiClient {
                 ModerateV2Response moderateResponse = OBJECT_MAPPER.readValue(responseBody, ModerateV2Response.class);
                 debugLogModerateStreamResult(finalSession.isDebug(), "current_response", moderateResponse);
                 if (finalSession.useIncrementalReturn()) {
-                    int cacheWindowBytes = finalSession.useResponseCache() ? finalSession.getCacheWindowBytes() : 0;
-                    moderateResponse = trimModerateStreamResponseIncrement(
-                            moderateResponse,
-                            finalSession,
-                            cacheWindowBytes,
-                            flushTail
-                    );
+                    moderateResponse = trimModerateStreamResponseIncrement(moderateResponse, finalSession, flushTail);
                 }
                 debugLogModerateStreamResult(finalSession.isDebug(), "returned_incremental", moderateResponse);
                 finalSession.setDefaultOut(moderateResponse);
@@ -727,10 +718,9 @@ public class ApiClient {
         });
     }
 
-    private static ModerateV2Response trimModerateStreamResponseIncrement(
+    static ModerateV2Response trimModerateStreamResponseIncrement(
             ModerateV2Response response,
             ModerateV2StreamSession session,
-            int cacheWindowBytes,
             boolean flushTail
     ) throws IOException {
         if (response == null) {
@@ -738,34 +728,11 @@ public class ApiClient {
         }
 
         ModerateV2Response trimmed = cloneModerateV2Response(response);
-        if (trimmed == null) {
-            return response;
-        }
-
-        String[] contentParts = applyModerateStreamCacheWindow(
-                session.getPendingContentTail(),
-                incrementalStreamString(session.getLastContentInfo(), safeContentInfo(response)),
-                cacheWindowBytes,
-                flushTail
-        );
-        trimmed.getResult().setContentInfo(contentParts[0]);
-        session.setPendingContentTail(contentParts[1]);
-        session.setLastContentInfo(safeContentInfo(response));
-
         MessageV2 replacement = getModerateReplacementMessage(trimmed);
         MessageV2 fullReplacement = getModerateReplacementMessage(response);
         if (replacement != null && fullReplacement != null) {
-            String[] replacementParts = applyModerateStreamCacheWindow(
-                    session.getPendingReplacementTail(),
-                    incrementalStreamString(session.getLastReplacementContent(), nullToEmpty(fullReplacement.getContent())),
-                    cacheWindowBytes,
-                    flushTail
-            );
-            replacement.setContent(replacementParts[0]);
-            session.setPendingReplacementTail(replacementParts[1]);
-            session.setLastReplacementContent(nullToEmpty(fullReplacement.getContent()));
+            replacement.setContent(confirmModerateStreamReplacement(fullReplacement.getContent(), session, flushTail));
         }
-
         return trimmed;
     }
 
@@ -795,70 +762,28 @@ public class ApiClient {
         return OBJECT_MAPPER.readValue(raw, ModerateV2Response.class);
     }
 
-    private static String incrementalStreamString(String previous, String current) {
-        current = nullToEmpty(current);
-        previous = nullToEmpty(previous);
-        if (current.isEmpty()) {
+    private static String confirmModerateStreamReplacement(String content,
+                                                           ModerateV2StreamSession session,
+                                                           boolean flushTail) throws IOException {
+        content = nullToEmpty(content);
+        String deliveredContent = session.getDeliveredReplacementContent();
+        String confirmedContent;
+        if (flushTail) {
+            confirmedContent = content;
+        } else if (session.getLastReplacementContent().isEmpty()) {
+            session.setLastReplacementContent(content);
             return "";
+        } else {
+            confirmedContent = content.substring(0, commonPrefixLen(session.getLastReplacementContent(), content));
         }
-        if (previous.isEmpty()) {
-            return current;
-        }
-
-        int prefixLen = commonPrefixLen(previous, current);
-        if (prefixLen >= current.length()) {
-            return "";
-        }
-        return current.substring(prefixLen);
-    }
-
-    private static String[] applyModerateStreamCacheWindow(String previousTail, String delta, int cacheWindowBytes, boolean flushTail) {
-        String combined = nullToEmpty(previousTail) + nullToEmpty(delta);
-        if (combined.isEmpty()) {
-            return new String[]{"", ""};
-        }
-        if (flushTail || cacheWindowBytes <= 0) {
-            return new String[]{combined, ""};
-        }
-        return splitModerateStreamTail(combined, cacheWindowBytes);
-    }
-
-    private static String[] splitModerateStreamTail(String content, int cacheWindowBytes) {
-        if (content == null || content.isEmpty() || cacheWindowBytes <= 0) {
-            return new String[]{nullToEmpty(content), ""};
+        if (!confirmedContent.startsWith(deliveredContent)) {
+            throw new IOException("replacement content changed after confirmed prefix");
         }
 
-        int idx = content.length();
-        int heldBytes = 0;
-        while (idx > 0 && heldBytes < cacheWindowBytes) {
-            int codePoint = content.codePointBefore(idx);
-            int charCount = Character.charCount(codePoint);
-            String rune = content.substring(idx - charCount, idx);
-            idx -= charCount;
-            heldBytes += rune.getBytes(StandardCharsets.UTF_8).length;
-        }
-        if (idx < 0) {
-            idx = 0;
-        }
-        return new String[]{content.substring(0, idx), content.substring(idx)};
-    }
-
-    private static ModerateV2Response emptyIncrementalModerateStreamResponse(ModerateV2Response base) throws IOException {
-        if (base == null) {
-            return null;
-        }
-        ModerateV2Response empty = cloneModerateV2Response(base);
-        if (empty == null) {
-            return null;
-        }
-        if (empty.getResult() != null) {
-            empty.getResult().setContentInfo("");
-        }
-        MessageV2 replacement = getModerateReplacementMessage(empty);
-        if (replacement != null) {
-            replacement.setContent("");
-        }
-        return empty;
+        String incrementalContent = confirmedContent.substring(deliveredContent.length());
+        session.setDeliveredReplacementContent(confirmedContent);
+        session.setLastReplacementContent(content);
+        return incrementalContent;
     }
 
     private static void debugLogModerateStreamMessage(boolean enabled, String stage, MessageV2 message) {
