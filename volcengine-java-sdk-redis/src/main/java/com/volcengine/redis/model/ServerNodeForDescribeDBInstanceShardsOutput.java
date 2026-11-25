@@ -30,8 +30,20 @@ import javax.validation.Valid;
 
 
 public class ServerNodeForDescribeDBInstanceShardsOutput {
+  @SerializedName("ConnectionCount")
+  private Long connectionCount = null;
+
+  @SerializedName("CreationTime")
+  private String creationTime = null;
+
   @SerializedName("CurrentRole")
   private String currentRole = null;
+
+  @SerializedName("KeyCount")
+  private Long keyCount = null;
+
+  @SerializedName("MaxMemory")
+  private Long maxMemory = null;
 
   @SerializedName("NodeId")
   private String nodeId = null;
@@ -39,8 +51,47 @@ public class ServerNodeForDescribeDBInstanceShardsOutput {
   @SerializedName("Status")
   private String status = null;
 
+  @SerializedName("UsedMemory")
+  private Long usedMemory = null;
+
   @SerializedName("ZoneId")
   private String zoneId = null;
+
+  public ServerNodeForDescribeDBInstanceShardsOutput connectionCount(Long connectionCount) {
+    this.connectionCount = connectionCount;
+    return this;
+  }
+
+   /**
+   * Get connectionCount
+   * @return connectionCount
+  **/
+  @Schema(description = "")
+  public Long getConnectionCount() {
+    return connectionCount;
+  }
+
+  public void setConnectionCount(Long connectionCount) {
+    this.connectionCount = connectionCount;
+  }
+
+  public ServerNodeForDescribeDBInstanceShardsOutput creationTime(String creationTime) {
+    this.creationTime = creationTime;
+    return this;
+  }
+
+   /**
+   * Get creationTime
+   * @return creationTime
+  **/
+  @Schema(description = "")
+  public String getCreationTime() {
+    return creationTime;
+  }
+
+  public void setCreationTime(String creationTime) {
+    this.creationTime = creationTime;
+  }
 
   public ServerNodeForDescribeDBInstanceShardsOutput currentRole(String currentRole) {
     this.currentRole = currentRole;
@@ -58,6 +109,42 @@ public class ServerNodeForDescribeDBInstanceShardsOutput {
 
   public void setCurrentRole(String currentRole) {
     this.currentRole = currentRole;
+  }
+
+  public ServerNodeForDescribeDBInstanceShardsOutput keyCount(Long keyCount) {
+    this.keyCount = keyCount;
+    return this;
+  }
+
+   /**
+   * Get keyCount
+   * @return keyCount
+  **/
+  @Schema(description = "")
+  public Long getKeyCount() {
+    return keyCount;
+  }
+
+  public void setKeyCount(Long keyCount) {
+    this.keyCount = keyCount;
+  }
+
+  public ServerNodeForDescribeDBInstanceShardsOutput maxMemory(Long maxMemory) {
+    this.maxMemory = maxMemory;
+    return this;
+  }
+
+   /**
+   * Get maxMemory
+   * @return maxMemory
+  **/
+  @Schema(description = "")
+  public Long getMaxMemory() {
+    return maxMemory;
+  }
+
+  public void setMaxMemory(Long maxMemory) {
+    this.maxMemory = maxMemory;
   }
 
   public ServerNodeForDescribeDBInstanceShardsOutput nodeId(String nodeId) {
@@ -96,6 +183,24 @@ public class ServerNodeForDescribeDBInstanceShardsOutput {
     this.status = status;
   }
 
+  public ServerNodeForDescribeDBInstanceShardsOutput usedMemory(Long usedMemory) {
+    this.usedMemory = usedMemory;
+    return this;
+  }
+
+   /**
+   * Get usedMemory
+   * @return usedMemory
+  **/
+  @Schema(description = "")
+  public Long getUsedMemory() {
+    return usedMemory;
+  }
+
+  public void setUsedMemory(Long usedMemory) {
+    this.usedMemory = usedMemory;
+  }
+
   public ServerNodeForDescribeDBInstanceShardsOutput zoneId(String zoneId) {
     this.zoneId = zoneId;
     return this;
@@ -124,15 +229,20 @@ public class ServerNodeForDescribeDBInstanceShardsOutput {
       return false;
     }
     ServerNodeForDescribeDBInstanceShardsOutput serverNodeForDescribeDBInstanceShardsOutput = (ServerNodeForDescribeDBInstanceShardsOutput) o;
-    return Objects.equals(this.currentRole, serverNodeForDescribeDBInstanceShardsOutput.currentRole) &&
+    return Objects.equals(this.connectionCount, serverNodeForDescribeDBInstanceShardsOutput.connectionCount) &&
+        Objects.equals(this.creationTime, serverNodeForDescribeDBInstanceShardsOutput.creationTime) &&
+        Objects.equals(this.currentRole, serverNodeForDescribeDBInstanceShardsOutput.currentRole) &&
+        Objects.equals(this.keyCount, serverNodeForDescribeDBInstanceShardsOutput.keyCount) &&
+        Objects.equals(this.maxMemory, serverNodeForDescribeDBInstanceShardsOutput.maxMemory) &&
         Objects.equals(this.nodeId, serverNodeForDescribeDBInstanceShardsOutput.nodeId) &&
         Objects.equals(this.status, serverNodeForDescribeDBInstanceShardsOutput.status) &&
+        Objects.equals(this.usedMemory, serverNodeForDescribeDBInstanceShardsOutput.usedMemory) &&
         Objects.equals(this.zoneId, serverNodeForDescribeDBInstanceShardsOutput.zoneId);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(currentRole, nodeId, status, zoneId);
+    return Objects.hash(connectionCount, creationTime, currentRole, keyCount, maxMemory, nodeId, status, usedMemory, zoneId);
   }
 
 
@@ -141,9 +251,14 @@ public class ServerNodeForDescribeDBInstanceShardsOutput {
     StringBuilder sb = new StringBuilder();
     sb.append("class ServerNodeForDescribeDBInstanceShardsOutput {\n");
     
+    sb.append("    connectionCount: ").append(toIndentedString(connectionCount)).append("\n");
+    sb.append("    creationTime: ").append(toIndentedString(creationTime)).append("\n");
     sb.append("    currentRole: ").append(toIndentedString(currentRole)).append("\n");
+    sb.append("    keyCount: ").append(toIndentedString(keyCount)).append("\n");
+    sb.append("    maxMemory: ").append(toIndentedString(maxMemory)).append("\n");
     sb.append("    nodeId: ").append(toIndentedString(nodeId)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append("    usedMemory: ").append(toIndentedString(usedMemory)).append("\n");
     sb.append("    zoneId: ").append(toIndentedString(zoneId)).append("\n");
     sb.append("}");
     return sb.toString();

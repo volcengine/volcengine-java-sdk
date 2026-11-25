@@ -51,6 +51,9 @@ public class EnableDBInstanceHARequest {
   @SerializedName("NodeNumber")
   private Integer nodeNumber = null;
 
+  @SerializedName("RetentionDays")
+  private Integer retentionDays = null;
+
   @SerializedName("ShardCapacity")
   private Integer shardCapacity = null;
 
@@ -180,6 +183,24 @@ public class EnableDBInstanceHARequest {
     this.nodeNumber = nodeNumber;
   }
 
+  public EnableDBInstanceHARequest retentionDays(Integer retentionDays) {
+    this.retentionDays = retentionDays;
+    return this;
+  }
+
+   /**
+   * Get retentionDays
+   * @return retentionDays
+  **/
+  @Schema(description = "")
+  public Integer getRetentionDays() {
+    return retentionDays;
+  }
+
+  public void setRetentionDays(Integer retentionDays) {
+    this.retentionDays = retentionDays;
+  }
+
   public EnableDBInstanceHARequest shardCapacity(Integer shardCapacity) {
     this.shardCapacity = shardCapacity;
     return this;
@@ -251,6 +272,7 @@ public class EnableDBInstanceHARequest {
         Objects.equals(this.instanceId, enableDBInstanceHARequest.instanceId) &&
         Objects.equals(this.multiAZ, enableDBInstanceHARequest.multiAZ) &&
         Objects.equals(this.nodeNumber, enableDBInstanceHARequest.nodeNumber) &&
+        Objects.equals(this.retentionDays, enableDBInstanceHARequest.retentionDays) &&
         Objects.equals(this.shardCapacity, enableDBInstanceHARequest.shardCapacity) &&
         Objects.equals(this.shardNumber, enableDBInstanceHARequest.shardNumber) &&
         Objects.equals(this.shardedCluster, enableDBInstanceHARequest.shardedCluster);
@@ -258,7 +280,7 @@ public class EnableDBInstanceHARequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(applyImmediately, clientToken, configureNodes, instanceId, multiAZ, nodeNumber, shardCapacity, shardNumber, shardedCluster);
+    return Objects.hash(applyImmediately, clientToken, configureNodes, instanceId, multiAZ, nodeNumber, retentionDays, shardCapacity, shardNumber, shardedCluster);
   }
 
 
@@ -273,6 +295,7 @@ public class EnableDBInstanceHARequest {
     sb.append("    instanceId: ").append(toIndentedString(instanceId)).append("\n");
     sb.append("    multiAZ: ").append(toIndentedString(multiAZ)).append("\n");
     sb.append("    nodeNumber: ").append(toIndentedString(nodeNumber)).append("\n");
+    sb.append("    retentionDays: ").append(toIndentedString(retentionDays)).append("\n");
     sb.append("    shardCapacity: ").append(toIndentedString(shardCapacity)).append("\n");
     sb.append("    shardNumber: ").append(toIndentedString(shardNumber)).append("\n");
     sb.append("    shardedCluster: ").append(toIndentedString(shardedCluster)).append("\n");

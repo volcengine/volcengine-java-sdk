@@ -21,6 +21,8 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import com.volcengine.redis.model.CapacityForDescribeDBInstancesOutput;
 import com.volcengine.redis.model.TagForDescribeDBInstancesOutput;
+import com.volcengine.redis.model.VIPsMsplbForDescribeDBInstancesOutput;
+import com.volcengine.redis.model.VIPv6sMsplbForDescribeDBInstancesOutput;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -106,8 +108,14 @@ public class InstanceForDescribeDBInstancesOutput {
   @SerializedName("VIP")
   private String VIP = null;
 
+  @SerializedName("VIPs_msplb")
+  private List<VIPsMsplbForDescribeDBInstancesOutput> viPsMsplb = null;
+
   @SerializedName("VIPv6")
   private String viPv6 = null;
+
+  @SerializedName("VIPv6s_msplb")
+  private List<VIPv6sMsplbForDescribeDBInstancesOutput> viPv6sMsplb = null;
 
   @SerializedName("VpcId")
   private String vpcId = null;
@@ -557,6 +565,33 @@ public class InstanceForDescribeDBInstancesOutput {
     this.VIP = VIP;
   }
 
+  public InstanceForDescribeDBInstancesOutput viPsMsplb(List<VIPsMsplbForDescribeDBInstancesOutput> viPsMsplb) {
+    this.viPsMsplb = viPsMsplb;
+    return this;
+  }
+
+  public InstanceForDescribeDBInstancesOutput addViPsMsplbItem(VIPsMsplbForDescribeDBInstancesOutput viPsMsplbItem) {
+    if (this.viPsMsplb == null) {
+      this.viPsMsplb = new ArrayList<VIPsMsplbForDescribeDBInstancesOutput>();
+    }
+    this.viPsMsplb.add(viPsMsplbItem);
+    return this;
+  }
+
+   /**
+   * Get viPsMsplb
+   * @return viPsMsplb
+  **/
+  @Valid
+  @Schema(description = "")
+  public List<VIPsMsplbForDescribeDBInstancesOutput> getViPsMsplb() {
+    return viPsMsplb;
+  }
+
+  public void setViPsMsplb(List<VIPsMsplbForDescribeDBInstancesOutput> viPsMsplb) {
+    this.viPsMsplb = viPsMsplb;
+  }
+
   public InstanceForDescribeDBInstancesOutput viPv6(String viPv6) {
     this.viPv6 = viPv6;
     return this;
@@ -573,6 +608,33 @@ public class InstanceForDescribeDBInstancesOutput {
 
   public void setViPv6(String viPv6) {
     this.viPv6 = viPv6;
+  }
+
+  public InstanceForDescribeDBInstancesOutput viPv6sMsplb(List<VIPv6sMsplbForDescribeDBInstancesOutput> viPv6sMsplb) {
+    this.viPv6sMsplb = viPv6sMsplb;
+    return this;
+  }
+
+  public InstanceForDescribeDBInstancesOutput addViPv6sMsplbItem(VIPv6sMsplbForDescribeDBInstancesOutput viPv6sMsplbItem) {
+    if (this.viPv6sMsplb == null) {
+      this.viPv6sMsplb = new ArrayList<VIPv6sMsplbForDescribeDBInstancesOutput>();
+    }
+    this.viPv6sMsplb.add(viPv6sMsplbItem);
+    return this;
+  }
+
+   /**
+   * Get viPv6sMsplb
+   * @return viPv6sMsplb
+  **/
+  @Valid
+  @Schema(description = "")
+  public List<VIPv6sMsplbForDescribeDBInstancesOutput> getViPv6sMsplb() {
+    return viPv6sMsplb;
+  }
+
+  public void setViPv6sMsplb(List<VIPv6sMsplbForDescribeDBInstancesOutput> viPv6sMsplb) {
+    this.viPv6sMsplb = viPv6sMsplb;
   }
 
   public InstanceForDescribeDBInstancesOutput vpcId(String vpcId) {
@@ -653,14 +715,16 @@ public class InstanceForDescribeDBInstancesOutput {
         Objects.equals(this.status, instanceForDescribeDBInstancesOutput.status) &&
         Objects.equals(this.tags, instanceForDescribeDBInstancesOutput.tags) &&
         Objects.equals(this.VIP, instanceForDescribeDBInstancesOutput.VIP) &&
+        Objects.equals(this.viPsMsplb, instanceForDescribeDBInstancesOutput.viPsMsplb) &&
         Objects.equals(this.viPv6, instanceForDescribeDBInstancesOutput.viPv6) &&
+        Objects.equals(this.viPv6sMsplb, instanceForDescribeDBInstancesOutput.viPv6sMsplb) &&
         Objects.equals(this.vpcId, instanceForDescribeDBInstancesOutput.vpcId) &&
         Objects.equals(this.zoneIds, instanceForDescribeDBInstancesOutput.zoneIds);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(blueGreenRole, capacity, chargeType, createTime, dataLayout, deletionProtection, engineVersion, expiredTime, instanceClass, instanceId, instanceName, multiAZ, nodeNumber, privateAddress, privatePort, projectName, regionId, serviceType, shardCapacity, shardNumber, shardedCluster, status, tags, VIP, viPv6, vpcId, zoneIds);
+    return Objects.hash(blueGreenRole, capacity, chargeType, createTime, dataLayout, deletionProtection, engineVersion, expiredTime, instanceClass, instanceId, instanceName, multiAZ, nodeNumber, privateAddress, privatePort, projectName, regionId, serviceType, shardCapacity, shardNumber, shardedCluster, status, tags, VIP, viPsMsplb, viPv6, viPv6sMsplb, vpcId, zoneIds);
   }
 
 
@@ -693,7 +757,9 @@ public class InstanceForDescribeDBInstancesOutput {
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     sb.append("    VIP: ").append(toIndentedString(VIP)).append("\n");
+    sb.append("    viPsMsplb: ").append(toIndentedString(viPsMsplb)).append("\n");
     sb.append("    viPv6: ").append(toIndentedString(viPv6)).append("\n");
+    sb.append("    viPv6sMsplb: ").append(toIndentedString(viPv6sMsplb)).append("\n");
     sb.append("    vpcId: ").append(toIndentedString(vpcId)).append("\n");
     sb.append("    zoneIds: ").append(toIndentedString(zoneIds)).append("\n");
     sb.append("}");
