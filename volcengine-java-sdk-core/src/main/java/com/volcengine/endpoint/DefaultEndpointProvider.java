@@ -434,7 +434,7 @@ public class DefaultEndpointProvider implements EndpointResolver {
         // --------------------------- tis ---------------------------
         DEFAULT_ENDPOINT_MAP.put("tis", new ServiceEndpointInfo(
                 "tis",
-                true,
+                false,
                 "",
                 ENDPOINT,
                 createRegionEndpointMap()
@@ -959,6 +959,14 @@ public class DefaultEndpointProvider implements EndpointResolver {
         // --------------------------- mse ---------------------------
         DEFAULT_ENDPOINT_MAP.put("mse", new ServiceEndpointInfo(
                 "mse",
+                false,
+                "",
+                ENDPOINT,
+                createRegionEndpointMap()
+        ));
+        // --------------------------- bytehouse ---------------------------
+        DEFAULT_ENDPOINT_MAP.put("bytehouse", new ServiceEndpointInfo(
+                "bytehouse",
                 false,
                 "",
                 ENDPOINT,
