@@ -58,15 +58,13 @@ If your version is **0.1.27 or earlier**, you need ByteDance Maven repository. I
 
 ##### Importing the BOM
 
-Replace `x.y.z` with the latest version available on Maven Central.
-
 ```xml
 <dependencyManagement>
     <dependencies>
         <dependency>
             <groupId>com.volcengine</groupId>
             <artifactId>volcengine-java-sdk-bom</artifactId>
-            <version>x.y.z</version>
+            <version>2.0.37</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -81,12 +79,12 @@ Replace `x.y.z` with the latest version available on Maven Central.
     <dependency>
         <groupId>com.volcengine</groupId>
         <artifactId>volcengine-java-sdk-vpc</artifactId>
-        <version>x.y.z</version>
+        <version>2.0.37</version>
     </dependency>
     <dependency>
         <groupId>com.volcengine</groupId>
         <artifactId>volcengine-java-sdk-ecs</artifactId>
-        <version>x.y.z</version>
+        <version>2.0.37</version>
     </dependency>
 </dependencies>
 ```
