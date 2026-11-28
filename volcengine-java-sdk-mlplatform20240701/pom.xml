@@ -10,6 +10,12 @@
     <artifactId>volcengine-java-sdk-mlplatform20240701</artifactId>
     <name>volcengine-java-sdk-mlplatform20240701</name>
     <description>The Java SDK for Volcengine mlplatform20240701</description>
+    <url>https://github.com/volcengine/volcengine-java-sdk</url>
+    <scm>
+        <url>https://github.com/volcengine/volcengine-java-sdk</url>
+        <connection>scm:git:https://github.com/volcengine/volcengine-java-sdk.git</connection>
+        <developerConnection>scm:git:https://github.com/volcengine/volcengine-java-sdk.git</developerConnection>
+    </scm>
     <dependencies>
         <dependency>
             <groupId>com.volcengine</groupId>

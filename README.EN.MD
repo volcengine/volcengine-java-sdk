@@ -2,6 +2,11 @@ English | [中文](README.md)
 
 # Volcengine SDK for Java
 
+> Volcengine unified Java SDK (`volcengine-java-sdk`, split into per-service `volcengine-java-sdk-*` submodules), generated from OpenAPI. **New Java projects should use these modules.** The legacy `com.volcengine:volc-sdk-java` remains supported for existing integrations. For TOS, TLS appenders and other products not covered here, use the corresponding product-specific SDK.
+>
+> - Install: add `com.volcengine:volcengine-java-sdk-<service>` dependencies in `pom.xml` as needed, see below
+> - Official docs: [SDK Guide (English)](./docs/0-Overview.md) | [中文](./docs/0-Overview-zh.md)
+
 ## Table of Contents
 
 * Requirements
@@ -59,7 +64,7 @@ If your version is **0.1.27 or earlier**, you need ByteDance Maven repository. I
         <dependency>
             <groupId>com.volcengine</groupId>
             <artifactId>volcengine-java-sdk-bom</artifactId>
-            <version>1.0.12</version>
+            <version>2.0.37</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -74,12 +79,12 @@ If your version is **0.1.27 or earlier**, you need ByteDance Maven repository. I
     <dependency>
         <groupId>com.volcengine</groupId>
         <artifactId>volcengine-java-sdk-vpc</artifactId>
-        <version>1.0.12</version>
+        <version>2.0.37</version>
     </dependency>
     <dependency>
         <groupId>com.volcengine</groupId>
         <artifactId>volcengine-java-sdk-ecs</artifactId>
-        <version>1.0.12</version>
+        <version>2.0.37</version>
     </dependency>
 </dependencies>
 ```

@@ -1,0 +1,29 @@
+name: Check POM Metadata
+
+on:
+  pull_request:
+    paths:
+      - 'pom.xml'
+      - '*/pom.xml'
+      - 'scripts/check_pom_metadata.py'
+      - 'scripts/sync_pom_metadata.py'
+  push:
+    branches: [master]
+    paths:
+      - 'pom.xml'
+      - '*/pom.xml'
+      - 'scripts/check_pom_metadata.py'
+      - 'scripts/sync_pom_metadata.py'
+  workflow_dispatch:
+
+jobs:
+  metadata-check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+
+      - name: Check POM metadata
+        run: python3 scripts/check_pom_metadata.py

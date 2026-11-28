@@ -35,6 +35,12 @@
     <artifactId>volcengine-java-sdk-core</artifactId>
     <name>volcengine-java-sdk-core</name>
     <description>The Java SDK for Volcengine core</description>
+    <url>https://github.com/volcengine/volcengine-java-sdk</url>
+    <scm>
+        <url>https://github.com/volcengine/volcengine-java-sdk</url>
+        <connection>scm:git:https://github.com/volcengine/volcengine-java-sdk.git</connection>
+        <developerConnection>scm:git:https://github.com/volcengine/volcengine-java-sdk.git</developerConnection>
+    </scm>
     <dependencies>
         <dependency>
             <groupId>junit</groupId>

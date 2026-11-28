@@ -10,6 +10,12 @@
     <artifactId>volcengine-java-sdk-translate20250301</artifactId>
     <name>volcengine-java-sdk-translate20250301</name>
     <description>The Java SDK for Volcengine translate20250301</description>
+    <url>https://github.com/volcengine/volcengine-java-sdk</url>
+    <scm>
+        <url>https://github.com/volcengine/volcengine-java-sdk</url>
+        <connection>scm:git:https://github.com/volcengine/volcengine-java-sdk.git</connection>
+        <developerConnection>scm:git:https://github.com/volcengine/volcengine-java-sdk.git</developerConnection>
+    </scm>
     <dependencies>
         <dependency>
             <groupId>com.volcengine</groupId>

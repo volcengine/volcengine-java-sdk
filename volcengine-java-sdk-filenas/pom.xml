@@ -10,6 +10,12 @@
     <artifactId>volcengine-java-sdk-filenas</artifactId>
     <name>volcengine-java-sdk-filenas</name>
     <description>The Java SDK for Volcengine filenas</description>
+    <url>https://github.com/volcengine/volcengine-java-sdk</url>
+    <scm>
+        <url>https://github.com/volcengine/volcengine-java-sdk</url>
+        <connection>scm:git:https://github.com/volcengine/volcengine-java-sdk.git</connection>
+        <developerConnection>scm:git:https://github.com/volcengine/volcengine-java-sdk.git</developerConnection>
+    </scm>
     <dependencies>
         <dependency>
             <groupId>com.volcengine</groupId>

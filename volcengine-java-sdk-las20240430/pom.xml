@@ -10,6 +10,12 @@
     <artifactId>volcengine-java-sdk-las20240430</artifactId>
     <name>volcengine-java-sdk-las20240430</name>
     <description>The Java SDK for Volcengine las20240430</description>
+    <url>https://github.com/volcengine/volcengine-java-sdk</url>
+    <scm>
+        <url>https://github.com/volcengine/volcengine-java-sdk</url>
+        <connection>scm:git:https://github.com/volcengine/volcengine-java-sdk.git</connection>
+        <developerConnection>scm:git:https://github.com/volcengine/volcengine-java-sdk.git</developerConnection>
+    </scm>
     <dependencies>
         <dependency>
             <groupId>com.volcengine</groupId>

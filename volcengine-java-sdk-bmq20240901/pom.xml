@@ -10,6 +10,12 @@
     <artifactId>volcengine-java-sdk-bmq20240901</artifactId>
     <name>volcengine-java-sdk-bmq20240901</name>
     <description>The Java SDK for Volcengine bmq20240901</description>
+    <url>https://github.com/volcengine/volcengine-java-sdk</url>
+    <scm>
+        <url>https://github.com/volcengine/volcengine-java-sdk</url>
+        <connection>scm:git:https://github.com/volcengine/volcengine-java-sdk.git</connection>
+        <developerConnection>scm:git:https://github.com/volcengine/volcengine-java-sdk.git</developerConnection>
+    </scm>
     <dependencies>
         <dependency>
             <groupId>com.volcengine</groupId>
