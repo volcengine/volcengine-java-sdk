@@ -5,7 +5,8 @@
 1. XML 良构；
 2. 字面包含指向官方 GitHub 仓库的 <url>（禁止 API 端点 open.volcengineapi.com
    与数字 ID 文档地址）；
-3. <scm> 字面包含 git connection。
+3. <scm> 字面包含合法且指向官方 GitHub 仓库的 <url>、<connection> 与
+   <developerConnection>。
 任一不过退出 1。修复：python3 scripts/sync_pom_metadata.py（子模块），
 根 POM 手工维护。
 """
@@ -17,6 +18,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 NS = "{http://maven.apache.org/POM/4.0.0}"
 EXPECTED_REPO = "https://github.com/volcengine/volcengine-java-sdk"
+EXPECTED_SCM_URL = "https://github.com/volcengine/volcengine-java-sdk"
+EXPECTED_SCM_CONNECTION = "scm:git:https://github.com/volcengine/volcengine-java-sdk.git"
+EXPECTED_SCM_DEV_CONNECTION = (
+    "scm:git:https://github.com/volcengine/volcengine-java-sdk.git"
+)
 FORBIDDEN_URL_PARTS = ("open.volcengineapi.com", "/docs/")
 
 
@@ -29,6 +35,15 @@ def all_poms():
         and (path / "pom.xml").is_file()
     )
     return poms
+
+
+def check_scm_field(rel, scm, tag, expected, errors):
+    elem = scm.find(NS + tag) if scm is not None else None
+    got = (elem.text or "").strip() if elem is not None else "<missing>"
+    if got != expected:
+        errors.append(
+            "{}: <scm><{}> must be {} (got {})".format(rel, tag, expected, got)
+        )
 
 
 def check_one(pom_path, errors):
@@ -53,11 +68,11 @@ def check_one(pom_path, errors):
             )
 
     scm = project.find(NS + "scm")
-    connection = scm.find(NS + "connection") if scm is not None else None
-    if connection is None or not (connection.text or "").strip().startswith(
-        "scm:git:"
-    ):
-        errors.append("{}: missing <scm><connection>".format(rel))
+    check_scm_field(rel, scm, "url", EXPECTED_SCM_URL, errors)
+    check_scm_field(rel, scm, "connection", EXPECTED_SCM_CONNECTION, errors)
+    check_scm_field(
+        rel, scm, "developerConnection", EXPECTED_SCM_DEV_CONNECTION, errors
+    )
 
 
 def main():

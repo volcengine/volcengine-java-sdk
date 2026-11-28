@@ -12,9 +12,9 @@
     <description>The Java SDK for Volcengine rdsmysqlv2</description>
     <url>https://github.com/volcengine/volcengine-java-sdk</url>
     <scm>
-        <url>scm:git:https://github.com/volcengine/volcengine-java-sdk.git</url>
+        <url>https://github.com/volcengine/volcengine-java-sdk</url>
         <connection>scm:git:https://github.com/volcengine/volcengine-java-sdk.git</connection>
-        <developerConnection>scm:https://github.com/volcengine/volcengine-java-sdk.git</developerConnection>
+        <developerConnection>scm:git:https://github.com/volcengine/volcengine-java-sdk.git</developerConnection>
     </scm>
     <dependencies>
         <dependency>

@@ -1,30 +1,44 @@
 #!/usr/bin/env python3
-"""给全部子模块 POM 注入显式 url/scm。
+"""给全部子模块 POM 注入或同步显式 url/scm。
 
 背景：子 POM 仅靠 parent 继承 url/scm，发布到 Maven Central 的制品 POM
-不含字面字段，基线审计（与 Maven Central 检索）按缺失计。本脚本把与根
-POM 一致的 url/scm 块显式写入每个子 POM，使发布制品自描述。
+不含字面字段，基线审计（与 Maven Central 检索）按缺失计。本脚本以根
+pom.xml 的 <url>/<scm> 为单一事实源，同步写入每个子 POM，使发布制品自描述。
 
-幂等：已存在同值 url/scm 的 POM 跳过；codegen 重新生成后可直接重跑。
-仅管理 <url>/<scm> 两个元素，其余内容逐字节不动。
+幂等：已与根 POM 完全一致的 POM 跳过；缺失或失配时原地更新 <url>/<scm>，
+其余内容逐字节不动。
 """
 
 import re
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REPO_URL = "https://github.com/volcengine/volcengine-java-sdk"
-GIT_URL = "scm:git:https://github.com/volcengine/volcengine-java-sdk.git"
-DEVCONNECTION = "scm:https://github.com/volcengine/volcengine-java-sdk.git"
+NS = "{http://maven.apache.org/POM/4.0.0}"
+TOP_URL_RE = re.compile(r"(?ms)^    <url>.*?</url>")
+TOP_SCM_RE = re.compile(r"(?ms)^    <scm>.*?</scm>")
 
-SCM_BLOCK = """    <url>{repo_url}</url>
-    <scm>
-        <url>{git_url}</url>
-        <connection>{git_url}</connection>
-        <developerConnection>{dev}</developerConnection>
-    </scm>
-""".format(repo_url=REPO_URL, git_url=GIT_URL, dev=DEVCONNECTION)
+
+def load_root_metadata():
+    root = ET.parse(ROOT / "pom.xml").getroot()
+    repo_url = (root.findtext(NS + "url") or "").strip()
+    scm = root.find(NS + "scm")
+    scm_url = (scm.findtext(NS + "url") or "").strip() if scm is not None else ""
+    scm_conn = (scm.findtext(NS + "connection") or "").strip() if scm is not None else ""
+    scm_dev = (
+        (scm.findtext(NS + "developerConnection") or "").strip()
+        if scm is not None
+        else ""
+    )
+    if not all((repo_url, scm_url, scm_conn, scm_dev)):
+        raise SystemExit("pom.xml: missing <url> or <scm> fields in root POM")
+    return {
+        "repo_url": repo_url,
+        "scm_url": scm_url,
+        "scm_conn": scm_conn,
+        "scm_dev": scm_dev,
+    }
 
 
 def child_poms():
@@ -36,39 +50,99 @@ def child_poms():
     )
 
 
-def sync_one(pom_path):
+def matches_expected(project, meta):
+    url = project.find(NS + "url")
+    scm = project.find(NS + "scm")
+    if url is None or scm is None:
+        return False
+    return (
+        (url.text or "").strip() == meta["repo_url"]
+        and (scm.findtext(NS + "url") or "").strip() == meta["scm_url"]
+        and (scm.findtext(NS + "connection") or "").strip() == meta["scm_conn"]
+        and (scm.findtext(NS + "developerConnection") or "").strip() == meta["scm_dev"]
+        and len(list(scm)) == 3
+    )
+
+
+def sync_one(pom_path, meta):
     text = pom_path.read_text(encoding="utf-8")
-    if REPO_URL in text and GIT_URL in text:
+    try:
+        project = ET.fromstring(text)
+    except ET.ParseError as exc:
+        raise SystemExit("{}: malformed XML: {}".format(pom_path, exc))
+
+    if matches_expected(project, meta):
         return "skipped"
 
-    if "<url>" in text or "<scm>" in text:
-        raise SystemExit(
-            "{}: existing url/scm differs from expected values; "
-            "resolve manually before re-running".format(pom_path)
-        )
+    url_block = "    <url>{repo_url}</url>".format(**meta)
+    scm_block = (
+        "    <scm>\n"
+        "        <url>{scm_url}</url>\n"
+        "        <connection>{scm_conn}</connection>\n"
+        "        <developerConnection>{scm_dev}</developerConnection>\n"
+        "    </scm>"
+    ).format(**meta)
 
-    # 锚定 </description> 行尾：所有子 POM 都有且唯一，且 Maven 模型顺序上
-    # url/scm 紧随 description 之后合法，不受后续 dependencies/
-    # dependencyManagement/properties 等块差异影响。
-    anchor = "</description>\n"
-    if text.count(anchor) != 1:
-        raise SystemExit(
-            "{}: unexpected POM layout (single description anchor missing)".format(
-                pom_path
+    has_url = project.find(NS + "url") is not None
+    has_scm = project.find(NS + "scm") is not None
+    updated = text
+
+    if has_url:
+        updated, count = TOP_URL_RE.subn(lambda _: url_block, updated, count=1)
+        if count != 1:
+            raise SystemExit("{}: failed to locate top-level <url> block".format(pom_path))
+    if has_scm:
+        updated, count = TOP_SCM_RE.subn(lambda _: scm_block, updated, count=1)
+        if count != 1:
+            raise SystemExit("{}: failed to locate top-level <scm> block".format(pom_path))
+
+    if not has_url and not has_scm:
+        anchor = "</description>\n"
+        if updated.count(anchor) != 1:
+            raise SystemExit(
+                "{}: unexpected POM layout (single description anchor missing)".format(
+                    pom_path
+                )
             )
+        updated = updated.replace(
+            anchor, anchor + url_block + "\n" + scm_block + "\n", 1
         )
-    updated = text.replace(anchor, anchor + SCM_BLOCK, 1)
+    elif not has_url:
+        anchor = "</description>\n"
+        if updated.count(anchor) != 1:
+            raise SystemExit(
+                "{}: unexpected POM layout (single description anchor missing)".format(
+                    pom_path
+                )
+            )
+        updated = updated.replace(anchor, anchor + url_block + "\n", 1)
+    elif not has_scm:
+        anchor = url_block + "\n"
+        if updated.count(anchor) != 1:
+            raise SystemExit(
+                "{}: unexpected POM layout (single top-level <url> anchor missing)".format(
+                    pom_path
+                )
+            )
+        updated = updated.replace(anchor, anchor + scm_block + "\n", 1)
+
+    verified = ET.fromstring(updated)
+    if not matches_expected(verified, meta):
+        raise SystemExit("{}: post-sync verification failed".format(pom_path))
+
     pom_path.write_text(updated, encoding="utf-8")
     return "updated"
 
 
 def main():
+    meta = load_root_metadata()
+    poms = child_poms()
     counts = {"updated": 0, "skipped": 0}
-    for pom_path in child_poms():
-        counts[sync_one(pom_path)] += 1
+    for pom_path in poms:
+        counts[sync_one(pom_path, meta)] += 1
     print(
         "[sync-pom] updated {updated}, already in sync {skipped}, "
-        "total {total}".format(total=len(child_poms()), **counts)
+        "total {total}".format(total=len(poms), **counts)
     )
 
 
