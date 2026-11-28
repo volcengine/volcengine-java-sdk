@@ -278,6 +278,9 @@ public class CLIConfigCredentialProvider implements Provider {
                 return new StaticCredentialProvider(
                         new CredentialValue(ak, sk, sessionToken, PROVIDER_NAME), 0);
             }
+            // "iamrole" is the canonical mode for STS AssumeRole profiles.
+            // "ramrolearn" is the legacy name, still accepted as a
+            // compatibility alias with identical behavior.
             case "ramrolearn":
             case "iamrole": {
                 String ak = getStringValue(profileData, "access-key");
@@ -293,7 +296,7 @@ public class CLIConfigCredentialProvider implements Provider {
                     throw new ApiException(PROVIDER_NAME + ": role-name and account-id are required for iamrole mode in profile '" + profile + "'");
                 }
 
-                Provider d = new StsAssumeRoleProvider(ak, sk,
+                Provider d = newStsAssumeRoleProvider(ak, sk,
                         sourceSessionToken == null ? "" : sourceSessionToken,
                         roleName, accountId);
                 applySimpleError(d);
@@ -329,6 +332,16 @@ public class CLIConfigCredentialProvider implements Provider {
             default:
                 throw new ApiException(PROVIDER_NAME + ": unsupported mode: " + mode);
         }
+    }
+
+    /**
+     * Creates the STS AssumeRole delegate for {@code iamrole} profiles.
+     * Package-private so unit tests can substitute a provider that does not
+     * call STS.
+     */
+    StsAssumeRoleProvider newStsAssumeRoleProvider(String accessKey, String secretKey, String sessionToken,
+                                                   String roleName, String accountId) {
+        return new StsAssumeRoleProvider(accessKey, secretKey, sessionToken, roleName, accountId);
     }
 
     private Provider loadConsoleLoginProvider(Map<String, Object> profileData, String profile,
