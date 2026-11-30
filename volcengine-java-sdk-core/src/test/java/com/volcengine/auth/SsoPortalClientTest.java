@@ -5,6 +5,8 @@ import com.volcengine.EndpointTestSupport;
 import java.io.*;
 import java.net.*;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.BeforeClass;
@@ -113,26 +115,34 @@ public class SsoPortalClientTest {
         return cache;
     }
 
+    /** SsoRefreshProvider 每次 refresh 都从磁盘读 token 缓存，这里把缓存写进临时文件。 */
+    private static Path cacheFile(boolean expired) throws IOException {
+        Path file = Files.createTempFile("sso-token-cache", ".json");
+        file.toFile().deleteOnExit();
+        Files.write(file, new com.google.gson.Gson().toJson(cache(expired)).getBytes(StandardCharsets.UTF_8));
+        return file;
+    }
+
     @Test public void testProvider_publicCredentialGetRejectsOAuthAndPortalBeforeNetwork() throws Exception {
         for (boolean expired : new boolean[]{false, true}) {
             for (String payload : EndpointTestSupport.maliciousInputs()) {
                 if (payload.trim().isEmpty()) continue;
-                SsoTokenCache snapshot = cache(expired);
-                CredentialProvider provider = new CredentialProvider(new SsoRefreshProvider(snapshot, "test-account", "test-role", payload, null));
+                Path cacheFile = cacheFile(expired);
+                byte[] before = Files.readAllBytes(cacheFile);
+                CredentialProvider provider = new CredentialProvider(new SsoRefreshProvider(cacheFile, "test-account", "test-role", payload, false));
                 ApiException e = assertThrows(ApiException.class, provider::get);
                 assertTrue(e.getMessage().contains("InvalidRegion:"));
-                assertEquals("<TEST_ACCESS_TOKEN>", snapshot.getAccessToken());
-                assertEquals("<TEST_REFRESH_TOKEN>", snapshot.getRefreshToken());
+                assertArrayEquals(before, Files.readAllBytes(cacheFile));
                 assertEquals(0, connections.get());
             }
         }
     }
 
     @Test public void testProvider_failureDoesNotPolluteNextValidProvider() throws Exception {
-        CredentialProvider bad = new CredentialProvider(new SsoRefreshProvider(cache(true), "test-account", "test-role", "cn/beijing", null));
+        CredentialProvider bad = new CredentialProvider(new SsoRefreshProvider(cacheFile(true), "test-account", "test-role", "cn/beijing", false));
         assertThrows(ApiException.class, bad::get);
         assertEquals(0, connections.get());
-        CredentialProvider good = new CredentialProvider(new SsoRefreshProvider(cache(true), "test-account", "test-role", null, null));
+        CredentialProvider good = new CredentialProvider(new SsoRefreshProvider(cacheFile(true), "test-account", "test-role", null, false));
         CredentialValue value = good.get();
         assertEquals("<TEST_AK>", value.getAk());
         assertEquals(2, connections.get());

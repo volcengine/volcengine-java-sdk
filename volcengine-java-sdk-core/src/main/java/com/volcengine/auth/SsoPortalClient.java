@@ -36,12 +36,25 @@ class SsoPortalClient {
     private static final int RETRY_INTERVAL_MS = 1000;
 
     private final String region;
+    // Explicit base URLs set only by the test-only constructor; null means the
+    // endpoints are derived from the (validated) region at request time.
+    private final String oauthBaseUrl;
+    private final String portalBaseUrl;
     private final Gson gson = new Gson();
 
     SsoPortalClient(String region) {
         // 缺失值（null、空串或纯空白）沿用原有逻辑回落到默认 region；其余值沿用原有逻辑先 trim，
         // 请求前对 trim 后（即实际拼进域名）的值做校验。
         this.region = (region == null || region.trim().isEmpty()) ? "cn-beijing" : region.trim();
+        this.oauthBaseUrl = null;
+        this.portalBaseUrl = null;
+    }
+
+    /** Test-only constructor pointing both endpoints at explicit base URLs. */
+    SsoPortalClient(String oauthBaseUrl, String portalBaseUrl) {
+        this.region = null;
+        this.oauthBaseUrl = oauthBaseUrl;
+        this.portalBaseUrl = portalBaseUrl;
     }
 
     private String resolveEndpoint(String template) throws ApiException {
@@ -60,7 +73,7 @@ class SsoPortalClient {
      */
     OAuthTokenResponse refreshToken(String clientId, String clientSecret, String refreshToken)
             throws ApiException {
-        String url = resolveEndpoint(OAUTH_BASE_URL_TEMPLATE) + "/token";
+        String url = (oauthBaseUrl != null ? oauthBaseUrl : resolveEndpoint(OAUTH_BASE_URL_TEMPLATE)) + "/token";
         OAuthTokenRequest req = new OAuthTokenRequest();
         req.grantType = "refresh_token";
         req.clientId = clientId;
@@ -93,7 +106,8 @@ class SsoPortalClient {
      */
     RoleCredentialsResult getRoleCredentials(String accessToken, String accountId, String roleName)
             throws ApiException {
-        String baseUrl = resolveEndpoint(PORTAL_BASE_URL_TEMPLATE) + PORTAL_CREDENTIALS_PATH;
+        String baseUrl = (portalBaseUrl != null ? portalBaseUrl : resolveEndpoint(PORTAL_BASE_URL_TEMPLATE))
+                + PORTAL_CREDENTIALS_PATH;
         String url = baseUrl
                 + "?account_id=" + urlEncode(accountId)
                 + "&role_name=" + urlEncode(roleName);

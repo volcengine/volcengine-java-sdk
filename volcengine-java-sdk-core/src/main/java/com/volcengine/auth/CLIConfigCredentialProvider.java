@@ -12,6 +12,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.security.MessageDigest;
 import java.util.Map;
+import java.util.function.Function;
 
 /**
  * Provider that resolves credentials from the Volcengine CLI {@code config.json}.
@@ -21,11 +22,15 @@ import java.util.Map;
  *   <li>{@link #isExpired()} / {@link #retrieve()} are pure reads.</li>
  *   <li>{@link #refresh()} is the only method that mutates state. Every call
  *       re-reads the CLI config and rebuilds the delegate so profile, mode, and
- *       AK changes are picked up at the next expiry boundary. The previous
- *       delegate's in-memory state (e.g. SsoTokenCache snapshot) is discarded;
- *       in-flight RT rotation is still protected by the delegate's own
- *       invalid_grant disk-reload fallback.</li>
+ *       AK changes are picked up at the next expiry boundary; sso /
+ *       console-login delegates re-read their token cache on every refresh.</li>
  * </ul>
+ *
+ * <p>By default sso / console-login refreshes stay in memory and no file is
+ * written. {@link #refreshCliCredentials(String, String)} and
+ * {@link #createPersistent(String, String)} additionally write refreshed tokens
+ * back to the shared token cache ({@link CLITokenCacheStore}) so ve and other
+ * processes reuse them.
  *
  * <p>Intended to be wrapped in a {@link CredentialProvider}, which serializes
  * refresh through a {@link java.util.concurrent.locks.ReadWriteLock} and
@@ -40,7 +45,11 @@ public class CLIConfigCredentialProvider implements Provider {
 
     private final String profileName;
     private final String configPath;
+    // persistent makes sso / console-login delegates write refreshed tokens
+    // back to the shared token cache.
+    private final boolean persistent;
     private Provider delegate;
+    private volatile Exception lastPersistError;
     private boolean simpleError;
     private boolean simpleErrorConfigured;
 
@@ -78,8 +87,69 @@ public class CLIConfigCredentialProvider implements Provider {
     }
 
     public CLIConfigCredentialProvider(String profileName, String configPath) {
+        this(profileName, configPath, false);
+    }
+
+    private CLIConfigCredentialProvider(String profileName, String configPath, boolean persistent) {
         this.profileName = profileName;
         this.configPath = configPath;
+        this.persistent = persistent;
+    }
+
+    /**
+     * Returns a provider like {@link #CLIConfigCredentialProvider(String, String)}
+     * whose sso / console-login renewals are written back to the shared token
+     * cache, for callers that reuse one credential object for a long time:
+     * the first retrieval and every later renewal are written back, so
+     * {@link #refreshCliCredentials(String, String)} is not needed separately.
+     * Wrap it in a {@link CredentialProvider} as usual; the reason of a failed
+     * write-back is available from {@link #getLastPersistError()}.
+     */
+    public static CLIConfigCredentialProvider createPersistent(String profileName, String configPath) {
+        return new CLIConfigCredentialProvider(profileName, configPath, true);
+    }
+
+    /**
+     * Explicitly resolves the credentials of a CLI profile. For console-login
+     * and sso modes an expired token is refreshed with the cached refresh_token
+     * and written back to the token cache per the shared cache protocol, so ve
+     * and other processes reuse it. Other modes do not use a token cache and
+     * return their credentials directly ({@link CLIRefreshResult#isRefreshed()}
+     * is false).
+     *
+     * <p>{@code profileName} and {@code configPath} have the same meaning as in
+     * {@link #CLIConfigCredentialProvider(String, String)}; null selects the
+     * defaults. A failed write-back does not throw: the credentials are still
+     * returned and {@link CLIRefreshResult#getPersistError()} reports the cause.
+     */
+    public static CLIRefreshResult refreshCliCredentials(String profileName, String configPath) throws ApiException {
+        CLIConfigCredentialProvider p = createPersistent(profileName, configPath);
+        p.refresh();
+        CredentialValue value = p.retrieve();
+        CLITokenCacheStore.Outcome o = outcomeOf(p.delegate);
+        if (o == null) {
+            return new CLIRefreshResult(value, false, false, null);
+        }
+        return new CLIRefreshResult(value, o.refreshed, o.persisted, o.persistError);
+    }
+
+    /**
+     * Returns why the latest renewal failed to write back to the token cache;
+     * null when it succeeded, was skipped (another process writing, cache
+     * deleted or already updated), or the mode is not sso / console-login.
+     */
+    public Exception getLastPersistError() {
+        return lastPersistError;
+    }
+
+    private static CLITokenCacheStore.Outcome outcomeOf(Provider d) {
+        if (d instanceof ConsoleLoginRefreshProvider) {
+            return ((ConsoleLoginRefreshProvider) d).getLastOutcome();
+        }
+        if (d instanceof SsoRefreshProvider) {
+            return ((SsoRefreshProvider) d).getLastOutcome();
+        }
+        return null;
     }
 
     /**
@@ -132,10 +202,13 @@ public class CLIConfigCredentialProvider implements Provider {
     public void refresh() throws ApiException {
         // Always re-read the CLI config and rebuild the delegate on refresh.
         // This is what makes profile / mode / AK changes (made by the user or
-        // by `ve` cli) take effect at the next expiry boundary. The delegate's
-        // own invalid_grant fallback handles in-flight RT rotation, so losing
-        // the previous delegate's in-memory state on rebuild is safe.
-        this.delegate = loadFromConfig();
+        // by `ve` cli) take effect at the next expiry boundary. sso /
+        // console-login delegates re-read their token cache on every refresh,
+        // so no in-memory token state needs to survive the rebuild.
+        Provider d = loadFromConfig();
+        this.delegate = d;
+        CLITokenCacheStore.Outcome o = outcomeOf(d);
+        this.lastPersistError = o == null ? null : o.persistError;
     }
 
     @Override
@@ -205,7 +278,11 @@ public class CLIConfigCredentialProvider implements Provider {
                 return new StaticCredentialProvider(
                         new CredentialValue(ak, sk, sessionToken, PROVIDER_NAME), 0);
             }
-            case "ramrolearn": {
+            // "iamrole" is the canonical mode for STS AssumeRole profiles.
+            // "ramrolearn" is the legacy name, still accepted as a
+            // compatibility alias with identical behavior.
+            case "ramrolearn":
+            case "iamrole": {
                 String ak = getStringValue(profileData, "access-key");
                 String sk = getStringValue(profileData, "secret-key");
                 String sourceSessionToken = getStringValue(profileData, "session-token");
@@ -213,13 +290,13 @@ public class CLIConfigCredentialProvider implements Provider {
                 String accountId = getStringValue(profileData, "account-id");
 
                 if (isNullOrEmpty(ak) || isNullOrEmpty(sk)) {
-                    throw new ApiException(PROVIDER_NAME + ": access-key and secret-key are required for RamRoleArn mode in profile '" + profile + "'");
+                    throw new ApiException(PROVIDER_NAME + ": access-key and secret-key are required for iamrole mode in profile '" + profile + "'");
                 }
                 if (isNullOrEmpty(roleName) || isNullOrEmpty(accountId)) {
-                    throw new ApiException(PROVIDER_NAME + ": role-name and account-id are required for RamRoleArn mode in profile '" + profile + "'");
+                    throw new ApiException(PROVIDER_NAME + ": role-name and account-id are required for iamrole mode in profile '" + profile + "'");
                 }
 
-                Provider d = new StsAssumeRoleProvider(ak, sk,
+                Provider d = newStsAssumeRoleProvider(ak, sk,
                         sourceSessionToken == null ? "" : sourceSessionToken,
                         roleName, accountId);
                 applySimpleError(d);
@@ -257,6 +334,16 @@ public class CLIConfigCredentialProvider implements Provider {
         }
     }
 
+    /**
+     * Creates the STS AssumeRole delegate for {@code iamrole} profiles.
+     * Package-private so unit tests can substitute a provider that does not
+     * call STS.
+     */
+    StsAssumeRoleProvider newStsAssumeRoleProvider(String accessKey, String secretKey, String sessionToken,
+                                                   String roleName, String accountId) {
+        return new StsAssumeRoleProvider(accessKey, secretKey, sessionToken, roleName, accountId);
+    }
+
     private Provider loadConsoleLoginProvider(Map<String, Object> profileData, String profile,
                                               Path configFilePath) throws ApiException {
         String loginSession = getStringValue(profileData, "login-session");
@@ -269,11 +356,11 @@ public class CLIConfigCredentialProvider implements Provider {
                 ? Paths.get(customCacheDir).toAbsolutePath().normalize()
                 : configFilePath.getParent().resolve("login").resolve("cache");
 
-        // ConsoleLoginRefreshProvider owns disk reads, refresh and the
-        // invalid_grant fallback. Triggering refresh() here surfaces missing-cache
-        // / parse / expired-without-RT errors at provider construction time so
-        // failures look the same as before.
-        Provider d = new ConsoleLoginRefreshProvider(loginSession, cacheDir);
+        // ConsoleLoginRefreshProvider owns disk reads, refresh and the optional
+        // write-back. Triggering refresh() here surfaces missing-cache / parse /
+        // expired-without-RT errors at provider construction time so failures
+        // look the same as before.
+        Provider d = new ConsoleLoginRefreshProvider(loginSession, cacheDir, persistent);
         d.refresh();
         return d;
     }
@@ -310,36 +397,6 @@ public class CLIConfigCredentialProvider implements Provider {
         Path configDir = resolveConfigPath().getParent();
         Path tokenCachePath = configDir.resolve("sso").resolve("cache").resolve(cacheFileName);
 
-        if (!Files.exists(tokenCachePath)) {
-            throw new ApiException(PROVIDER_NAME + ": SSO token cache file not found: " + tokenCachePath
-                    + ", please run 've sso login'");
-        }
-
-        String tokenContent;
-        try {
-            tokenContent = new String(Files.readAllBytes(tokenCachePath), StandardCharsets.UTF_8);
-        } catch (IOException e) {
-            throw new ApiException(PROVIDER_NAME + ": failed to read SSO token cache: " + tokenCachePath
-                    + " - please run 've sso login'. Cause: " + e.getMessage());
-        }
-
-        Gson gson = new Gson();
-        SsoTokenCache tokenCache;
-        try {
-            tokenCache = gson.fromJson(tokenContent, SsoTokenCache.class);
-        } catch (Exception e) {
-            throw new ApiException(PROVIDER_NAME + ": failed to parse SSO token cache"
-                    + " - please run 've sso login'. Cause: " + e.getMessage());
-        }
-        if (tokenCache == null) {
-            throw new ApiException(PROVIDER_NAME + ": SSO token cache file is empty, please run 've sso login'");
-        }
-
-        String accessToken = tokenCache.getAccessToken();
-        if (isNullOrEmpty(accessToken)) {
-            throw new ApiException(PROVIDER_NAME + ": SSO token cache missing access_token, please run 've sso login'");
-        }
-
         // Resolve role identity from profile
         String accountId = getStringValue(profileData, "account-id");
         String roleName = getStringValue(profileData, "role-name");
@@ -350,16 +407,16 @@ public class CLIConfigCredentialProvider implements Provider {
             throw new ApiException(PROVIDER_NAME + ": role-name not found in SSO profile '" + profile + "'");
         }
 
-        // SsoRefreshProvider owns long-lived in-memory state and refresh logic.
-        // tokenCachePath is passed so the provider can reload disk on invalid_grant.
-        // Calling refresh() here surfaces missing-token / network errors at
-        // construction time so failures look the same as before.
-        Provider d = new SsoRefreshProvider(tokenCache, accountId, roleName, region, tokenCachePath);
+        // SsoRefreshProvider owns token cache reads, refresh and the optional
+        // write-back. Calling refresh() here surfaces missing-cache /
+        // missing-token / network errors at construction time so failures look
+        // the same as before.
+        Provider d = new SsoRefreshProvider(tokenCachePath, accountId, roleName, region, persistent);
         d.refresh();
         return d;
     }
 
-    private static String computeTokenCacheFileName(String startUrl, String sessionName) throws ApiException {
+    static String computeTokenCacheFileName(String startUrl, String sessionName) throws ApiException {
         try {
             // Match Go implementation: JSON {"start_url":"...","session_name":"..."}
             String json = "{\"start_url\":\"" + escapeJsonString(startUrl)
@@ -405,10 +462,19 @@ public class CLIConfigCredentialProvider implements Provider {
     }
 
     private Path resolveConfigPath() {
+        return resolveConfigPath(configPath, System::getenv);
+    }
+
+    /**
+     * Resolves the CLI config file: explicit {@code configPath}, else
+     * {@code VOLCENGINE_CLI_CONFIG_FILE}, else {@code ~/.volcengine/config.json}. Shared with
+     * {@link CLIOrDefaultCredentialProvider} so both read the same file.
+     */
+    static Path resolveConfigPath(String configPath, Function<String, String> getenv) {
         if (!isNullOrEmpty(configPath)) {
             return Paths.get(configPath).toAbsolutePath().normalize();
         }
-        String envPath = System.getenv("VOLCENGINE_CLI_CONFIG_FILE");
+        String envPath = getenv.apply("VOLCENGINE_CLI_CONFIG_FILE");
         if (!isNullOrEmpty(envPath)) {
             return Paths.get(envPath).toAbsolutePath().normalize();
         }
