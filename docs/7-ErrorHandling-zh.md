@@ -27,7 +27,7 @@ JSON 包含 `type`、`error`、可选 `code` / `message`、`response` 和可选 
 
 既有 `ApiException` 构造函数、`toString()`、`Provider` 接口和客户异常对象身份保持兼容，VE 继续使用 checked 异常。SDK 的响应读取失败分类为 `ReadError`，解码 / 转换失败为 `SerializationError`，缺少服务错误码或非标准响应为 `UnknownError`，STS 凭证校验失败为 `InvalidCredentials`。即使没有 RequestId，也会创建包含分类的元数据；空 ID 不代表生成了替代 ID。正常业务错误保留服务端错误码。
 
-`new ApiClient().setSimpleError(true)` 显式启用 `code: message` 显示，覆盖 HTTP 200 业务错误及绑定的内置 STS provider，包括直接使用或通过默认链使用的 CLI `ramrolearn` / `oidc` 模式，首次 STS 请求及委托重建后均生效。开关切换会更新当前内置 STS 委托，设为 `false` 恢复原有显示，快照与底层原因仍保留。TOP 调用默认拒绝业务错误，也识别根层 `errorcode` / `message`。通用调用默认保留原有成功 Map 行为，设置 `setCommonBusinessErrorEnabled(true)` 后才拒绝 HTTP 200 业务错误。既有成功返回 null 的情况保持不变。
+`new ApiClient().setSimpleError(true)` 显式启用 `code: message` 显示，覆盖 HTTP 200 业务错误及绑定的内置 STS provider，包括直接使用或通过默认链使用的 CLI `iamrole` / `oidc` 模式，首次 STS 请求及委托重建后均生效。开关切换会更新当前内置 STS 委托，设为 `false` 恢复原有显示，快照与底层原因仍保留。TOP 调用默认拒绝业务错误，也识别根层 `errorcode` / `message`。通用调用默认保留原有成功 Map 行为，设置 `setCommonBusinessErrorEnabled(true)` 后才拒绝 HTTP 200 业务错误。既有成功返回 null 的情况保持不变。
 
 ### 既有诊断访问器
 
