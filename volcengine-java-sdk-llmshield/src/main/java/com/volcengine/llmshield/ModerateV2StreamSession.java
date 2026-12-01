@@ -5,9 +5,14 @@ public class ModerateV2StreamSession {
     private static final int LLM_STREAM_SEND_EXPONENT_V2 = 2 ;
     private ModerateV2Request request;
     private int streamSendLen = 0;
+    private boolean enableAdvancedMode = false;
+    private int sendWindowBytes = 0;
+    private boolean debug = false;
     private ModerateV2Response defaultOut = null;
     private int  currentSendWindow = LLM_STREAM_SEND_BASE_WINDOW_V2;
-
+    // 上次完整 Replacement 和已交付给调用方的确认前缀。
+    private String lastReplacementContent = "";
+    private String deliveredReplacementContent = "";
 
     // 获取请求
     public ModerateV2Request getRequest() {
@@ -30,6 +35,30 @@ public class ModerateV2StreamSession {
         this.streamSendLen = streamSendLen;
     }
 
+    public boolean isEnableAdvancedMode() {
+        return enableAdvancedMode;
+    }
+
+    public void setEnableAdvancedMode(boolean enableAdvancedMode) {
+        this.enableAdvancedMode = enableAdvancedMode;
+    }
+
+    public int getSendWindowBytes() {
+        return sendWindowBytes;
+    }
+
+    public void setSendWindowBytes(int sendWindowBytes) {
+        this.sendWindowBytes = sendWindowBytes;
+    }
+
+    public boolean isDebug() {
+        return debug;
+    }
+
+    public void setDebug(boolean debug) {
+        this.debug = debug;
+    }
+
     // 获取发送窗口长度
     public int getCurrentSendWindow() {
         return this.currentSendWindow;
@@ -39,6 +68,7 @@ public class ModerateV2StreamSession {
     public void setCurrentSendWindow(int currentSendWindow) {
         this.currentSendWindow = currentSendWindow;
     }
+
     // 窗口增长
     public  void growSendWindow(){
         this.currentSendWindow = currentSendWindow * LLM_STREAM_SEND_EXPONENT_V2;
@@ -83,6 +113,52 @@ public class ModerateV2StreamSession {
         return str == null || str.length() == 0;
     }
 
+    public String getLastReplacementContent() {
+        return lastReplacementContent;
+    }
+
+    public void setLastReplacementContent(String lastReplacementContent) {
+        this.lastReplacementContent = lastReplacementContent;
+    }
+
+    public String getDeliveredReplacementContent() {
+        return deliveredReplacementContent;
+    }
+
+    public void setDeliveredReplacementContent(String deliveredReplacementContent) {
+        this.deliveredReplacementContent = deliveredReplacementContent;
+    }
+
+    public boolean isAdvancedModeEnabled() {
+        return enableAdvancedMode;
+    }
+
+    public boolean useFixedSendWindow() {
+        return isAdvancedModeEnabled();
+    }
+
+    public boolean useIncrementalReturn() {
+        return isAdvancedModeEnabled();
+    }
+
+    public boolean useNilOnNotSend() {
+        return isAdvancedModeEnabled();
+    }
+
+    public boolean isNeedSend() {
+        if (this.request == null) {
+            return false;
+        }
+        if (useFixedSendWindow()) {
+            int sendWindow = sendWindowBytes > 0 ? sendWindowBytes : LLM_STREAM_SEND_BASE_WINDOW_V2;
+            return this.streamSendLen >= sendWindow || isBlank(this.request.getMsgID()) || this.request.getUseStream() == 2;
+        }
+        if (this.currentSendWindow <= 0) {
+            this.currentSendWindow = LLM_STREAM_SEND_BASE_WINDOW_V2;
+        }
+        return this.streamSendLen >= this.currentSendWindow || isBlank(this.request.getMsgID()) || this.request.getUseStream() == 2;
+    }
+
     public void appendRequestContent(ModerateV2Request request) {
         if (request == null) {
             return;
@@ -107,4 +183,3 @@ public class ModerateV2StreamSession {
         this.request.setCallGenerateOnOptimize(request.getCallGenerateOnOptimize());
     }
 }
-
