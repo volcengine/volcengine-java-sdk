@@ -52,6 +52,16 @@ public class ComponentConfigForUpdateClusterConfigInput {
     CLUSTERAUTOSCALER("ClusterAutoscaler"),
     @SerializedName("KubeInsights")
     KUBEINSIGHTS("KubeInsights"),
+    @SerializedName("FsxSetController")
+    FSXSETCONTROLLER("FsxSetController"),
+    @SerializedName("AlbIngressController")
+    ALBINGRESSCONTROLLER("AlbIngressController"),
+    @SerializedName("CloudControllerManager")
+    CLOUDCONTROLLERMANAGER("CloudControllerManager"),
+    @SerializedName("Karpenter")
+    KARPENTER("Karpenter"),
+    @SerializedName("PodIdentityWebhook")
+    PODIDENTITYWEBHOOK("PodIdentityWebhook"),
     @SerializedName("KubeBrain")
     KUBEBRAIN("KubeBrain"),
     @SerializedName("GodelScheduler")

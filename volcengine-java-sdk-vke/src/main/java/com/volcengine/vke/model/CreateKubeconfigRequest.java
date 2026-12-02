@@ -34,6 +34,52 @@ public class CreateKubeconfigRequest {
   private String clusterId = null;
 
   /**
+   * Gets or Sets ipAddressType
+   */
+  @JsonAdapter(IpAddressTypeEnum.Adapter.class)
+  public enum IpAddressTypeEnum {
+    @SerializedName("Ipv4")
+    IPV4("Ipv4"),
+    @SerializedName("Ipv6")
+    IPV6("Ipv6");
+
+    private String value;
+
+    IpAddressTypeEnum(String value) {
+      this.value = value;
+    }
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+    public static IpAddressTypeEnum fromValue(String input) {
+      for (IpAddressTypeEnum b : IpAddressTypeEnum.values()) {
+        if (b.value.equals(input)) {
+          return b;
+        }
+      }
+      return null;
+    }
+    public static class Adapter extends TypeAdapter<IpAddressTypeEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final IpAddressTypeEnum enumeration) throws IOException {
+        jsonWriter.value(String.valueOf(enumeration.getValue()));
+      }
+
+      @Override
+      public IpAddressTypeEnum read(final JsonReader jsonReader) throws IOException {
+        Object value = jsonReader.nextString();
+        return IpAddressTypeEnum.fromValue((String)(value));
+      }
+    }
+  }  @SerializedName("IpAddressType")
+  private IpAddressTypeEnum ipAddressType = null;
+
+  /**
    * Gets or Sets type
    */
   @JsonAdapter(TypeEnum.Adapter.class)
@@ -103,6 +149,24 @@ public class CreateKubeconfigRequest {
     this.clusterId = clusterId;
   }
 
+  public CreateKubeconfigRequest ipAddressType(IpAddressTypeEnum ipAddressType) {
+    this.ipAddressType = ipAddressType;
+    return this;
+  }
+
+   /**
+   * Get ipAddressType
+   * @return ipAddressType
+  **/
+  @Schema(description = "")
+  public IpAddressTypeEnum getIpAddressType() {
+    return ipAddressType;
+  }
+
+  public void setIpAddressType(IpAddressTypeEnum ipAddressType) {
+    this.ipAddressType = ipAddressType;
+  }
+
   public CreateKubeconfigRequest type(TypeEnum type) {
     this.type = type;
     return this;
@@ -112,8 +176,7 @@ public class CreateKubeconfigRequest {
    * Get type
    * @return type
   **/
-  @NotNull
-  @Schema(required = true, description = "")
+  @Schema(description = "")
   public TypeEnum getType() {
     return type;
   }
@@ -151,13 +214,14 @@ public class CreateKubeconfigRequest {
     }
     CreateKubeconfigRequest createKubeconfigRequest = (CreateKubeconfigRequest) o;
     return Objects.equals(this.clusterId, createKubeconfigRequest.clusterId) &&
+        Objects.equals(this.ipAddressType, createKubeconfigRequest.ipAddressType) &&
         Objects.equals(this.type, createKubeconfigRequest.type) &&
         Objects.equals(this.validDuration, createKubeconfigRequest.validDuration);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clusterId, type, validDuration);
+    return Objects.hash(clusterId, ipAddressType, type, validDuration);
   }
 
 
@@ -167,6 +231,7 @@ public class CreateKubeconfigRequest {
     sb.append("class CreateKubeconfigRequest {\n");
     
     sb.append("    clusterId: ").append(toIndentedString(clusterId)).append("\n");
+    sb.append("    ipAddressType: ").append(toIndentedString(ipAddressType)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    validDuration: ").append(toIndentedString(validDuration)).append("\n");
     sb.append("}");

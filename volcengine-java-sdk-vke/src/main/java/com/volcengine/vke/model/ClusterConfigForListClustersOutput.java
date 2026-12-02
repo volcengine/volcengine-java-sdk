@@ -43,6 +43,9 @@ public class ClusterConfigForListClustersOutput {
   @SerializedName("ApiServerPublicAccessEnabled")
   private Boolean apiServerPublicAccessEnabled = null;
 
+  @SerializedName("AutoUpgradeClusterLevel")
+  private Boolean autoUpgradeClusterLevel = null;
+
   /**
    * Gets or Sets ipFamily
    */
@@ -157,6 +160,24 @@ public class ClusterConfigForListClustersOutput {
 
   public void setApiServerPublicAccessEnabled(Boolean apiServerPublicAccessEnabled) {
     this.apiServerPublicAccessEnabled = apiServerPublicAccessEnabled;
+  }
+
+  public ClusterConfigForListClustersOutput autoUpgradeClusterLevel(Boolean autoUpgradeClusterLevel) {
+    this.autoUpgradeClusterLevel = autoUpgradeClusterLevel;
+    return this;
+  }
+
+   /**
+   * Get autoUpgradeClusterLevel
+   * @return autoUpgradeClusterLevel
+  **/
+  @Schema(description = "")
+  public Boolean isAutoUpgradeClusterLevel() {
+    return autoUpgradeClusterLevel;
+  }
+
+  public void setAutoUpgradeClusterLevel(Boolean autoUpgradeClusterLevel) {
+    this.autoUpgradeClusterLevel = autoUpgradeClusterLevel;
   }
 
   public ClusterConfigForListClustersOutput ipFamily(IpFamilyEnum ipFamily) {
@@ -278,6 +299,7 @@ public class ClusterConfigForListClustersOutput {
     return Objects.equals(this.apiServerEndpoints, clusterConfigForListClustersOutput.apiServerEndpoints) &&
         Objects.equals(this.apiServerPublicAccessConfig, clusterConfigForListClustersOutput.apiServerPublicAccessConfig) &&
         Objects.equals(this.apiServerPublicAccessEnabled, clusterConfigForListClustersOutput.apiServerPublicAccessEnabled) &&
+        Objects.equals(this.autoUpgradeClusterLevel, clusterConfigForListClustersOutput.autoUpgradeClusterLevel) &&
         Objects.equals(this.ipFamily, clusterConfigForListClustersOutput.ipFamily) &&
         Objects.equals(this.resourcePublicAccessDefaultEnabled, clusterConfigForListClustersOutput.resourcePublicAccessDefaultEnabled) &&
         Objects.equals(this.securityGroupIds, clusterConfigForListClustersOutput.securityGroupIds) &&
@@ -287,7 +309,7 @@ public class ClusterConfigForListClustersOutput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(apiServerEndpoints, apiServerPublicAccessConfig, apiServerPublicAccessEnabled, ipFamily, resourcePublicAccessDefaultEnabled, securityGroupIds, subnetIds, vpcId);
+    return Objects.hash(apiServerEndpoints, apiServerPublicAccessConfig, apiServerPublicAccessEnabled, autoUpgradeClusterLevel, ipFamily, resourcePublicAccessDefaultEnabled, securityGroupIds, subnetIds, vpcId);
   }
 
 
@@ -299,6 +321,7 @@ public class ClusterConfigForListClustersOutput {
     sb.append("    apiServerEndpoints: ").append(toIndentedString(apiServerEndpoints)).append("\n");
     sb.append("    apiServerPublicAccessConfig: ").append(toIndentedString(apiServerPublicAccessConfig)).append("\n");
     sb.append("    apiServerPublicAccessEnabled: ").append(toIndentedString(apiServerPublicAccessEnabled)).append("\n");
+    sb.append("    autoUpgradeClusterLevel: ").append(toIndentedString(autoUpgradeClusterLevel)).append("\n");
     sb.append("    ipFamily: ").append(toIndentedString(ipFamily)).append("\n");
     sb.append("    resourcePublicAccessDefaultEnabled: ").append(toIndentedString(resourcePublicAccessDefaultEnabled)).append("\n");
     sb.append("    securityGroupIds: ").append(toIndentedString(securityGroupIds)).append("\n");

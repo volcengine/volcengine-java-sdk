@@ -108,7 +108,9 @@ public class StatusForListAddonsInput {
     @SerializedName("Deleting")
     DELETING("Deleting"),
     @SerializedName("Updating")
-    UPDATING("Updating");
+    UPDATING("Updating"),
+    @SerializedName("None")
+    NONE("None");
 
     private String value;
 

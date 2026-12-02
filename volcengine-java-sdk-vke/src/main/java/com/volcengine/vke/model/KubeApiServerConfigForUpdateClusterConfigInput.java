@@ -44,6 +44,9 @@ public class KubeApiServerConfigForUpdateClusterConfigInput {
   @SerializedName("FeatureGates")
   private FeatureGatesForUpdateClusterConfigInput featureGates = null;
 
+  @SerializedName("GoawayChance")
+  private Double goawayChance = null;
+
   @SerializedName("RequestTimeout")
   private String requestTimeout = null;
 
@@ -121,6 +124,24 @@ public class KubeApiServerConfigForUpdateClusterConfigInput {
     this.featureGates = featureGates;
   }
 
+  public KubeApiServerConfigForUpdateClusterConfigInput goawayChance(Double goawayChance) {
+    this.goawayChance = goawayChance;
+    return this;
+  }
+
+   /**
+   * Get goawayChance
+   * @return goawayChance
+  **/
+  @Schema(description = "")
+  public Double getGoawayChance() {
+    return goawayChance;
+  }
+
+  public void setGoawayChance(Double goawayChance) {
+    this.goawayChance = goawayChance;
+  }
+
   public KubeApiServerConfigForUpdateClusterConfigInput requestTimeout(String requestTimeout) {
     this.requestTimeout = requestTimeout;
     return this;
@@ -153,12 +174,13 @@ public class KubeApiServerConfigForUpdateClusterConfigInput {
         Objects.equals(this.defaultNotReadyTolerationSeconds, kubeApiServerConfigForUpdateClusterConfigInput.defaultNotReadyTolerationSeconds) &&
         Objects.equals(this.defaultUnreachableTolerationSeconds, kubeApiServerConfigForUpdateClusterConfigInput.defaultUnreachableTolerationSeconds) &&
         Objects.equals(this.featureGates, kubeApiServerConfigForUpdateClusterConfigInput.featureGates) &&
+        Objects.equals(this.goawayChance, kubeApiServerConfigForUpdateClusterConfigInput.goawayChance) &&
         Objects.equals(this.requestTimeout, kubeApiServerConfigForUpdateClusterConfigInput.requestTimeout);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(admissionPlugins, defaultNotReadyTolerationSeconds, defaultUnreachableTolerationSeconds, featureGates, requestTimeout);
+    return Objects.hash(admissionPlugins, defaultNotReadyTolerationSeconds, defaultUnreachableTolerationSeconds, featureGates, goawayChance, requestTimeout);
   }
 
 
@@ -171,6 +193,7 @@ public class KubeApiServerConfigForUpdateClusterConfigInput {
     sb.append("    defaultNotReadyTolerationSeconds: ").append(toIndentedString(defaultNotReadyTolerationSeconds)).append("\n");
     sb.append("    defaultUnreachableTolerationSeconds: ").append(toIndentedString(defaultUnreachableTolerationSeconds)).append("\n");
     sb.append("    featureGates: ").append(toIndentedString(featureGates)).append("\n");
+    sb.append("    goawayChance: ").append(toIndentedString(goawayChance)).append("\n");
     sb.append("    requestTimeout: ").append(toIndentedString(requestTimeout)).append("\n");
     sb.append("}");
     return sb.toString();

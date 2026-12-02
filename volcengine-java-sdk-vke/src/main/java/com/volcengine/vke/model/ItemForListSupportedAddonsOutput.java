@@ -33,35 +33,280 @@ import javax.validation.Valid;
 
 
 public class ItemForListSupportedAddonsOutput {
-  @SerializedName("Categories")
-  private List<String> categories = null;
+  /**
+   * Gets or Sets categories
+   */
+  @JsonAdapter(CategoriesEnum.Adapter.class)
+  public enum CategoriesEnum {
+    @SerializedName("Monitor")
+    MONITOR("Monitor"),
+    @SerializedName("Dns")
+    DNS("Dns"),
+    @SerializedName("Storage")
+    STORAGE("Storage"),
+    @SerializedName("Scheduler")
+    SCHEDULER("Scheduler"),
+    @SerializedName("Network")
+    NETWORK("Network"),
+    @SerializedName("Security")
+    SECURITY("Security"),
+    @SerializedName("Gpu")
+    GPU("Gpu"),
+    @SerializedName("Image")
+    IMAGE("Image"),
+    @SerializedName("Core")
+    CORE("Core"),
+    @SerializedName("Sandbox")
+    SANDBOX("Sandbox");
 
-  @SerializedName("DeployMode")
-  private String deployMode = null;
+    private String value;
 
-  @SerializedName("DeployNodeTypes")
-  private List<String> deployNodeTypes = null;
+    CategoriesEnum(String value) {
+      this.value = value;
+    }
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+    public static CategoriesEnum fromValue(String input) {
+      for (CategoriesEnum b : CategoriesEnum.values()) {
+        if (b.value.equals(input)) {
+          return b;
+        }
+      }
+      return null;
+    }
+    public static class Adapter extends TypeAdapter<CategoriesEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final CategoriesEnum enumeration) throws IOException {
+        jsonWriter.value(String.valueOf(enumeration.getValue()));
+      }
+
+      @Override
+      public CategoriesEnum read(final JsonReader jsonReader) throws IOException {
+        Object value = jsonReader.nextString();
+        return CategoriesEnum.fromValue((String)(value));
+      }
+    }
+  }  @SerializedName("Categories")
+  private List<CategoriesEnum> categories = null;
+
+  /**
+   * Gets or Sets deployMode
+   */
+  @JsonAdapter(DeployModeEnum.Adapter.class)
+  public enum DeployModeEnum {
+    @SerializedName("Managed")
+    MANAGED("Managed"),
+    @SerializedName("Unmanaged")
+    UNMANAGED("Unmanaged");
+
+    private String value;
+
+    DeployModeEnum(String value) {
+      this.value = value;
+    }
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+    public static DeployModeEnum fromValue(String input) {
+      for (DeployModeEnum b : DeployModeEnum.values()) {
+        if (b.value.equals(input)) {
+          return b;
+        }
+      }
+      return null;
+    }
+    public static class Adapter extends TypeAdapter<DeployModeEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final DeployModeEnum enumeration) throws IOException {
+        jsonWriter.value(String.valueOf(enumeration.getValue()));
+      }
+
+      @Override
+      public DeployModeEnum read(final JsonReader jsonReader) throws IOException {
+        Object value = jsonReader.nextString();
+        return DeployModeEnum.fromValue((String)(value));
+      }
+    }
+  }  @SerializedName("DeployMode")
+  private DeployModeEnum deployMode = null;
+
+  /**
+   * Gets or Sets deployNodeTypes
+   */
+  @JsonAdapter(DeployNodeTypesEnum.Adapter.class)
+  public enum DeployNodeTypesEnum {
+    @SerializedName("Node")
+    NODE("Node"),
+    @SerializedName("VirtualNode")
+    VIRTUALNODE("VirtualNode"),
+    @SerializedName("EdgeNode")
+    EDGENODE("EdgeNode");
+
+    private String value;
+
+    DeployNodeTypesEnum(String value) {
+      this.value = value;
+    }
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+    public static DeployNodeTypesEnum fromValue(String input) {
+      for (DeployNodeTypesEnum b : DeployNodeTypesEnum.values()) {
+        if (b.value.equals(input)) {
+          return b;
+        }
+      }
+      return null;
+    }
+    public static class Adapter extends TypeAdapter<DeployNodeTypesEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final DeployNodeTypesEnum enumeration) throws IOException {
+        jsonWriter.value(String.valueOf(enumeration.getValue()));
+      }
+
+      @Override
+      public DeployNodeTypesEnum read(final JsonReader jsonReader) throws IOException {
+        Object value = jsonReader.nextString();
+        return DeployNodeTypesEnum.fromValue((String)(value));
+      }
+    }
+  }  @SerializedName("DeployNodeTypes")
+  private List<DeployNodeTypesEnum> deployNodeTypes = null;
 
   @SerializedName("Name")
   private String name = null;
 
-  @SerializedName("Necessary")
-  private String necessary = null;
+  /**
+   * Gets or Sets necessary
+   */
+  @JsonAdapter(NecessaryEnum.Adapter.class)
+  public enum NecessaryEnum {
+    @SerializedName("Required")
+    REQUIRED("Required"),
+    @SerializedName("Recommended")
+    RECOMMENDED("Recommended"),
+    @SerializedName("OnDemand")
+    ONDEMAND("OnDemand");
 
-  @SerializedName("PodNetworkModes")
-  private List<String> podNetworkModes = null;
+    private String value;
+
+    NecessaryEnum(String value) {
+      this.value = value;
+    }
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+    public static NecessaryEnum fromValue(String input) {
+      for (NecessaryEnum b : NecessaryEnum.values()) {
+        if (b.value.equals(input)) {
+          return b;
+        }
+      }
+      return null;
+    }
+    public static class Adapter extends TypeAdapter<NecessaryEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final NecessaryEnum enumeration) throws IOException {
+        jsonWriter.value(String.valueOf(enumeration.getValue()));
+      }
+
+      @Override
+      public NecessaryEnum read(final JsonReader jsonReader) throws IOException {
+        Object value = jsonReader.nextString();
+        return NecessaryEnum.fromValue((String)(value));
+      }
+    }
+  }  @SerializedName("Necessary")
+  private NecessaryEnum necessary = null;
+
+  /**
+   * Gets or Sets podNetworkModes
+   */
+  @JsonAdapter(PodNetworkModesEnum.Adapter.class)
+  public enum PodNetworkModesEnum {
+    @SerializedName("Flannel")
+    FLANNEL("Flannel"),
+    @SerializedName("VpcCniShared")
+    VPCCNISHARED("VpcCniShared"),
+    @SerializedName("VpcCniHybrid")
+    VPCCNIHYBRID("VpcCniHybrid"),
+    @SerializedName("VpcCniDedicated")
+    VPCCNIDEDICATED("VpcCniDedicated"),
+    @SerializedName("CalicoBgp")
+    CALICOBGP("CalicoBgp"),
+    @SerializedName("CalicoVxlan")
+    CALICOVXLAN("CalicoVxlan"),
+    @SerializedName("Carma")
+    CARMA("Carma");
+
+    private String value;
+
+    PodNetworkModesEnum(String value) {
+      this.value = value;
+    }
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+    public static PodNetworkModesEnum fromValue(String input) {
+      for (PodNetworkModesEnum b : PodNetworkModesEnum.values()) {
+        if (b.value.equals(input)) {
+          return b;
+        }
+      }
+      return null;
+    }
+    public static class Adapter extends TypeAdapter<PodNetworkModesEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final PodNetworkModesEnum enumeration) throws IOException {
+        jsonWriter.value(String.valueOf(enumeration.getValue()));
+      }
+
+      @Override
+      public PodNetworkModesEnum read(final JsonReader jsonReader) throws IOException {
+        Object value = jsonReader.nextString();
+        return PodNetworkModesEnum.fromValue((String)(value));
+      }
+    }
+  }  @SerializedName("PodNetworkModes")
+  private List<PodNetworkModesEnum> podNetworkModes = null;
 
   @SerializedName("Versions")
   private List<VersionForListSupportedAddonsOutput> versions = null;
 
-  public ItemForListSupportedAddonsOutput categories(List<String> categories) {
+  public ItemForListSupportedAddonsOutput categories(List<CategoriesEnum> categories) {
     this.categories = categories;
     return this;
   }
 
-  public ItemForListSupportedAddonsOutput addCategoriesItem(String categoriesItem) {
+  public ItemForListSupportedAddonsOutput addCategoriesItem(CategoriesEnum categoriesItem) {
     if (this.categories == null) {
-      this.categories = new ArrayList<String>();
+      this.categories = new ArrayList<CategoriesEnum>();
     }
     this.categories.add(categoriesItem);
     return this;
@@ -72,15 +317,15 @@ public class ItemForListSupportedAddonsOutput {
    * @return categories
   **/
   @Schema(description = "")
-  public List<String> getCategories() {
+  public List<CategoriesEnum> getCategories() {
     return categories;
   }
 
-  public void setCategories(List<String> categories) {
+  public void setCategories(List<CategoriesEnum> categories) {
     this.categories = categories;
   }
 
-  public ItemForListSupportedAddonsOutput deployMode(String deployMode) {
+  public ItemForListSupportedAddonsOutput deployMode(DeployModeEnum deployMode) {
     this.deployMode = deployMode;
     return this;
   }
@@ -90,22 +335,22 @@ public class ItemForListSupportedAddonsOutput {
    * @return deployMode
   **/
   @Schema(description = "")
-  public String getDeployMode() {
+  public DeployModeEnum getDeployMode() {
     return deployMode;
   }
 
-  public void setDeployMode(String deployMode) {
+  public void setDeployMode(DeployModeEnum deployMode) {
     this.deployMode = deployMode;
   }
 
-  public ItemForListSupportedAddonsOutput deployNodeTypes(List<String> deployNodeTypes) {
+  public ItemForListSupportedAddonsOutput deployNodeTypes(List<DeployNodeTypesEnum> deployNodeTypes) {
     this.deployNodeTypes = deployNodeTypes;
     return this;
   }
 
-  public ItemForListSupportedAddonsOutput addDeployNodeTypesItem(String deployNodeTypesItem) {
+  public ItemForListSupportedAddonsOutput addDeployNodeTypesItem(DeployNodeTypesEnum deployNodeTypesItem) {
     if (this.deployNodeTypes == null) {
-      this.deployNodeTypes = new ArrayList<String>();
+      this.deployNodeTypes = new ArrayList<DeployNodeTypesEnum>();
     }
     this.deployNodeTypes.add(deployNodeTypesItem);
     return this;
@@ -116,11 +361,11 @@ public class ItemForListSupportedAddonsOutput {
    * @return deployNodeTypes
   **/
   @Schema(description = "")
-  public List<String> getDeployNodeTypes() {
+  public List<DeployNodeTypesEnum> getDeployNodeTypes() {
     return deployNodeTypes;
   }
 
-  public void setDeployNodeTypes(List<String> deployNodeTypes) {
+  public void setDeployNodeTypes(List<DeployNodeTypesEnum> deployNodeTypes) {
     this.deployNodeTypes = deployNodeTypes;
   }
 
@@ -142,7 +387,7 @@ public class ItemForListSupportedAddonsOutput {
     this.name = name;
   }
 
-  public ItemForListSupportedAddonsOutput necessary(String necessary) {
+  public ItemForListSupportedAddonsOutput necessary(NecessaryEnum necessary) {
     this.necessary = necessary;
     return this;
   }
@@ -152,22 +397,22 @@ public class ItemForListSupportedAddonsOutput {
    * @return necessary
   **/
   @Schema(description = "")
-  public String getNecessary() {
+  public NecessaryEnum getNecessary() {
     return necessary;
   }
 
-  public void setNecessary(String necessary) {
+  public void setNecessary(NecessaryEnum necessary) {
     this.necessary = necessary;
   }
 
-  public ItemForListSupportedAddonsOutput podNetworkModes(List<String> podNetworkModes) {
+  public ItemForListSupportedAddonsOutput podNetworkModes(List<PodNetworkModesEnum> podNetworkModes) {
     this.podNetworkModes = podNetworkModes;
     return this;
   }
 
-  public ItemForListSupportedAddonsOutput addPodNetworkModesItem(String podNetworkModesItem) {
+  public ItemForListSupportedAddonsOutput addPodNetworkModesItem(PodNetworkModesEnum podNetworkModesItem) {
     if (this.podNetworkModes == null) {
-      this.podNetworkModes = new ArrayList<String>();
+      this.podNetworkModes = new ArrayList<PodNetworkModesEnum>();
     }
     this.podNetworkModes.add(podNetworkModesItem);
     return this;
@@ -178,11 +423,11 @@ public class ItemForListSupportedAddonsOutput {
    * @return podNetworkModes
   **/
   @Schema(description = "")
-  public List<String> getPodNetworkModes() {
+  public List<PodNetworkModesEnum> getPodNetworkModes() {
     return podNetworkModes;
   }
 
-  public void setPodNetworkModes(List<String> podNetworkModes) {
+  public void setPodNetworkModes(List<PodNetworkModesEnum> podNetworkModes) {
     this.podNetworkModes = podNetworkModes;
   }
 

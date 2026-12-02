@@ -54,7 +54,9 @@ public class LogSetupForCreateClusterInput {
     @SerializedName("Etcd")
     ETCD("Etcd"),
     @SerializedName("ClusterAutoscaler")
-    CLUSTERAUTOSCALER("ClusterAutoscaler");
+    CLUSTERAUTOSCALER("ClusterAutoscaler"),
+    @SerializedName("Karpenter")
+    KARPENTER("Karpenter");
 
     private String value;
 

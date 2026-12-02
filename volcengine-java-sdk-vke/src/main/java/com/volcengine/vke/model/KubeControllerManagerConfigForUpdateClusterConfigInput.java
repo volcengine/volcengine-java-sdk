@@ -31,14 +31,44 @@ import javax.validation.Valid;
 
 
 public class KubeControllerManagerConfigForUpdateClusterConfigInput {
+  @SerializedName("ConcurrentCronJobSyncs")
+  private Integer concurrentCronJobSyncs = null;
+
+  @SerializedName("ConcurrentEphemeralVolumeSyncs")
+  private Integer concurrentEphemeralVolumeSyncs = null;
+
   @SerializedName("ConcurrentHorizontalPodAutoscalerSyncs")
   private Integer concurrentHorizontalPodAutoscalerSyncs = null;
+
+  @SerializedName("ConcurrentJobSyncs")
+  private Integer concurrentJobSyncs = null;
+
+  @SerializedName("ConcurrentResourceQuotaSyncs")
+  private Integer concurrentResourceQuotaSyncs = null;
+
+  @SerializedName("ConcurrentServiceAccountTokenSyncs")
+  private Integer concurrentServiceAccountTokenSyncs = null;
 
   @SerializedName("ConcurrentTTLAfterFinishedSyncs")
   private Integer concurrentTTLAfterFinishedSyncs = null;
 
+  @SerializedName("EndpointSliceUpdatesBatchPeriod")
+  private String endpointSliceUpdatesBatchPeriod = null;
+
+  @SerializedName("EndpointUpdatesBatchPeriod")
+  private String endpointUpdatesBatchPeriod = null;
+
   @SerializedName("FeatureGates")
   private ConvertFeatureGatesForUpdateClusterConfigInput featureGates = null;
+
+  @SerializedName("HorizontalPodAutoscalerCpuInitializationPeriod")
+  private String horizontalPodAutoscalerCpuInitializationPeriod = null;
+
+  @SerializedName("HorizontalPodAutoscalerDownscaleStabilization")
+  private String horizontalPodAutoscalerDownscaleStabilization = null;
+
+  @SerializedName("HorizontalPodAutoscalerInitialReadinessDelay")
+  private String horizontalPodAutoscalerInitialReadinessDelay = null;
 
   @SerializedName("HorizontalPodAutoscalerSyncPeriod")
   private String horizontalPodAutoscalerSyncPeriod = null;
@@ -61,6 +91,12 @@ public class KubeControllerManagerConfigForUpdateClusterConfigInput {
   @SerializedName("NodeMonitorGracePeriod")
   private Integer nodeMonitorGracePeriod = null;
 
+  @SerializedName("NodeStartupGracePeriod")
+  private String nodeStartupGracePeriod = null;
+
+  @SerializedName("ResourceQuotaSyncPeriod")
+  private String resourceQuotaSyncPeriod = null;
+
   @SerializedName("SecondaryNodeEvictionRate")
   private Double secondaryNodeEvictionRate = null;
 
@@ -69,6 +105,42 @@ public class KubeControllerManagerConfigForUpdateClusterConfigInput {
 
   @SerializedName("UnhealthyZoneThreshold")
   private Double unhealthyZoneThreshold = null;
+
+  public KubeControllerManagerConfigForUpdateClusterConfigInput concurrentCronJobSyncs(Integer concurrentCronJobSyncs) {
+    this.concurrentCronJobSyncs = concurrentCronJobSyncs;
+    return this;
+  }
+
+   /**
+   * Get concurrentCronJobSyncs
+   * @return concurrentCronJobSyncs
+  **/
+  @Schema(description = "")
+  public Integer getConcurrentCronJobSyncs() {
+    return concurrentCronJobSyncs;
+  }
+
+  public void setConcurrentCronJobSyncs(Integer concurrentCronJobSyncs) {
+    this.concurrentCronJobSyncs = concurrentCronJobSyncs;
+  }
+
+  public KubeControllerManagerConfigForUpdateClusterConfigInput concurrentEphemeralVolumeSyncs(Integer concurrentEphemeralVolumeSyncs) {
+    this.concurrentEphemeralVolumeSyncs = concurrentEphemeralVolumeSyncs;
+    return this;
+  }
+
+   /**
+   * Get concurrentEphemeralVolumeSyncs
+   * @return concurrentEphemeralVolumeSyncs
+  **/
+  @Schema(description = "")
+  public Integer getConcurrentEphemeralVolumeSyncs() {
+    return concurrentEphemeralVolumeSyncs;
+  }
+
+  public void setConcurrentEphemeralVolumeSyncs(Integer concurrentEphemeralVolumeSyncs) {
+    this.concurrentEphemeralVolumeSyncs = concurrentEphemeralVolumeSyncs;
+  }
 
   public KubeControllerManagerConfigForUpdateClusterConfigInput concurrentHorizontalPodAutoscalerSyncs(Integer concurrentHorizontalPodAutoscalerSyncs) {
     this.concurrentHorizontalPodAutoscalerSyncs = concurrentHorizontalPodAutoscalerSyncs;
@@ -86,6 +158,60 @@ public class KubeControllerManagerConfigForUpdateClusterConfigInput {
 
   public void setConcurrentHorizontalPodAutoscalerSyncs(Integer concurrentHorizontalPodAutoscalerSyncs) {
     this.concurrentHorizontalPodAutoscalerSyncs = concurrentHorizontalPodAutoscalerSyncs;
+  }
+
+  public KubeControllerManagerConfigForUpdateClusterConfigInput concurrentJobSyncs(Integer concurrentJobSyncs) {
+    this.concurrentJobSyncs = concurrentJobSyncs;
+    return this;
+  }
+
+   /**
+   * Get concurrentJobSyncs
+   * @return concurrentJobSyncs
+  **/
+  @Schema(description = "")
+  public Integer getConcurrentJobSyncs() {
+    return concurrentJobSyncs;
+  }
+
+  public void setConcurrentJobSyncs(Integer concurrentJobSyncs) {
+    this.concurrentJobSyncs = concurrentJobSyncs;
+  }
+
+  public KubeControllerManagerConfigForUpdateClusterConfigInput concurrentResourceQuotaSyncs(Integer concurrentResourceQuotaSyncs) {
+    this.concurrentResourceQuotaSyncs = concurrentResourceQuotaSyncs;
+    return this;
+  }
+
+   /**
+   * Get concurrentResourceQuotaSyncs
+   * @return concurrentResourceQuotaSyncs
+  **/
+  @Schema(description = "")
+  public Integer getConcurrentResourceQuotaSyncs() {
+    return concurrentResourceQuotaSyncs;
+  }
+
+  public void setConcurrentResourceQuotaSyncs(Integer concurrentResourceQuotaSyncs) {
+    this.concurrentResourceQuotaSyncs = concurrentResourceQuotaSyncs;
+  }
+
+  public KubeControllerManagerConfigForUpdateClusterConfigInput concurrentServiceAccountTokenSyncs(Integer concurrentServiceAccountTokenSyncs) {
+    this.concurrentServiceAccountTokenSyncs = concurrentServiceAccountTokenSyncs;
+    return this;
+  }
+
+   /**
+   * Get concurrentServiceAccountTokenSyncs
+   * @return concurrentServiceAccountTokenSyncs
+  **/
+  @Schema(description = "")
+  public Integer getConcurrentServiceAccountTokenSyncs() {
+    return concurrentServiceAccountTokenSyncs;
+  }
+
+  public void setConcurrentServiceAccountTokenSyncs(Integer concurrentServiceAccountTokenSyncs) {
+    this.concurrentServiceAccountTokenSyncs = concurrentServiceAccountTokenSyncs;
   }
 
   public KubeControllerManagerConfigForUpdateClusterConfigInput concurrentTTLAfterFinishedSyncs(Integer concurrentTTLAfterFinishedSyncs) {
@@ -106,6 +232,42 @@ public class KubeControllerManagerConfigForUpdateClusterConfigInput {
     this.concurrentTTLAfterFinishedSyncs = concurrentTTLAfterFinishedSyncs;
   }
 
+  public KubeControllerManagerConfigForUpdateClusterConfigInput endpointSliceUpdatesBatchPeriod(String endpointSliceUpdatesBatchPeriod) {
+    this.endpointSliceUpdatesBatchPeriod = endpointSliceUpdatesBatchPeriod;
+    return this;
+  }
+
+   /**
+   * Get endpointSliceUpdatesBatchPeriod
+   * @return endpointSliceUpdatesBatchPeriod
+  **/
+  @Schema(description = "")
+  public String getEndpointSliceUpdatesBatchPeriod() {
+    return endpointSliceUpdatesBatchPeriod;
+  }
+
+  public void setEndpointSliceUpdatesBatchPeriod(String endpointSliceUpdatesBatchPeriod) {
+    this.endpointSliceUpdatesBatchPeriod = endpointSliceUpdatesBatchPeriod;
+  }
+
+  public KubeControllerManagerConfigForUpdateClusterConfigInput endpointUpdatesBatchPeriod(String endpointUpdatesBatchPeriod) {
+    this.endpointUpdatesBatchPeriod = endpointUpdatesBatchPeriod;
+    return this;
+  }
+
+   /**
+   * Get endpointUpdatesBatchPeriod
+   * @return endpointUpdatesBatchPeriod
+  **/
+  @Schema(description = "")
+  public String getEndpointUpdatesBatchPeriod() {
+    return endpointUpdatesBatchPeriod;
+  }
+
+  public void setEndpointUpdatesBatchPeriod(String endpointUpdatesBatchPeriod) {
+    this.endpointUpdatesBatchPeriod = endpointUpdatesBatchPeriod;
+  }
+
   public KubeControllerManagerConfigForUpdateClusterConfigInput featureGates(ConvertFeatureGatesForUpdateClusterConfigInput featureGates) {
     this.featureGates = featureGates;
     return this;
@@ -123,6 +285,60 @@ public class KubeControllerManagerConfigForUpdateClusterConfigInput {
 
   public void setFeatureGates(ConvertFeatureGatesForUpdateClusterConfigInput featureGates) {
     this.featureGates = featureGates;
+  }
+
+  public KubeControllerManagerConfigForUpdateClusterConfigInput horizontalPodAutoscalerCpuInitializationPeriod(String horizontalPodAutoscalerCpuInitializationPeriod) {
+    this.horizontalPodAutoscalerCpuInitializationPeriod = horizontalPodAutoscalerCpuInitializationPeriod;
+    return this;
+  }
+
+   /**
+   * Get horizontalPodAutoscalerCpuInitializationPeriod
+   * @return horizontalPodAutoscalerCpuInitializationPeriod
+  **/
+  @Schema(description = "")
+  public String getHorizontalPodAutoscalerCpuInitializationPeriod() {
+    return horizontalPodAutoscalerCpuInitializationPeriod;
+  }
+
+  public void setHorizontalPodAutoscalerCpuInitializationPeriod(String horizontalPodAutoscalerCpuInitializationPeriod) {
+    this.horizontalPodAutoscalerCpuInitializationPeriod = horizontalPodAutoscalerCpuInitializationPeriod;
+  }
+
+  public KubeControllerManagerConfigForUpdateClusterConfigInput horizontalPodAutoscalerDownscaleStabilization(String horizontalPodAutoscalerDownscaleStabilization) {
+    this.horizontalPodAutoscalerDownscaleStabilization = horizontalPodAutoscalerDownscaleStabilization;
+    return this;
+  }
+
+   /**
+   * Get horizontalPodAutoscalerDownscaleStabilization
+   * @return horizontalPodAutoscalerDownscaleStabilization
+  **/
+  @Schema(description = "")
+  public String getHorizontalPodAutoscalerDownscaleStabilization() {
+    return horizontalPodAutoscalerDownscaleStabilization;
+  }
+
+  public void setHorizontalPodAutoscalerDownscaleStabilization(String horizontalPodAutoscalerDownscaleStabilization) {
+    this.horizontalPodAutoscalerDownscaleStabilization = horizontalPodAutoscalerDownscaleStabilization;
+  }
+
+  public KubeControllerManagerConfigForUpdateClusterConfigInput horizontalPodAutoscalerInitialReadinessDelay(String horizontalPodAutoscalerInitialReadinessDelay) {
+    this.horizontalPodAutoscalerInitialReadinessDelay = horizontalPodAutoscalerInitialReadinessDelay;
+    return this;
+  }
+
+   /**
+   * Get horizontalPodAutoscalerInitialReadinessDelay
+   * @return horizontalPodAutoscalerInitialReadinessDelay
+  **/
+  @Schema(description = "")
+  public String getHorizontalPodAutoscalerInitialReadinessDelay() {
+    return horizontalPodAutoscalerInitialReadinessDelay;
+  }
+
+  public void setHorizontalPodAutoscalerInitialReadinessDelay(String horizontalPodAutoscalerInitialReadinessDelay) {
+    this.horizontalPodAutoscalerInitialReadinessDelay = horizontalPodAutoscalerInitialReadinessDelay;
   }
 
   public KubeControllerManagerConfigForUpdateClusterConfigInput horizontalPodAutoscalerSyncPeriod(String horizontalPodAutoscalerSyncPeriod) {
@@ -251,6 +467,42 @@ public class KubeControllerManagerConfigForUpdateClusterConfigInput {
     this.nodeMonitorGracePeriod = nodeMonitorGracePeriod;
   }
 
+  public KubeControllerManagerConfigForUpdateClusterConfigInput nodeStartupGracePeriod(String nodeStartupGracePeriod) {
+    this.nodeStartupGracePeriod = nodeStartupGracePeriod;
+    return this;
+  }
+
+   /**
+   * Get nodeStartupGracePeriod
+   * @return nodeStartupGracePeriod
+  **/
+  @Schema(description = "")
+  public String getNodeStartupGracePeriod() {
+    return nodeStartupGracePeriod;
+  }
+
+  public void setNodeStartupGracePeriod(String nodeStartupGracePeriod) {
+    this.nodeStartupGracePeriod = nodeStartupGracePeriod;
+  }
+
+  public KubeControllerManagerConfigForUpdateClusterConfigInput resourceQuotaSyncPeriod(String resourceQuotaSyncPeriod) {
+    this.resourceQuotaSyncPeriod = resourceQuotaSyncPeriod;
+    return this;
+  }
+
+   /**
+   * Get resourceQuotaSyncPeriod
+   * @return resourceQuotaSyncPeriod
+  **/
+  @Schema(description = "")
+  public String getResourceQuotaSyncPeriod() {
+    return resourceQuotaSyncPeriod;
+  }
+
+  public void setResourceQuotaSyncPeriod(String resourceQuotaSyncPeriod) {
+    this.resourceQuotaSyncPeriod = resourceQuotaSyncPeriod;
+  }
+
   public KubeControllerManagerConfigForUpdateClusterConfigInput secondaryNodeEvictionRate(Double secondaryNodeEvictionRate) {
     this.secondaryNodeEvictionRate = secondaryNodeEvictionRate;
     return this;
@@ -315,9 +567,19 @@ public class KubeControllerManagerConfigForUpdateClusterConfigInput {
       return false;
     }
     KubeControllerManagerConfigForUpdateClusterConfigInput kubeControllerManagerConfigForUpdateClusterConfigInput = (KubeControllerManagerConfigForUpdateClusterConfigInput) o;
-    return Objects.equals(this.concurrentHorizontalPodAutoscalerSyncs, kubeControllerManagerConfigForUpdateClusterConfigInput.concurrentHorizontalPodAutoscalerSyncs) &&
+    return Objects.equals(this.concurrentCronJobSyncs, kubeControllerManagerConfigForUpdateClusterConfigInput.concurrentCronJobSyncs) &&
+        Objects.equals(this.concurrentEphemeralVolumeSyncs, kubeControllerManagerConfigForUpdateClusterConfigInput.concurrentEphemeralVolumeSyncs) &&
+        Objects.equals(this.concurrentHorizontalPodAutoscalerSyncs, kubeControllerManagerConfigForUpdateClusterConfigInput.concurrentHorizontalPodAutoscalerSyncs) &&
+        Objects.equals(this.concurrentJobSyncs, kubeControllerManagerConfigForUpdateClusterConfigInput.concurrentJobSyncs) &&
+        Objects.equals(this.concurrentResourceQuotaSyncs, kubeControllerManagerConfigForUpdateClusterConfigInput.concurrentResourceQuotaSyncs) &&
+        Objects.equals(this.concurrentServiceAccountTokenSyncs, kubeControllerManagerConfigForUpdateClusterConfigInput.concurrentServiceAccountTokenSyncs) &&
         Objects.equals(this.concurrentTTLAfterFinishedSyncs, kubeControllerManagerConfigForUpdateClusterConfigInput.concurrentTTLAfterFinishedSyncs) &&
+        Objects.equals(this.endpointSliceUpdatesBatchPeriod, kubeControllerManagerConfigForUpdateClusterConfigInput.endpointSliceUpdatesBatchPeriod) &&
+        Objects.equals(this.endpointUpdatesBatchPeriod, kubeControllerManagerConfigForUpdateClusterConfigInput.endpointUpdatesBatchPeriod) &&
         Objects.equals(this.featureGates, kubeControllerManagerConfigForUpdateClusterConfigInput.featureGates) &&
+        Objects.equals(this.horizontalPodAutoscalerCpuInitializationPeriod, kubeControllerManagerConfigForUpdateClusterConfigInput.horizontalPodAutoscalerCpuInitializationPeriod) &&
+        Objects.equals(this.horizontalPodAutoscalerDownscaleStabilization, kubeControllerManagerConfigForUpdateClusterConfigInput.horizontalPodAutoscalerDownscaleStabilization) &&
+        Objects.equals(this.horizontalPodAutoscalerInitialReadinessDelay, kubeControllerManagerConfigForUpdateClusterConfigInput.horizontalPodAutoscalerInitialReadinessDelay) &&
         Objects.equals(this.horizontalPodAutoscalerSyncPeriod, kubeControllerManagerConfigForUpdateClusterConfigInput.horizontalPodAutoscalerSyncPeriod) &&
         Objects.equals(this.horizontalPodAutoscalerTolerance, kubeControllerManagerConfigForUpdateClusterConfigInput.horizontalPodAutoscalerTolerance) &&
         Objects.equals(this.kubeApiBurst, kubeControllerManagerConfigForUpdateClusterConfigInput.kubeApiBurst) &&
@@ -325,6 +587,8 @@ public class KubeControllerManagerConfigForUpdateClusterConfigInput {
         Objects.equals(this.largeClusterSizeThreshold, kubeControllerManagerConfigForUpdateClusterConfigInput.largeClusterSizeThreshold) &&
         Objects.equals(this.nodeEvictionRate, kubeControllerManagerConfigForUpdateClusterConfigInput.nodeEvictionRate) &&
         Objects.equals(this.nodeMonitorGracePeriod, kubeControllerManagerConfigForUpdateClusterConfigInput.nodeMonitorGracePeriod) &&
+        Objects.equals(this.nodeStartupGracePeriod, kubeControllerManagerConfigForUpdateClusterConfigInput.nodeStartupGracePeriod) &&
+        Objects.equals(this.resourceQuotaSyncPeriod, kubeControllerManagerConfigForUpdateClusterConfigInput.resourceQuotaSyncPeriod) &&
         Objects.equals(this.secondaryNodeEvictionRate, kubeControllerManagerConfigForUpdateClusterConfigInput.secondaryNodeEvictionRate) &&
         Objects.equals(this.terminatedPodGCThreshold, kubeControllerManagerConfigForUpdateClusterConfigInput.terminatedPodGCThreshold) &&
         Objects.equals(this.unhealthyZoneThreshold, kubeControllerManagerConfigForUpdateClusterConfigInput.unhealthyZoneThreshold);
@@ -332,7 +596,7 @@ public class KubeControllerManagerConfigForUpdateClusterConfigInput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(concurrentHorizontalPodAutoscalerSyncs, concurrentTTLAfterFinishedSyncs, featureGates, horizontalPodAutoscalerSyncPeriod, horizontalPodAutoscalerTolerance, kubeApiBurst, kubeApiQps, largeClusterSizeThreshold, nodeEvictionRate, nodeMonitorGracePeriod, secondaryNodeEvictionRate, terminatedPodGCThreshold, unhealthyZoneThreshold);
+    return Objects.hash(concurrentCronJobSyncs, concurrentEphemeralVolumeSyncs, concurrentHorizontalPodAutoscalerSyncs, concurrentJobSyncs, concurrentResourceQuotaSyncs, concurrentServiceAccountTokenSyncs, concurrentTTLAfterFinishedSyncs, endpointSliceUpdatesBatchPeriod, endpointUpdatesBatchPeriod, featureGates, horizontalPodAutoscalerCpuInitializationPeriod, horizontalPodAutoscalerDownscaleStabilization, horizontalPodAutoscalerInitialReadinessDelay, horizontalPodAutoscalerSyncPeriod, horizontalPodAutoscalerTolerance, kubeApiBurst, kubeApiQps, largeClusterSizeThreshold, nodeEvictionRate, nodeMonitorGracePeriod, nodeStartupGracePeriod, resourceQuotaSyncPeriod, secondaryNodeEvictionRate, terminatedPodGCThreshold, unhealthyZoneThreshold);
   }
 
 
@@ -341,9 +605,19 @@ public class KubeControllerManagerConfigForUpdateClusterConfigInput {
     StringBuilder sb = new StringBuilder();
     sb.append("class KubeControllerManagerConfigForUpdateClusterConfigInput {\n");
     
+    sb.append("    concurrentCronJobSyncs: ").append(toIndentedString(concurrentCronJobSyncs)).append("\n");
+    sb.append("    concurrentEphemeralVolumeSyncs: ").append(toIndentedString(concurrentEphemeralVolumeSyncs)).append("\n");
     sb.append("    concurrentHorizontalPodAutoscalerSyncs: ").append(toIndentedString(concurrentHorizontalPodAutoscalerSyncs)).append("\n");
+    sb.append("    concurrentJobSyncs: ").append(toIndentedString(concurrentJobSyncs)).append("\n");
+    sb.append("    concurrentResourceQuotaSyncs: ").append(toIndentedString(concurrentResourceQuotaSyncs)).append("\n");
+    sb.append("    concurrentServiceAccountTokenSyncs: ").append(toIndentedString(concurrentServiceAccountTokenSyncs)).append("\n");
     sb.append("    concurrentTTLAfterFinishedSyncs: ").append(toIndentedString(concurrentTTLAfterFinishedSyncs)).append("\n");
+    sb.append("    endpointSliceUpdatesBatchPeriod: ").append(toIndentedString(endpointSliceUpdatesBatchPeriod)).append("\n");
+    sb.append("    endpointUpdatesBatchPeriod: ").append(toIndentedString(endpointUpdatesBatchPeriod)).append("\n");
     sb.append("    featureGates: ").append(toIndentedString(featureGates)).append("\n");
+    sb.append("    horizontalPodAutoscalerCpuInitializationPeriod: ").append(toIndentedString(horizontalPodAutoscalerCpuInitializationPeriod)).append("\n");
+    sb.append("    horizontalPodAutoscalerDownscaleStabilization: ").append(toIndentedString(horizontalPodAutoscalerDownscaleStabilization)).append("\n");
+    sb.append("    horizontalPodAutoscalerInitialReadinessDelay: ").append(toIndentedString(horizontalPodAutoscalerInitialReadinessDelay)).append("\n");
     sb.append("    horizontalPodAutoscalerSyncPeriod: ").append(toIndentedString(horizontalPodAutoscalerSyncPeriod)).append("\n");
     sb.append("    horizontalPodAutoscalerTolerance: ").append(toIndentedString(horizontalPodAutoscalerTolerance)).append("\n");
     sb.append("    kubeApiBurst: ").append(toIndentedString(kubeApiBurst)).append("\n");
@@ -351,6 +625,8 @@ public class KubeControllerManagerConfigForUpdateClusterConfigInput {
     sb.append("    largeClusterSizeThreshold: ").append(toIndentedString(largeClusterSizeThreshold)).append("\n");
     sb.append("    nodeEvictionRate: ").append(toIndentedString(nodeEvictionRate)).append("\n");
     sb.append("    nodeMonitorGracePeriod: ").append(toIndentedString(nodeMonitorGracePeriod)).append("\n");
+    sb.append("    nodeStartupGracePeriod: ").append(toIndentedString(nodeStartupGracePeriod)).append("\n");
+    sb.append("    resourceQuotaSyncPeriod: ").append(toIndentedString(resourceQuotaSyncPeriod)).append("\n");
     sb.append("    secondaryNodeEvictionRate: ").append(toIndentedString(secondaryNodeEvictionRate)).append("\n");
     sb.append("    terminatedPodGCThreshold: ").append(toIndentedString(terminatedPodGCThreshold)).append("\n");
     sb.append("    unhealthyZoneThreshold: ").append(toIndentedString(unhealthyZoneThreshold)).append("\n");

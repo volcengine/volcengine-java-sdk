@@ -40,8 +40,71 @@ public class ClusterConfigForUpdateClusterConfigInput {
   @SerializedName("ApiServerPublicAccessEnabled")
   private Boolean apiServerPublicAccessEnabled = null;
 
+  @SerializedName("AutoUpgradeClusterLevel")
+  private Boolean autoUpgradeClusterLevel = null;
+
   @SerializedName("ClusterConnectorConfigRequest")
   private ClusterConnectorConfigRequestForUpdateClusterConfigInput clusterConnectorConfigRequest = null;
+
+  /**
+   * Gets or Sets clusterLevel
+   */
+  @JsonAdapter(ClusterLevelEnum.Adapter.class)
+  public enum ClusterLevelEnum {
+    @SerializedName("Professional")
+    PROFESSIONAL("Professional"),
+    @SerializedName("Platinum")
+    PLATINUM("Platinum"),
+    @SerializedName("L")
+    L("L"),
+    @SerializedName("XL")
+    XL("XL"),
+    @SerializedName("2XL")
+    _2XL("2XL"),
+    @SerializedName("4XL")
+    _4XL("4XL"),
+    @SerializedName("8XL")
+    _8XL("8XL"),
+    @SerializedName("12XL")
+    _12XL("12XL"),
+    @SerializedName("16XL")
+    _16XL("16XL");
+
+    private String value;
+
+    ClusterLevelEnum(String value) {
+      this.value = value;
+    }
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+    public static ClusterLevelEnum fromValue(String input) {
+      for (ClusterLevelEnum b : ClusterLevelEnum.values()) {
+        if (b.value.equals(input)) {
+          return b;
+        }
+      }
+      return null;
+    }
+    public static class Adapter extends TypeAdapter<ClusterLevelEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final ClusterLevelEnum enumeration) throws IOException {
+        jsonWriter.value(String.valueOf(enumeration.getValue()));
+      }
+
+      @Override
+      public ClusterLevelEnum read(final JsonReader jsonReader) throws IOException {
+        Object value = jsonReader.nextString();
+        return ClusterLevelEnum.fromValue((String)(value));
+      }
+    }
+  }  @SerializedName("ClusterLevel")
+  private ClusterLevelEnum clusterLevel = null;
 
   @SerializedName("ResourcePublicAccessDefaultEnabled")
   private Boolean resourcePublicAccessDefaultEnabled = null;
@@ -86,6 +149,24 @@ public class ClusterConfigForUpdateClusterConfigInput {
     this.apiServerPublicAccessEnabled = apiServerPublicAccessEnabled;
   }
 
+  public ClusterConfigForUpdateClusterConfigInput autoUpgradeClusterLevel(Boolean autoUpgradeClusterLevel) {
+    this.autoUpgradeClusterLevel = autoUpgradeClusterLevel;
+    return this;
+  }
+
+   /**
+   * Get autoUpgradeClusterLevel
+   * @return autoUpgradeClusterLevel
+  **/
+  @Schema(description = "")
+  public Boolean isAutoUpgradeClusterLevel() {
+    return autoUpgradeClusterLevel;
+  }
+
+  public void setAutoUpgradeClusterLevel(Boolean autoUpgradeClusterLevel) {
+    this.autoUpgradeClusterLevel = autoUpgradeClusterLevel;
+  }
+
   public ClusterConfigForUpdateClusterConfigInput clusterConnectorConfigRequest(ClusterConnectorConfigRequestForUpdateClusterConfigInput clusterConnectorConfigRequest) {
     this.clusterConnectorConfigRequest = clusterConnectorConfigRequest;
     return this;
@@ -103,6 +184,24 @@ public class ClusterConfigForUpdateClusterConfigInput {
 
   public void setClusterConnectorConfigRequest(ClusterConnectorConfigRequestForUpdateClusterConfigInput clusterConnectorConfigRequest) {
     this.clusterConnectorConfigRequest = clusterConnectorConfigRequest;
+  }
+
+  public ClusterConfigForUpdateClusterConfigInput clusterLevel(ClusterLevelEnum clusterLevel) {
+    this.clusterLevel = clusterLevel;
+    return this;
+  }
+
+   /**
+   * Get clusterLevel
+   * @return clusterLevel
+  **/
+  @Schema(description = "")
+  public ClusterLevelEnum getClusterLevel() {
+    return clusterLevel;
+  }
+
+  public void setClusterLevel(ClusterLevelEnum clusterLevel) {
+    this.clusterLevel = clusterLevel;
   }
 
   public ClusterConfigForUpdateClusterConfigInput resourcePublicAccessDefaultEnabled(Boolean resourcePublicAccessDefaultEnabled) {
@@ -161,14 +260,16 @@ public class ClusterConfigForUpdateClusterConfigInput {
     ClusterConfigForUpdateClusterConfigInput clusterConfigForUpdateClusterConfigInput = (ClusterConfigForUpdateClusterConfigInput) o;
     return Objects.equals(this.apiServerPublicAccessConfig, clusterConfigForUpdateClusterConfigInput.apiServerPublicAccessConfig) &&
         Objects.equals(this.apiServerPublicAccessEnabled, clusterConfigForUpdateClusterConfigInput.apiServerPublicAccessEnabled) &&
+        Objects.equals(this.autoUpgradeClusterLevel, clusterConfigForUpdateClusterConfigInput.autoUpgradeClusterLevel) &&
         Objects.equals(this.clusterConnectorConfigRequest, clusterConfigForUpdateClusterConfigInput.clusterConnectorConfigRequest) &&
+        Objects.equals(this.clusterLevel, clusterConfigForUpdateClusterConfigInput.clusterLevel) &&
         Objects.equals(this.resourcePublicAccessDefaultEnabled, clusterConfigForUpdateClusterConfigInput.resourcePublicAccessDefaultEnabled) &&
         Objects.equals(this.subnetIds, clusterConfigForUpdateClusterConfigInput.subnetIds);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(apiServerPublicAccessConfig, apiServerPublicAccessEnabled, clusterConnectorConfigRequest, resourcePublicAccessDefaultEnabled, subnetIds);
+    return Objects.hash(apiServerPublicAccessConfig, apiServerPublicAccessEnabled, autoUpgradeClusterLevel, clusterConnectorConfigRequest, clusterLevel, resourcePublicAccessDefaultEnabled, subnetIds);
   }
 
 
@@ -179,7 +280,9 @@ public class ClusterConfigForUpdateClusterConfigInput {
     
     sb.append("    apiServerPublicAccessConfig: ").append(toIndentedString(apiServerPublicAccessConfig)).append("\n");
     sb.append("    apiServerPublicAccessEnabled: ").append(toIndentedString(apiServerPublicAccessEnabled)).append("\n");
+    sb.append("    autoUpgradeClusterLevel: ").append(toIndentedString(autoUpgradeClusterLevel)).append("\n");
     sb.append("    clusterConnectorConfigRequest: ").append(toIndentedString(clusterConnectorConfigRequest)).append("\n");
+    sb.append("    clusterLevel: ").append(toIndentedString(clusterLevel)).append("\n");
     sb.append("    resourcePublicAccessDefaultEnabled: ").append(toIndentedString(resourcePublicAccessDefaultEnabled)).append("\n");
     sb.append("    subnetIds: ").append(toIndentedString(subnetIds)).append("\n");
     sb.append("}");

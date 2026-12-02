@@ -44,6 +44,9 @@ public class CreateScalingPolicyRequest {
   @SerializedName("Enabled")
   private Boolean enabled = null;
 
+  @SerializedName("Name")
+  private String name = null;
+
   @SerializedName("NodePoolId")
   private String nodePoolId = null;
 
@@ -173,6 +176,24 @@ public class CreateScalingPolicyRequest {
     this.enabled = enabled;
   }
 
+  public CreateScalingPolicyRequest name(String name) {
+    this.name = name;
+    return this;
+  }
+
+   /**
+   * Get name
+   * @return name
+  **/
+  @Schema(description = "")
+  public String getName() {
+    return name;
+  }
+
+  public void setName(String name) {
+    this.name = name;
+  }
+
   public CreateScalingPolicyRequest nodePoolId(String nodePoolId) {
     this.nodePoolId = nodePoolId;
     return this;
@@ -263,6 +284,7 @@ public class CreateScalingPolicyRequest {
         Objects.equals(this.clientToken, createScalingPolicyRequest.clientToken) &&
         Objects.equals(this.clusterId, createScalingPolicyRequest.clusterId) &&
         Objects.equals(this.enabled, createScalingPolicyRequest.enabled) &&
+        Objects.equals(this.name, createScalingPolicyRequest.name) &&
         Objects.equals(this.nodePoolId, createScalingPolicyRequest.nodePoolId) &&
         Objects.equals(this.scheduledInstancePolicy, createScalingPolicyRequest.scheduledInstancePolicy) &&
         Objects.equals(this.scheduledPolicy, createScalingPolicyRequest.scheduledPolicy) &&
@@ -271,7 +293,7 @@ public class CreateScalingPolicyRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(adjustmentValue, clientToken, clusterId, enabled, nodePoolId, scheduledInstancePolicy, scheduledPolicy, type);
+    return Objects.hash(adjustmentValue, clientToken, clusterId, enabled, name, nodePoolId, scheduledInstancePolicy, scheduledPolicy, type);
   }
 
 
@@ -284,6 +306,7 @@ public class CreateScalingPolicyRequest {
     sb.append("    clientToken: ").append(toIndentedString(clientToken)).append("\n");
     sb.append("    clusterId: ").append(toIndentedString(clusterId)).append("\n");
     sb.append("    enabled: ").append(toIndentedString(enabled)).append("\n");
+    sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    nodePoolId: ").append(toIndentedString(nodePoolId)).append("\n");
     sb.append("    scheduledInstancePolicy: ").append(toIndentedString(scheduledInstancePolicy)).append("\n");
     sb.append("    scheduledPolicy: ").append(toIndentedString(scheduledPolicy)).append("\n");
