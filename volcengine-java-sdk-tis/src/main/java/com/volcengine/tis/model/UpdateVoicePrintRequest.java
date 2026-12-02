@@ -30,11 +30,11 @@ import javax.validation.Valid;
 
 
 public class UpdateVoicePrintRequest {
+  @SerializedName("AudioBase64")
+  private String audioBase64 = null;
+
   @SerializedName("DeviceName")
   private String deviceName = null;
-
-  @SerializedName("FileKey")
-  private String fileKey = null;
 
   @SerializedName("FileUrl")
   private String fileUrl = null;
@@ -51,8 +51,23 @@ public class UpdateVoicePrintRequest {
   @SerializedName("VoicePrintId")
   private String voicePrintId = null;
 
-  @SerializedName("audioBase64")
-  private String audioBase64 = null;
+  public UpdateVoicePrintRequest audioBase64(String audioBase64) {
+    this.audioBase64 = audioBase64;
+    return this;
+  }
+
+   /**
+   * Get audioBase64
+   * @return audioBase64
+  **/
+  @Schema(description = "")
+  public String getAudioBase64() {
+    return audioBase64;
+  }
+
+  public void setAudioBase64(String audioBase64) {
+    this.audioBase64 = audioBase64;
+  }
 
   public UpdateVoicePrintRequest deviceName(String deviceName) {
     this.deviceName = deviceName;
@@ -71,24 +86,6 @@ public class UpdateVoicePrintRequest {
 
   public void setDeviceName(String deviceName) {
     this.deviceName = deviceName;
-  }
-
-  public UpdateVoicePrintRequest fileKey(String fileKey) {
-    this.fileKey = fileKey;
-    return this;
-  }
-
-   /**
-   * Get fileKey
-   * @return fileKey
-  **/
-  @Schema(description = "")
-  public String getFileKey() {
-    return fileKey;
-  }
-
-  public void setFileKey(String fileKey) {
-    this.fileKey = fileKey;
   }
 
   public UpdateVoicePrintRequest fileUrl(String fileUrl) {
@@ -183,24 +180,6 @@ public class UpdateVoicePrintRequest {
     this.voicePrintId = voicePrintId;
   }
 
-  public UpdateVoicePrintRequest audioBase64(String audioBase64) {
-    this.audioBase64 = audioBase64;
-    return this;
-  }
-
-   /**
-   * Get audioBase64
-   * @return audioBase64
-  **/
-  @Schema(description = "")
-  public String getAudioBase64() {
-    return audioBase64;
-  }
-
-  public void setAudioBase64(String audioBase64) {
-    this.audioBase64 = audioBase64;
-  }
-
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -211,19 +190,18 @@ public class UpdateVoicePrintRequest {
       return false;
     }
     UpdateVoicePrintRequest updateVoicePrintRequest = (UpdateVoicePrintRequest) o;
-    return Objects.equals(this.deviceName, updateVoicePrintRequest.deviceName) &&
-        Objects.equals(this.fileKey, updateVoicePrintRequest.fileKey) &&
+    return Objects.equals(this.audioBase64, updateVoicePrintRequest.audioBase64) &&
+        Objects.equals(this.deviceName, updateVoicePrintRequest.deviceName) &&
         Objects.equals(this.fileUrl, updateVoicePrintRequest.fileUrl) &&
         Objects.equals(this.nickName, updateVoicePrintRequest.nickName) &&
         Objects.equals(this.productKey, updateVoicePrintRequest.productKey) &&
         Objects.equals(this.type, updateVoicePrintRequest.type) &&
-        Objects.equals(this.voicePrintId, updateVoicePrintRequest.voicePrintId) &&
-        Objects.equals(this.audioBase64, updateVoicePrintRequest.audioBase64);
+        Objects.equals(this.voicePrintId, updateVoicePrintRequest.voicePrintId);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(deviceName, fileKey, fileUrl, nickName, productKey, type, voicePrintId, audioBase64);
+    return Objects.hash(audioBase64, deviceName, fileUrl, nickName, productKey, type, voicePrintId);
   }
 
 
@@ -232,14 +210,13 @@ public class UpdateVoicePrintRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class UpdateVoicePrintRequest {\n");
     
+    sb.append("    audioBase64: ").append(toIndentedString(audioBase64)).append("\n");
     sb.append("    deviceName: ").append(toIndentedString(deviceName)).append("\n");
-    sb.append("    fileKey: ").append(toIndentedString(fileKey)).append("\n");
     sb.append("    fileUrl: ").append(toIndentedString(fileUrl)).append("\n");
     sb.append("    nickName: ").append(toIndentedString(nickName)).append("\n");
     sb.append("    productKey: ").append(toIndentedString(productKey)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    voicePrintId: ").append(toIndentedString(voicePrintId)).append("\n");
-    sb.append("    audioBase64: ").append(toIndentedString(audioBase64)).append("\n");
     sb.append("}");
     return sb.toString();
   }
