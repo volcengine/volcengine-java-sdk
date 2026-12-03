@@ -47,6 +47,12 @@ public class DescribePlannedEventsRequest {
   @SerializedName("InstanceId")
   private String instanceId = null;
 
+  @SerializedName("Limit")
+  private Integer limit = null;
+
+  @SerializedName("Offset")
+  private Integer offset = null;
+
   @SerializedName("Status")
   private List<String> status = null;
 
@@ -148,6 +154,44 @@ public class DescribePlannedEventsRequest {
     this.instanceId = instanceId;
   }
 
+  public DescribePlannedEventsRequest limit(Integer limit) {
+    this.limit = limit;
+    return this;
+  }
+
+   /**
+   * Get limit
+   * @return limit
+  **/
+  @NotNull
+  @Schema(required = true, description = "")
+  public Integer getLimit() {
+    return limit;
+  }
+
+  public void setLimit(Integer limit) {
+    this.limit = limit;
+  }
+
+  public DescribePlannedEventsRequest offset(Integer offset) {
+    this.offset = offset;
+    return this;
+  }
+
+   /**
+   * Get offset
+   * @return offset
+  **/
+  @NotNull
+  @Schema(required = true, description = "")
+  public Integer getOffset() {
+    return offset;
+  }
+
+  public void setOffset(Integer offset) {
+    this.offset = offset;
+  }
+
   public DescribePlannedEventsRequest status(List<String> status) {
     this.status = status;
     return this;
@@ -189,12 +233,14 @@ public class DescribePlannedEventsRequest {
         Objects.equals(this.eventId, describePlannedEventsRequest.eventId) &&
         Objects.equals(this.eventType, describePlannedEventsRequest.eventType) &&
         Objects.equals(this.instanceId, describePlannedEventsRequest.instanceId) &&
+        Objects.equals(this.limit, describePlannedEventsRequest.limit) &&
+        Objects.equals(this.offset, describePlannedEventsRequest.offset) &&
         Objects.equals(this.status, describePlannedEventsRequest.status);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(beginTime, endTime, eventId, eventType, instanceId, status);
+    return Objects.hash(beginTime, endTime, eventId, eventType, instanceId, limit, offset, status);
   }
 
 
@@ -208,6 +254,8 @@ public class DescribePlannedEventsRequest {
     sb.append("    eventId: ").append(toIndentedString(eventId)).append("\n");
     sb.append("    eventType: ").append(toIndentedString(eventType)).append("\n");
     sb.append("    instanceId: ").append(toIndentedString(instanceId)).append("\n");
+    sb.append("    limit: ").append(toIndentedString(limit)).append("\n");
+    sb.append("    offset: ").append(toIndentedString(offset)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("}");
     return sb.toString();

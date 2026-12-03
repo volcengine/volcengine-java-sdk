@@ -19,6 +19,7 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import com.volcengine.rdsmysqlv2.model.ConsistentReadConfigForModifyDBEndpointConnectionModeInput;
 import com.volcengine.rdsmysqlv2.model.CustomRouteStrategyForModifyDBEndpointConnectionModeInput;
 import com.volcengine.rdsmysqlv2.model.ReadOnlyNodeWeightForModifyDBEndpointConnectionModeInput;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -39,6 +40,9 @@ public class CreateDBEndpointReqForModifyDBEndpointConnectionModeInput {
 
   @SerializedName("ConnectionPoolType")
   private String connectionPoolType = null;
+
+  @SerializedName("ConsistentReadConfig")
+  private ConsistentReadConfigForModifyDBEndpointConnectionModeInput consistentReadConfig = null;
 
   @SerializedName("CustomRouteStrategy")
   private CustomRouteStrategyForModifyDBEndpointConnectionModeInput customRouteStrategy = null;
@@ -125,6 +129,25 @@ public class CreateDBEndpointReqForModifyDBEndpointConnectionModeInput {
 
   public void setConnectionPoolType(String connectionPoolType) {
     this.connectionPoolType = connectionPoolType;
+  }
+
+  public CreateDBEndpointReqForModifyDBEndpointConnectionModeInput consistentReadConfig(ConsistentReadConfigForModifyDBEndpointConnectionModeInput consistentReadConfig) {
+    this.consistentReadConfig = consistentReadConfig;
+    return this;
+  }
+
+   /**
+   * Get consistentReadConfig
+   * @return consistentReadConfig
+  **/
+  @Valid
+  @Schema(description = "")
+  public ConsistentReadConfigForModifyDBEndpointConnectionModeInput getConsistentReadConfig() {
+    return consistentReadConfig;
+  }
+
+  public void setConsistentReadConfig(ConsistentReadConfigForModifyDBEndpointConnectionModeInput consistentReadConfig) {
+    this.consistentReadConfig = consistentReadConfig;
   }
 
   public CreateDBEndpointReqForModifyDBEndpointConnectionModeInput customRouteStrategy(CustomRouteStrategyForModifyDBEndpointConnectionModeInput customRouteStrategy) {
@@ -455,6 +478,7 @@ public class CreateDBEndpointReqForModifyDBEndpointConnectionModeInput {
     CreateDBEndpointReqForModifyDBEndpointConnectionModeInput createDBEndpointReqForModifyDBEndpointConnectionModeInput = (CreateDBEndpointReqForModifyDBEndpointConnectionModeInput) o;
     return Objects.equals(this.autoAddNewNodes, createDBEndpointReqForModifyDBEndpointConnectionModeInput.autoAddNewNodes) &&
         Objects.equals(this.connectionPoolType, createDBEndpointReqForModifyDBEndpointConnectionModeInput.connectionPoolType) &&
+        Objects.equals(this.consistentReadConfig, createDBEndpointReqForModifyDBEndpointConnectionModeInput.consistentReadConfig) &&
         Objects.equals(this.customRouteStrategy, createDBEndpointReqForModifyDBEndpointConnectionModeInput.customRouteStrategy) &&
         Objects.equals(this.description, createDBEndpointReqForModifyDBEndpointConnectionModeInput.description) &&
         Objects.equals(this.endpointName, createDBEndpointReqForModifyDBEndpointConnectionModeInput.endpointName) &&
@@ -476,7 +500,7 @@ public class CreateDBEndpointReqForModifyDBEndpointConnectionModeInput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(autoAddNewNodes, connectionPoolType, customRouteStrategy, description, endpointName, endpointType, idleConnectionReclaim, implicitTransSplit, instanceId, masterNodeRouting, masterProtectorTimeout, multiStatementsMode, nodes, overloadProtection, readOnlyNodeDistributionType, readOnlyNodeMaxDelayTime, readOnlyNodeWeight, readWriteMode, readWriteSpliting);
+    return Objects.hash(autoAddNewNodes, connectionPoolType, consistentReadConfig, customRouteStrategy, description, endpointName, endpointType, idleConnectionReclaim, implicitTransSplit, instanceId, masterNodeRouting, masterProtectorTimeout, multiStatementsMode, nodes, overloadProtection, readOnlyNodeDistributionType, readOnlyNodeMaxDelayTime, readOnlyNodeWeight, readWriteMode, readWriteSpliting);
   }
 
 
@@ -487,6 +511,7 @@ public class CreateDBEndpointReqForModifyDBEndpointConnectionModeInput {
     
     sb.append("    autoAddNewNodes: ").append(toIndentedString(autoAddNewNodes)).append("\n");
     sb.append("    connectionPoolType: ").append(toIndentedString(connectionPoolType)).append("\n");
+    sb.append("    consistentReadConfig: ").append(toIndentedString(consistentReadConfig)).append("\n");
     sb.append("    customRouteStrategy: ").append(toIndentedString(customRouteStrategy)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    endpointName: ").append(toIndentedString(endpointName)).append("\n");

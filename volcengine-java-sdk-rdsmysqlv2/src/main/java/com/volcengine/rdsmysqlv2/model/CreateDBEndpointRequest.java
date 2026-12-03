@@ -19,6 +19,7 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import com.volcengine.rdsmysqlv2.model.ConsistentReadConfigForCreateDBEndpointInput;
 import com.volcengine.rdsmysqlv2.model.CustomRouteStrategyForCreateDBEndpointInput;
 import com.volcengine.rdsmysqlv2.model.ReadOnlyNodeWeightForCreateDBEndpointInput;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -42,6 +43,9 @@ public class CreateDBEndpointRequest {
 
   @SerializedName("ConnectionPoolType")
   private String connectionPoolType = null;
+
+  @SerializedName("ConsistentReadConfig")
+  private ConsistentReadConfigForCreateDBEndpointInput consistentReadConfig = null;
 
   @SerializedName("CustomRouteStrategy")
   private CustomRouteStrategyForCreateDBEndpointInput customRouteStrategy = null;
@@ -149,6 +153,25 @@ public class CreateDBEndpointRequest {
 
   public void setConnectionPoolType(String connectionPoolType) {
     this.connectionPoolType = connectionPoolType;
+  }
+
+  public CreateDBEndpointRequest consistentReadConfig(ConsistentReadConfigForCreateDBEndpointInput consistentReadConfig) {
+    this.consistentReadConfig = consistentReadConfig;
+    return this;
+  }
+
+   /**
+   * Get consistentReadConfig
+   * @return consistentReadConfig
+  **/
+  @Valid
+  @Schema(description = "")
+  public ConsistentReadConfigForCreateDBEndpointInput getConsistentReadConfig() {
+    return consistentReadConfig;
+  }
+
+  public void setConsistentReadConfig(ConsistentReadConfigForCreateDBEndpointInput consistentReadConfig) {
+    this.consistentReadConfig = consistentReadConfig;
   }
 
   public CreateDBEndpointRequest customRouteStrategy(CustomRouteStrategyForCreateDBEndpointInput customRouteStrategy) {
@@ -500,6 +523,7 @@ public class CreateDBEndpointRequest {
     return Objects.equals(this.autoAddNewNodes, createDBEndpointRequest.autoAddNewNodes) &&
         Objects.equals(this.connectionMode, createDBEndpointRequest.connectionMode) &&
         Objects.equals(this.connectionPoolType, createDBEndpointRequest.connectionPoolType) &&
+        Objects.equals(this.consistentReadConfig, createDBEndpointRequest.consistentReadConfig) &&
         Objects.equals(this.customRouteStrategy, createDBEndpointRequest.customRouteStrategy) &&
         Objects.equals(this.description, createDBEndpointRequest.description) &&
         Objects.equals(this.enableConnectionPersistent, createDBEndpointRequest.enableConnectionPersistent) &&
@@ -522,7 +546,7 @@ public class CreateDBEndpointRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(autoAddNewNodes, connectionMode, connectionPoolType, customRouteStrategy, description, enableConnectionPersistent, endpointName, endpointType, idleConnectionReclaim, implicitTransSplit, instanceId, masterNodeRouting, masterProtectorTimeout, multiStatementsMode, nodes, overloadProtection, readOnlyNodeDistributionType, readOnlyNodeMaxDelayTime, readOnlyNodeWeight, readWriteMode, readWriteSpliting);
+    return Objects.hash(autoAddNewNodes, connectionMode, connectionPoolType, consistentReadConfig, customRouteStrategy, description, enableConnectionPersistent, endpointName, endpointType, idleConnectionReclaim, implicitTransSplit, instanceId, masterNodeRouting, masterProtectorTimeout, multiStatementsMode, nodes, overloadProtection, readOnlyNodeDistributionType, readOnlyNodeMaxDelayTime, readOnlyNodeWeight, readWriteMode, readWriteSpliting);
   }
 
 
@@ -534,6 +558,7 @@ public class CreateDBEndpointRequest {
     sb.append("    autoAddNewNodes: ").append(toIndentedString(autoAddNewNodes)).append("\n");
     sb.append("    connectionMode: ").append(toIndentedString(connectionMode)).append("\n");
     sb.append("    connectionPoolType: ").append(toIndentedString(connectionPoolType)).append("\n");
+    sb.append("    consistentReadConfig: ").append(toIndentedString(consistentReadConfig)).append("\n");
     sb.append("    customRouteStrategy: ").append(toIndentedString(customRouteStrategy)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    enableConnectionPersistent: ").append(toIndentedString(enableConnectionPersistent)).append("\n");
