@@ -59,7 +59,7 @@ If your version is **0.1.27 or earlier**, you need ByteDance Maven repository. I
         <dependency>
             <groupId>com.volcengine</groupId>
             <artifactId>volcengine-java-sdk-bom</artifactId>
-            <version>1.0.12</version>
+            <version>2.0.39</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -74,12 +74,12 @@ If your version is **0.1.27 or earlier**, you need ByteDance Maven repository. I
     <dependency>
         <groupId>com.volcengine</groupId>
         <artifactId>volcengine-java-sdk-vpc</artifactId>
-        <version>1.0.12</version>
+        <version>2.0.39</version>
     </dependency>
     <dependency>
         <groupId>com.volcengine</groupId>
         <artifactId>volcengine-java-sdk-ecs</artifactId>
-        <version>1.0.12</version>
+        <version>2.0.39</version>
     </dependency>
 </dependencies>
 ```
