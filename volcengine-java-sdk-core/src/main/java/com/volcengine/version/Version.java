@@ -1,6 +1,6 @@
 package com.volcengine.version;
 
 public class Version {
-    public final static String SDK_VERSION = "2.0.38";
+    public final static String SDK_VERSION = "2.0.39";
     public final static String SDK_NAME = "volcengine-java-sdk";
 }
