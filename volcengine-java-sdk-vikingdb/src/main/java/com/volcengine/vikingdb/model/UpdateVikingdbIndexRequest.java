@@ -19,6 +19,7 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import com.volcengine.vikingdb.model.JsonIndexForUpdateVikingdbIndexInput;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -46,6 +47,9 @@ public class UpdateVikingdbIndexRequest {
 
   @SerializedName("IndexName")
   private String indexName = null;
+
+  @SerializedName("JsonIndex")
+  private List<JsonIndexForUpdateVikingdbIndexInput> jsonIndex = null;
 
   @SerializedName("ProjectName")
   private String projectName = null;
@@ -197,6 +201,33 @@ public class UpdateVikingdbIndexRequest {
     this.indexName = indexName;
   }
 
+  public UpdateVikingdbIndexRequest jsonIndex(List<JsonIndexForUpdateVikingdbIndexInput> jsonIndex) {
+    this.jsonIndex = jsonIndex;
+    return this;
+  }
+
+  public UpdateVikingdbIndexRequest addJsonIndexItem(JsonIndexForUpdateVikingdbIndexInput jsonIndexItem) {
+    if (this.jsonIndex == null) {
+      this.jsonIndex = new ArrayList<JsonIndexForUpdateVikingdbIndexInput>();
+    }
+    this.jsonIndex.add(jsonIndexItem);
+    return this;
+  }
+
+   /**
+   * Get jsonIndex
+   * @return jsonIndex
+  **/
+  @Valid
+  @Schema(description = "")
+  public List<JsonIndexForUpdateVikingdbIndexInput> getJsonIndex() {
+    return jsonIndex;
+  }
+
+  public void setJsonIndex(List<JsonIndexForUpdateVikingdbIndexInput> jsonIndex) {
+    this.jsonIndex = jsonIndex;
+  }
+
   public UpdateVikingdbIndexRequest projectName(String projectName) {
     this.projectName = projectName;
     return this;
@@ -310,6 +341,7 @@ public class UpdateVikingdbIndexRequest {
         Objects.equals(this.delProtection, updateVikingdbIndexRequest.delProtection) &&
         Objects.equals(this.description, updateVikingdbIndexRequest.description) &&
         Objects.equals(this.indexName, updateVikingdbIndexRequest.indexName) &&
+        Objects.equals(this.jsonIndex, updateVikingdbIndexRequest.jsonIndex) &&
         Objects.equals(this.projectName, updateVikingdbIndexRequest.projectName) &&
         Objects.equals(this.resourceId, updateVikingdbIndexRequest.resourceId) &&
         Objects.equals(this.scalarIndex, updateVikingdbIndexRequest.scalarIndex) &&
@@ -319,7 +351,7 @@ public class UpdateVikingdbIndexRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(collectionName, cpuQuota, delProtection, description, indexName, projectName, resourceId, scalarIndex, shardCount, shardPolicy);
+    return Objects.hash(collectionName, cpuQuota, delProtection, description, indexName, jsonIndex, projectName, resourceId, scalarIndex, shardCount, shardPolicy);
   }
 
 
@@ -333,6 +365,7 @@ public class UpdateVikingdbIndexRequest {
     sb.append("    delProtection: ").append(toIndentedString(delProtection)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    indexName: ").append(toIndentedString(indexName)).append("\n");
+    sb.append("    jsonIndex: ").append(toIndentedString(jsonIndex)).append("\n");
     sb.append("    projectName: ").append(toIndentedString(projectName)).append("\n");
     sb.append("    resourceId: ").append(toIndentedString(resourceId)).append("\n");
     sb.append("    scalarIndex: ").append(toIndentedString(scalarIndex)).append("\n");
