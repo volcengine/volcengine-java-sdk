@@ -33,11 +33,11 @@ public class AuthConfigForExecContainerImageCommitmentInput {
   @SerializedName("Password")
   private String password = null;
 
-  @SerializedName("PlainHTTP")
-  private Boolean plainHTTP = null;
+  @SerializedName("PlainHttp")
+  private Boolean plainHttp = null;
 
-  @SerializedName("SkipTLSVerify")
-  private Boolean skipTLSVerify = null;
+  @SerializedName("SkipTlsVerify")
+  private Boolean skipTlsVerify = null;
 
   @SerializedName("Username")
   private String username = null;
@@ -60,40 +60,40 @@ public class AuthConfigForExecContainerImageCommitmentInput {
     this.password = password;
   }
 
-  public AuthConfigForExecContainerImageCommitmentInput plainHTTP(Boolean plainHTTP) {
-    this.plainHTTP = plainHTTP;
+  public AuthConfigForExecContainerImageCommitmentInput plainHttp(Boolean plainHttp) {
+    this.plainHttp = plainHttp;
     return this;
   }
 
    /**
-   * Get plainHTTP
-   * @return plainHTTP
+   * Get plainHttp
+   * @return plainHttp
   **/
   @Schema(description = "")
-  public Boolean isPlainHTTP() {
-    return plainHTTP;
+  public Boolean isPlainHttp() {
+    return plainHttp;
   }
 
-  public void setPlainHTTP(Boolean plainHTTP) {
-    this.plainHTTP = plainHTTP;
+  public void setPlainHttp(Boolean plainHttp) {
+    this.plainHttp = plainHttp;
   }
 
-  public AuthConfigForExecContainerImageCommitmentInput skipTLSVerify(Boolean skipTLSVerify) {
-    this.skipTLSVerify = skipTLSVerify;
+  public AuthConfigForExecContainerImageCommitmentInput skipTlsVerify(Boolean skipTlsVerify) {
+    this.skipTlsVerify = skipTlsVerify;
     return this;
   }
 
    /**
-   * Get skipTLSVerify
-   * @return skipTLSVerify
+   * Get skipTlsVerify
+   * @return skipTlsVerify
   **/
   @Schema(description = "")
-  public Boolean isSkipTLSVerify() {
-    return skipTLSVerify;
+  public Boolean isSkipTlsVerify() {
+    return skipTlsVerify;
   }
 
-  public void setSkipTLSVerify(Boolean skipTLSVerify) {
-    this.skipTLSVerify = skipTLSVerify;
+  public void setSkipTlsVerify(Boolean skipTlsVerify) {
+    this.skipTlsVerify = skipTlsVerify;
   }
 
   public AuthConfigForExecContainerImageCommitmentInput username(String username) {
@@ -125,14 +125,14 @@ public class AuthConfigForExecContainerImageCommitmentInput {
     }
     AuthConfigForExecContainerImageCommitmentInput authConfigForExecContainerImageCommitmentInput = (AuthConfigForExecContainerImageCommitmentInput) o;
     return Objects.equals(this.password, authConfigForExecContainerImageCommitmentInput.password) &&
-        Objects.equals(this.plainHTTP, authConfigForExecContainerImageCommitmentInput.plainHTTP) &&
-        Objects.equals(this.skipTLSVerify, authConfigForExecContainerImageCommitmentInput.skipTLSVerify) &&
+        Objects.equals(this.plainHttp, authConfigForExecContainerImageCommitmentInput.plainHttp) &&
+        Objects.equals(this.skipTlsVerify, authConfigForExecContainerImageCommitmentInput.skipTlsVerify) &&
         Objects.equals(this.username, authConfigForExecContainerImageCommitmentInput.username);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(password, plainHTTP, skipTLSVerify, username);
+    return Objects.hash(password, plainHttp, skipTlsVerify, username);
   }
 
 
@@ -142,8 +142,8 @@ public class AuthConfigForExecContainerImageCommitmentInput {
     sb.append("class AuthConfigForExecContainerImageCommitmentInput {\n");
     
     sb.append("    password: ").append(toIndentedString(password)).append("\n");
-    sb.append("    plainHTTP: ").append(toIndentedString(plainHTTP)).append("\n");
-    sb.append("    skipTLSVerify: ").append(toIndentedString(skipTLSVerify)).append("\n");
+    sb.append("    plainHttp: ").append(toIndentedString(plainHttp)).append("\n");
+    sb.append("    skipTlsVerify: ").append(toIndentedString(skipTlsVerify)).append("\n");
     sb.append("    username: ").append(toIndentedString(username)).append("\n");
     sb.append("}");
     return sb.toString();

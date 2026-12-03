@@ -51,6 +51,10 @@ public class ListTagsForResourcesRequest {
     CLUSTER("Cluster"),
     @SerializedName("NodePool")
     NODEPOOL("NodePool"),
+    @SerializedName("vci_instance")
+    VCI_INSTANCE("vci_instance"),
+    @SerializedName("imagecache")
+    IMAGECACHE("imagecache"),
     @SerializedName("BareMachine")
     BAREMACHINE("BareMachine");
 

@@ -30,6 +30,9 @@ import javax.validation.Valid;
 
 
 public class BigKeyForDescribeBigKeysOutput {
+  @SerializedName("CreateTime")
+  private String createTime = null;
+
   @SerializedName("DBName")
   private String dbName = null;
 
@@ -39,11 +42,32 @@ public class BigKeyForDescribeBigKeysOutput {
   @SerializedName("KeyType")
   private String keyType = null;
 
+  @SerializedName("ShardId")
+  private String shardId = null;
+
   @SerializedName("ValueLen")
   private String valueLen = null;
 
   @SerializedName("ValueSize")
   private String valueSize = null;
+
+  public BigKeyForDescribeBigKeysOutput createTime(String createTime) {
+    this.createTime = createTime;
+    return this;
+  }
+
+   /**
+   * Get createTime
+   * @return createTime
+  **/
+  @Schema(description = "")
+  public String getCreateTime() {
+    return createTime;
+  }
+
+  public void setCreateTime(String createTime) {
+    this.createTime = createTime;
+  }
 
   public BigKeyForDescribeBigKeysOutput dbName(String dbName) {
     this.dbName = dbName;
@@ -99,6 +123,24 @@ public class BigKeyForDescribeBigKeysOutput {
     this.keyType = keyType;
   }
 
+  public BigKeyForDescribeBigKeysOutput shardId(String shardId) {
+    this.shardId = shardId;
+    return this;
+  }
+
+   /**
+   * Get shardId
+   * @return shardId
+  **/
+  @Schema(description = "")
+  public String getShardId() {
+    return shardId;
+  }
+
+  public void setShardId(String shardId) {
+    this.shardId = shardId;
+  }
+
   public BigKeyForDescribeBigKeysOutput valueLen(String valueLen) {
     this.valueLen = valueLen;
     return this;
@@ -145,16 +187,18 @@ public class BigKeyForDescribeBigKeysOutput {
       return false;
     }
     BigKeyForDescribeBigKeysOutput bigKeyForDescribeBigKeysOutput = (BigKeyForDescribeBigKeysOutput) o;
-    return Objects.equals(this.dbName, bigKeyForDescribeBigKeysOutput.dbName) &&
+    return Objects.equals(this.createTime, bigKeyForDescribeBigKeysOutput.createTime) &&
+        Objects.equals(this.dbName, bigKeyForDescribeBigKeysOutput.dbName) &&
         Objects.equals(this.keyInfo, bigKeyForDescribeBigKeysOutput.keyInfo) &&
         Objects.equals(this.keyType, bigKeyForDescribeBigKeysOutput.keyType) &&
+        Objects.equals(this.shardId, bigKeyForDescribeBigKeysOutput.shardId) &&
         Objects.equals(this.valueLen, bigKeyForDescribeBigKeysOutput.valueLen) &&
         Objects.equals(this.valueSize, bigKeyForDescribeBigKeysOutput.valueSize);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(dbName, keyInfo, keyType, valueLen, valueSize);
+    return Objects.hash(createTime, dbName, keyInfo, keyType, shardId, valueLen, valueSize);
   }
 
 
@@ -163,9 +207,11 @@ public class BigKeyForDescribeBigKeysOutput {
     StringBuilder sb = new StringBuilder();
     sb.append("class BigKeyForDescribeBigKeysOutput {\n");
     
+    sb.append("    createTime: ").append(toIndentedString(createTime)).append("\n");
     sb.append("    dbName: ").append(toIndentedString(dbName)).append("\n");
     sb.append("    keyInfo: ").append(toIndentedString(keyInfo)).append("\n");
     sb.append("    keyType: ").append(toIndentedString(keyType)).append("\n");
+    sb.append("    shardId: ").append(toIndentedString(shardId)).append("\n");
     sb.append("    valueLen: ").append(toIndentedString(valueLen)).append("\n");
     sb.append("    valueSize: ").append(toIndentedString(valueSize)).append("\n");
     sb.append("}");

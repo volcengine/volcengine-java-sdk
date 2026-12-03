@@ -52,6 +52,14 @@ public class ComponentConfigForListClustersOutput {
     CLUSTERAUTOSCALER("ClusterAutoscaler"),
     @SerializedName("KubeInsights")
     KUBEINSIGHTS("KubeInsights"),
+    @SerializedName("FsxSetController")
+    FSXSETCONTROLLER("FsxSetController"),
+    @SerializedName("AlbIngressController")
+    ALBINGRESSCONTROLLER("AlbIngressController"),
+    @SerializedName("Karpenter")
+    KARPENTER("Karpenter"),
+    @SerializedName("pod-identity-webhook")
+    POD_IDENTITY_WEBHOOK("pod-identity-webhook"),
     @SerializedName("KubeBrain")
     KUBEBRAIN("KubeBrain"),
     @SerializedName("GodelScheduler")

@@ -30,6 +30,9 @@ import javax.validation.Valid;
 
 
 public class ResourceForGetGMCSResourcePoolOutput {
+  @SerializedName("Allocated")
+  private Double allocated = null;
+
   @SerializedName("Basic")
   private Long basic = null;
 
@@ -41,6 +44,27 @@ public class ResourceForGetGMCSResourcePoolOutput {
 
   @SerializedName("Uri")
   private String uri = null;
+
+  @SerializedName("Used")
+  private Double used = null;
+
+  public ResourceForGetGMCSResourcePoolOutput allocated(Double allocated) {
+    this.allocated = allocated;
+    return this;
+  }
+
+   /**
+   * Get allocated
+   * @return allocated
+  **/
+  @Schema(description = "")
+  public Double getAllocated() {
+    return allocated;
+  }
+
+  public void setAllocated(Double allocated) {
+    this.allocated = allocated;
+  }
 
   public ResourceForGetGMCSResourcePoolOutput basic(Long basic) {
     this.basic = basic;
@@ -114,6 +138,24 @@ public class ResourceForGetGMCSResourcePoolOutput {
     this.uri = uri;
   }
 
+  public ResourceForGetGMCSResourcePoolOutput used(Double used) {
+    this.used = used;
+    return this;
+  }
+
+   /**
+   * Get used
+   * @return used
+  **/
+  @Schema(description = "")
+  public Double getUsed() {
+    return used;
+  }
+
+  public void setUsed(Double used) {
+    this.used = used;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -124,15 +166,17 @@ public class ResourceForGetGMCSResourcePoolOutput {
       return false;
     }
     ResourceForGetGMCSResourcePoolOutput resourceForGetGMCSResourcePoolOutput = (ResourceForGetGMCSResourcePoolOutput) o;
-    return Objects.equals(this.basic, resourceForGetGMCSResourcePoolOutput.basic) &&
+    return Objects.equals(this.allocated, resourceForGetGMCSResourcePoolOutput.allocated) &&
+        Objects.equals(this.basic, resourceForGetGMCSResourcePoolOutput.basic) &&
         Objects.equals(this.capability, resourceForGetGMCSResourcePoolOutput.capability) &&
         Objects.equals(this.units, resourceForGetGMCSResourcePoolOutput.units) &&
-        Objects.equals(this.uri, resourceForGetGMCSResourcePoolOutput.uri);
+        Objects.equals(this.uri, resourceForGetGMCSResourcePoolOutput.uri) &&
+        Objects.equals(this.used, resourceForGetGMCSResourcePoolOutput.used);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(basic, capability, units, uri);
+    return Objects.hash(allocated, basic, capability, units, uri, used);
   }
 
 
@@ -141,10 +185,12 @@ public class ResourceForGetGMCSResourcePoolOutput {
     StringBuilder sb = new StringBuilder();
     sb.append("class ResourceForGetGMCSResourcePoolOutput {\n");
     
+    sb.append("    allocated: ").append(toIndentedString(allocated)).append("\n");
     sb.append("    basic: ").append(toIndentedString(basic)).append("\n");
     sb.append("    capability: ").append(toIndentedString(capability)).append("\n");
     sb.append("    units: ").append(toIndentedString(units)).append("\n");
     sb.append("    uri: ").append(toIndentedString(uri)).append("\n");
+    sb.append("    used: ").append(toIndentedString(used)).append("\n");
     sb.append("}");
     return sb.toString();
   }

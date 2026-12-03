@@ -19,8 +19,11 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import com.volcengine.vke.model.RegistryProxyConfigForListNodePoolsOutput;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
@@ -33,11 +36,17 @@ public class ContainerdConfigForListNodePoolsOutput {
   @SerializedName("ConcurrentLayerFetchBuffer")
   private Integer concurrentLayerFetchBuffer = null;
 
+  @SerializedName("InsecureRegistries")
+  private List<String> insecureRegistries = null;
+
   @SerializedName("MaxConcurrentDownloads")
   private Integer maxConcurrentDownloads = null;
 
   @SerializedName("MaxConcurrentUnpacks")
   private Integer maxConcurrentUnpacks = null;
+
+  @SerializedName("RegistryProxyConfigs")
+  private List<RegistryProxyConfigForListNodePoolsOutput> registryProxyConfigs = null;
 
   @SerializedName("UseLocalImagePull")
   private Boolean useLocalImagePull = null;
@@ -58,6 +67,32 @@ public class ContainerdConfigForListNodePoolsOutput {
 
   public void setConcurrentLayerFetchBuffer(Integer concurrentLayerFetchBuffer) {
     this.concurrentLayerFetchBuffer = concurrentLayerFetchBuffer;
+  }
+
+  public ContainerdConfigForListNodePoolsOutput insecureRegistries(List<String> insecureRegistries) {
+    this.insecureRegistries = insecureRegistries;
+    return this;
+  }
+
+  public ContainerdConfigForListNodePoolsOutput addInsecureRegistriesItem(String insecureRegistriesItem) {
+    if (this.insecureRegistries == null) {
+      this.insecureRegistries = new ArrayList<String>();
+    }
+    this.insecureRegistries.add(insecureRegistriesItem);
+    return this;
+  }
+
+   /**
+   * Get insecureRegistries
+   * @return insecureRegistries
+  **/
+  @Schema(description = "")
+  public List<String> getInsecureRegistries() {
+    return insecureRegistries;
+  }
+
+  public void setInsecureRegistries(List<String> insecureRegistries) {
+    this.insecureRegistries = insecureRegistries;
   }
 
   public ContainerdConfigForListNodePoolsOutput maxConcurrentDownloads(Integer maxConcurrentDownloads) {
@@ -96,6 +131,33 @@ public class ContainerdConfigForListNodePoolsOutput {
     this.maxConcurrentUnpacks = maxConcurrentUnpacks;
   }
 
+  public ContainerdConfigForListNodePoolsOutput registryProxyConfigs(List<RegistryProxyConfigForListNodePoolsOutput> registryProxyConfigs) {
+    this.registryProxyConfigs = registryProxyConfigs;
+    return this;
+  }
+
+  public ContainerdConfigForListNodePoolsOutput addRegistryProxyConfigsItem(RegistryProxyConfigForListNodePoolsOutput registryProxyConfigsItem) {
+    if (this.registryProxyConfigs == null) {
+      this.registryProxyConfigs = new ArrayList<RegistryProxyConfigForListNodePoolsOutput>();
+    }
+    this.registryProxyConfigs.add(registryProxyConfigsItem);
+    return this;
+  }
+
+   /**
+   * Get registryProxyConfigs
+   * @return registryProxyConfigs
+  **/
+  @Valid
+  @Schema(description = "")
+  public List<RegistryProxyConfigForListNodePoolsOutput> getRegistryProxyConfigs() {
+    return registryProxyConfigs;
+  }
+
+  public void setRegistryProxyConfigs(List<RegistryProxyConfigForListNodePoolsOutput> registryProxyConfigs) {
+    this.registryProxyConfigs = registryProxyConfigs;
+  }
+
   public ContainerdConfigForListNodePoolsOutput useLocalImagePull(Boolean useLocalImagePull) {
     this.useLocalImagePull = useLocalImagePull;
     return this;
@@ -125,14 +187,16 @@ public class ContainerdConfigForListNodePoolsOutput {
     }
     ContainerdConfigForListNodePoolsOutput containerdConfigForListNodePoolsOutput = (ContainerdConfigForListNodePoolsOutput) o;
     return Objects.equals(this.concurrentLayerFetchBuffer, containerdConfigForListNodePoolsOutput.concurrentLayerFetchBuffer) &&
+        Objects.equals(this.insecureRegistries, containerdConfigForListNodePoolsOutput.insecureRegistries) &&
         Objects.equals(this.maxConcurrentDownloads, containerdConfigForListNodePoolsOutput.maxConcurrentDownloads) &&
         Objects.equals(this.maxConcurrentUnpacks, containerdConfigForListNodePoolsOutput.maxConcurrentUnpacks) &&
+        Objects.equals(this.registryProxyConfigs, containerdConfigForListNodePoolsOutput.registryProxyConfigs) &&
         Objects.equals(this.useLocalImagePull, containerdConfigForListNodePoolsOutput.useLocalImagePull);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(concurrentLayerFetchBuffer, maxConcurrentDownloads, maxConcurrentUnpacks, useLocalImagePull);
+    return Objects.hash(concurrentLayerFetchBuffer, insecureRegistries, maxConcurrentDownloads, maxConcurrentUnpacks, registryProxyConfigs, useLocalImagePull);
   }
 
 
@@ -142,8 +206,10 @@ public class ContainerdConfigForListNodePoolsOutput {
     sb.append("class ContainerdConfigForListNodePoolsOutput {\n");
     
     sb.append("    concurrentLayerFetchBuffer: ").append(toIndentedString(concurrentLayerFetchBuffer)).append("\n");
+    sb.append("    insecureRegistries: ").append(toIndentedString(insecureRegistries)).append("\n");
     sb.append("    maxConcurrentDownloads: ").append(toIndentedString(maxConcurrentDownloads)).append("\n");
     sb.append("    maxConcurrentUnpacks: ").append(toIndentedString(maxConcurrentUnpacks)).append("\n");
+    sb.append("    registryProxyConfigs: ").append(toIndentedString(registryProxyConfigs)).append("\n");
     sb.append("    useLocalImagePull: ").append(toIndentedString(useLocalImagePull)).append("\n");
     sb.append("}");
     return sb.toString();

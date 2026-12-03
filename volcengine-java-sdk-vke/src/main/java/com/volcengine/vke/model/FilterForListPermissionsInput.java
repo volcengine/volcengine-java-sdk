@@ -36,7 +36,7 @@ public class FilterForListPermissionsInput {
   private List<String> clusterIds = null;
 
   @SerializedName("GranteeIds")
-  private List<Integer> granteeIds = null;
+  private List<Long> granteeIds = null;
 
   /**
    * Gets or Sets granteeType
@@ -47,6 +47,8 @@ public class FilterForListPermissionsInput {
     USER("User"),
     @SerializedName("Role")
     ROLE("Role"),
+    @SerializedName("Account")
+    ACCOUNT("Account"),
     @SerializedName("All")
     ALL("All");
 
@@ -171,14 +173,14 @@ public class FilterForListPermissionsInput {
     this.clusterIds = clusterIds;
   }
 
-  public FilterForListPermissionsInput granteeIds(List<Integer> granteeIds) {
+  public FilterForListPermissionsInput granteeIds(List<Long> granteeIds) {
     this.granteeIds = granteeIds;
     return this;
   }
 
-  public FilterForListPermissionsInput addGranteeIdsItem(Integer granteeIdsItem) {
+  public FilterForListPermissionsInput addGranteeIdsItem(Long granteeIdsItem) {
     if (this.granteeIds == null) {
-      this.granteeIds = new ArrayList<Integer>();
+      this.granteeIds = new ArrayList<Long>();
     }
     this.granteeIds.add(granteeIdsItem);
     return this;
@@ -189,11 +191,11 @@ public class FilterForListPermissionsInput {
    * @return granteeIds
   **/
   @Schema(description = "")
-  public List<Integer> getGranteeIds() {
+  public List<Long> getGranteeIds() {
     return granteeIds;
   }
 
-  public void setGranteeIds(List<Integer> granteeIds) {
+  public void setGranteeIds(List<Long> granteeIds) {
     this.granteeIds = granteeIds;
   }
 

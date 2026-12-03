@@ -54,6 +54,9 @@ public class ItemForListDiagnosticTaskOutput {
   @SerializedName("ResultSummaries")
   private List<ResultSummaryForListDiagnosticTaskOutput> resultSummaries = null;
 
+  @SerializedName("RuleNames")
+  private List<String> ruleNames = null;
+
   @SerializedName("StartTime")
   private String startTime = null;
 
@@ -204,6 +207,32 @@ public class ItemForListDiagnosticTaskOutput {
     this.resultSummaries = resultSummaries;
   }
 
+  public ItemForListDiagnosticTaskOutput ruleNames(List<String> ruleNames) {
+    this.ruleNames = ruleNames;
+    return this;
+  }
+
+  public ItemForListDiagnosticTaskOutput addRuleNamesItem(String ruleNamesItem) {
+    if (this.ruleNames == null) {
+      this.ruleNames = new ArrayList<String>();
+    }
+    this.ruleNames.add(ruleNamesItem);
+    return this;
+  }
+
+   /**
+   * Get ruleNames
+   * @return ruleNames
+  **/
+  @Schema(description = "")
+  public List<String> getRuleNames() {
+    return ruleNames;
+  }
+
+  public void setRuleNames(List<String> ruleNames) {
+    this.ruleNames = ruleNames;
+  }
+
   public ItemForListDiagnosticTaskOutput startTime(String startTime) {
     this.startTime = startTime;
     return this;
@@ -319,6 +348,7 @@ public class ItemForListDiagnosticTaskOutput {
         Objects.equals(this.reason, itemForListDiagnosticTaskOutput.reason) &&
         Objects.equals(this.resourcesSummaries, itemForListDiagnosticTaskOutput.resourcesSummaries) &&
         Objects.equals(this.resultSummaries, itemForListDiagnosticTaskOutput.resultSummaries) &&
+        Objects.equals(this.ruleNames, itemForListDiagnosticTaskOutput.ruleNames) &&
         Objects.equals(this.startTime, itemForListDiagnosticTaskOutput.startTime) &&
         Objects.equals(this.status, itemForListDiagnosticTaskOutput.status) &&
         Objects.equals(this.suggestion, itemForListDiagnosticTaskOutput.suggestion) &&
@@ -328,7 +358,7 @@ public class ItemForListDiagnosticTaskOutput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(endTime, id, params, reason, resourcesSummaries, resultSummaries, startTime, status, suggestion, targetResources, type);
+    return Objects.hash(endTime, id, params, reason, resourcesSummaries, resultSummaries, ruleNames, startTime, status, suggestion, targetResources, type);
   }
 
 
@@ -343,6 +373,7 @@ public class ItemForListDiagnosticTaskOutput {
     sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
     sb.append("    resourcesSummaries: ").append(toIndentedString(resourcesSummaries)).append("\n");
     sb.append("    resultSummaries: ").append(toIndentedString(resultSummaries)).append("\n");
+    sb.append("    ruleNames: ").append(toIndentedString(ruleNames)).append("\n");
     sb.append("    startTime: ").append(toIndentedString(startTime)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    suggestion: ").append(toIndentedString(suggestion)).append("\n");

@@ -38,6 +38,9 @@ public class DescribeHotKeysRequest {
   @SerializedName("KeyType")
   private String keyType = null;
 
+  @SerializedName("MinQueryCount")
+  private Long minQueryCount = null;
+
   @SerializedName("PageSize")
   private Integer pageSize = null;
 
@@ -85,6 +88,24 @@ public class DescribeHotKeysRequest {
 
   public void setKeyType(String keyType) {
     this.keyType = keyType;
+  }
+
+  public DescribeHotKeysRequest minQueryCount(Long minQueryCount) {
+    this.minQueryCount = minQueryCount;
+    return this;
+  }
+
+   /**
+   * Get minQueryCount
+   * @return minQueryCount
+  **/
+  @Schema(description = "")
+  public Long getMinQueryCount() {
+    return minQueryCount;
+  }
+
+  public void setMinQueryCount(Long minQueryCount) {
+    this.minQueryCount = minQueryCount;
   }
 
   public DescribeHotKeysRequest pageSize(Integer pageSize) {
@@ -180,6 +201,7 @@ public class DescribeHotKeysRequest {
     DescribeHotKeysRequest describeHotKeysRequest = (DescribeHotKeysRequest) o;
     return Objects.equals(this.instanceId, describeHotKeysRequest.instanceId) &&
         Objects.equals(this.keyType, describeHotKeysRequest.keyType) &&
+        Objects.equals(this.minQueryCount, describeHotKeysRequest.minQueryCount) &&
         Objects.equals(this.pageSize, describeHotKeysRequest.pageSize) &&
         Objects.equals(this.queryEndTime, describeHotKeysRequest.queryEndTime) &&
         Objects.equals(this.queryStartTime, describeHotKeysRequest.queryStartTime) &&
@@ -188,7 +210,7 @@ public class DescribeHotKeysRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(instanceId, keyType, pageSize, queryEndTime, queryStartTime, shardIds);
+    return Objects.hash(instanceId, keyType, minQueryCount, pageSize, queryEndTime, queryStartTime, shardIds);
   }
 
 
@@ -199,6 +221,7 @@ public class DescribeHotKeysRequest {
     
     sb.append("    instanceId: ").append(toIndentedString(instanceId)).append("\n");
     sb.append("    keyType: ").append(toIndentedString(keyType)).append("\n");
+    sb.append("    minQueryCount: ").append(toIndentedString(minQueryCount)).append("\n");
     sb.append("    pageSize: ").append(toIndentedString(pageSize)).append("\n");
     sb.append("    queryEndTime: ").append(toIndentedString(queryEndTime)).append("\n");
     sb.append("    queryStartTime: ").append(toIndentedString(queryStartTime)).append("\n");

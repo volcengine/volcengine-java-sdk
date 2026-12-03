@@ -32,19 +32,105 @@ import javax.validation.Valid;
 
 
 public class ItemForListSupportedResourceTypesOutput {
-  @SerializedName("ResourceScope")
-  private String resourceScope = null;
+  /**
+   * Gets or Sets resourceScope
+   */
+  @JsonAdapter(ResourceScopeEnum.Adapter.class)
+  public enum ResourceScopeEnum {
+    @SerializedName("Region")
+    REGION("Region"),
+    @SerializedName("Zone")
+    ZONE("Zone");
+
+    private String value;
+
+    ResourceScopeEnum(String value) {
+      this.value = value;
+    }
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+    public static ResourceScopeEnum fromValue(String input) {
+      for (ResourceScopeEnum b : ResourceScopeEnum.values()) {
+        if (b.value.equals(input)) {
+          return b;
+        }
+      }
+      return null;
+    }
+    public static class Adapter extends TypeAdapter<ResourceScopeEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final ResourceScopeEnum enumeration) throws IOException {
+        jsonWriter.value(String.valueOf(enumeration.getValue()));
+      }
+
+      @Override
+      public ResourceScopeEnum read(final JsonReader jsonReader) throws IOException {
+        Object value = jsonReader.nextString();
+        return ResourceScopeEnum.fromValue((String)(value));
+      }
+    }
+  }  @SerializedName("ResourceScope")
+  private ResourceScopeEnum resourceScope = null;
 
   @SerializedName("ResourceSpecifications")
   private List<String> resourceSpecifications = null;
 
-  @SerializedName("ResourceType")
-  private String resourceType = null;
+  /**
+   * Gets or Sets resourceType
+   */
+  @JsonAdapter(ResourceTypeEnum.Adapter.class)
+  public enum ResourceTypeEnum {
+    @SerializedName("Ecs")
+    ECS("Ecs"),
+    @SerializedName("Zone")
+    ZONE("Zone");
+
+    private String value;
+
+    ResourceTypeEnum(String value) {
+      this.value = value;
+    }
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+    public static ResourceTypeEnum fromValue(String input) {
+      for (ResourceTypeEnum b : ResourceTypeEnum.values()) {
+        if (b.value.equals(input)) {
+          return b;
+        }
+      }
+      return null;
+    }
+    public static class Adapter extends TypeAdapter<ResourceTypeEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final ResourceTypeEnum enumeration) throws IOException {
+        jsonWriter.value(String.valueOf(enumeration.getValue()));
+      }
+
+      @Override
+      public ResourceTypeEnum read(final JsonReader jsonReader) throws IOException {
+        Object value = jsonReader.nextString();
+        return ResourceTypeEnum.fromValue((String)(value));
+      }
+    }
+  }  @SerializedName("ResourceType")
+  private ResourceTypeEnum resourceType = null;
 
   @SerializedName("ZoneId")
   private String zoneId = null;
 
-  public ItemForListSupportedResourceTypesOutput resourceScope(String resourceScope) {
+  public ItemForListSupportedResourceTypesOutput resourceScope(ResourceScopeEnum resourceScope) {
     this.resourceScope = resourceScope;
     return this;
   }
@@ -54,11 +140,11 @@ public class ItemForListSupportedResourceTypesOutput {
    * @return resourceScope
   **/
   @Schema(description = "")
-  public String getResourceScope() {
+  public ResourceScopeEnum getResourceScope() {
     return resourceScope;
   }
 
-  public void setResourceScope(String resourceScope) {
+  public void setResourceScope(ResourceScopeEnum resourceScope) {
     this.resourceScope = resourceScope;
   }
 
@@ -88,7 +174,7 @@ public class ItemForListSupportedResourceTypesOutput {
     this.resourceSpecifications = resourceSpecifications;
   }
 
-  public ItemForListSupportedResourceTypesOutput resourceType(String resourceType) {
+  public ItemForListSupportedResourceTypesOutput resourceType(ResourceTypeEnum resourceType) {
     this.resourceType = resourceType;
     return this;
   }
@@ -98,11 +184,11 @@ public class ItemForListSupportedResourceTypesOutput {
    * @return resourceType
   **/
   @Schema(description = "")
-  public String getResourceType() {
+  public ResourceTypeEnum getResourceType() {
     return resourceType;
   }
 
-  public void setResourceType(String resourceType) {
+  public void setResourceType(ResourceTypeEnum resourceType) {
     this.resourceType = resourceType;
   }
 

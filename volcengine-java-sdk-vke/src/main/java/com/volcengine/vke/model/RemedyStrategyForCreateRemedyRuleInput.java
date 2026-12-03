@@ -19,6 +19,7 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import com.volcengine.vke.model.ConfigForCreateRemedyRuleInput;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.IOException;
 import javax.validation.constraints.*;
@@ -30,8 +31,30 @@ import javax.validation.Valid;
 
 
 public class RemedyStrategyForCreateRemedyRuleInput {
+  @SerializedName("Config")
+  private ConfigForCreateRemedyRuleInput config = null;
+
   @SerializedName("Type")
   private String type = null;
+
+  public RemedyStrategyForCreateRemedyRuleInput config(ConfigForCreateRemedyRuleInput config) {
+    this.config = config;
+    return this;
+  }
+
+   /**
+   * Get config
+   * @return config
+  **/
+  @Valid
+  @Schema(description = "")
+  public ConfigForCreateRemedyRuleInput getConfig() {
+    return config;
+  }
+
+  public void setConfig(ConfigForCreateRemedyRuleInput config) {
+    this.config = config;
+  }
 
   public RemedyStrategyForCreateRemedyRuleInput type(String type) {
     this.type = type;
@@ -61,12 +84,13 @@ public class RemedyStrategyForCreateRemedyRuleInput {
       return false;
     }
     RemedyStrategyForCreateRemedyRuleInput remedyStrategyForCreateRemedyRuleInput = (RemedyStrategyForCreateRemedyRuleInput) o;
-    return Objects.equals(this.type, remedyStrategyForCreateRemedyRuleInput.type);
+    return Objects.equals(this.config, remedyStrategyForCreateRemedyRuleInput.config) &&
+        Objects.equals(this.type, remedyStrategyForCreateRemedyRuleInput.type);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(type);
+    return Objects.hash(config, type);
   }
 
 
@@ -75,6 +99,7 @@ public class RemedyStrategyForCreateRemedyRuleInput {
     StringBuilder sb = new StringBuilder();
     sb.append("class RemedyStrategyForCreateRemedyRuleInput {\n");
     
+    sb.append("    config: ").append(toIndentedString(config)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("}");
     return sb.toString();

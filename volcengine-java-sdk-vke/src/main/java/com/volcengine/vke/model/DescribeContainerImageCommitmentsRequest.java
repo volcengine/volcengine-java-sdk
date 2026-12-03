@@ -32,11 +32,14 @@ import javax.validation.Valid;
 
 
 public class DescribeContainerImageCommitmentsRequest {
+  @SerializedName("InstanceId")
+  private String instanceId = null;
+
   @SerializedName("InstanceIds")
   private String instanceIds = null;
 
   @SerializedName("MaxResults")
-  private String maxResults = null;
+  private Long maxResults = null;
 
   @SerializedName("NextToken")
   private String nextToken = null;
@@ -46,6 +49,24 @@ public class DescribeContainerImageCommitmentsRequest {
 
   @SerializedName("TaskStatus")
   private String taskStatus = null;
+
+  public DescribeContainerImageCommitmentsRequest instanceId(String instanceId) {
+    this.instanceId = instanceId;
+    return this;
+  }
+
+   /**
+   * Get instanceId
+   * @return instanceId
+  **/
+  @Schema(description = "")
+  public String getInstanceId() {
+    return instanceId;
+  }
+
+  public void setInstanceId(String instanceId) {
+    this.instanceId = instanceId;
+  }
 
   public DescribeContainerImageCommitmentsRequest instanceIds(String instanceIds) {
     this.instanceIds = instanceIds;
@@ -65,7 +86,7 @@ public class DescribeContainerImageCommitmentsRequest {
     this.instanceIds = instanceIds;
   }
 
-  public DescribeContainerImageCommitmentsRequest maxResults(String maxResults) {
+  public DescribeContainerImageCommitmentsRequest maxResults(Long maxResults) {
     this.maxResults = maxResults;
     return this;
   }
@@ -75,11 +96,11 @@ public class DescribeContainerImageCommitmentsRequest {
    * @return maxResults
   **/
   @Schema(description = "")
-  public String getMaxResults() {
+  public Long getMaxResults() {
     return maxResults;
   }
 
-  public void setMaxResults(String maxResults) {
+  public void setMaxResults(Long maxResults) {
     this.maxResults = maxResults;
   }
 
@@ -155,7 +176,8 @@ public class DescribeContainerImageCommitmentsRequest {
       return false;
     }
     DescribeContainerImageCommitmentsRequest describeContainerImageCommitmentsRequest = (DescribeContainerImageCommitmentsRequest) o;
-    return Objects.equals(this.instanceIds, describeContainerImageCommitmentsRequest.instanceIds) &&
+    return Objects.equals(this.instanceId, describeContainerImageCommitmentsRequest.instanceId) &&
+        Objects.equals(this.instanceIds, describeContainerImageCommitmentsRequest.instanceIds) &&
         Objects.equals(this.maxResults, describeContainerImageCommitmentsRequest.maxResults) &&
         Objects.equals(this.nextToken, describeContainerImageCommitmentsRequest.nextToken) &&
         Objects.equals(this.taskIds, describeContainerImageCommitmentsRequest.taskIds) &&
@@ -164,7 +186,7 @@ public class DescribeContainerImageCommitmentsRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(instanceIds, maxResults, nextToken, taskIds, taskStatus);
+    return Objects.hash(instanceId, instanceIds, maxResults, nextToken, taskIds, taskStatus);
   }
 
 
@@ -173,6 +195,7 @@ public class DescribeContainerImageCommitmentsRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class DescribeContainerImageCommitmentsRequest {\n");
     
+    sb.append("    instanceId: ").append(toIndentedString(instanceId)).append("\n");
     sb.append("    instanceIds: ").append(toIndentedString(instanceIds)).append("\n");
     sb.append("    maxResults: ").append(toIndentedString(maxResults)).append("\n");
     sb.append("    nextToken: ").append(toIndentedString(nextToken)).append("\n");

@@ -54,6 +54,9 @@ public class ModifyDBInstanceAZConfigureRequest {
   @SerializedName("MultiAZ")
   private String multiAZ = null;
 
+  @SerializedName("RetentionDays")
+  private Integer retentionDays = null;
+
   public ModifyDBInstanceAZConfigureRequest applyImmediately(Boolean applyImmediately) {
     this.applyImmediately = applyImmediately;
     return this;
@@ -192,6 +195,24 @@ public class ModifyDBInstanceAZConfigureRequest {
     this.multiAZ = multiAZ;
   }
 
+  public ModifyDBInstanceAZConfigureRequest retentionDays(Integer retentionDays) {
+    this.retentionDays = retentionDays;
+    return this;
+  }
+
+   /**
+   * Get retentionDays
+   * @return retentionDays
+  **/
+  @Schema(description = "")
+  public Integer getRetentionDays() {
+    return retentionDays;
+  }
+
+  public void setRetentionDays(Integer retentionDays) {
+    this.retentionDays = retentionDays;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -208,12 +229,13 @@ public class ModifyDBInstanceAZConfigureRequest {
         Objects.equals(this.configureNodes, modifyDBInstanceAZConfigureRequest.configureNodes) &&
         Objects.equals(this.createBackup, modifyDBInstanceAZConfigureRequest.createBackup) &&
         Objects.equals(this.instanceId, modifyDBInstanceAZConfigureRequest.instanceId) &&
-        Objects.equals(this.multiAZ, modifyDBInstanceAZConfigureRequest.multiAZ);
+        Objects.equals(this.multiAZ, modifyDBInstanceAZConfigureRequest.multiAZ) &&
+        Objects.equals(this.retentionDays, modifyDBInstanceAZConfigureRequest.retentionDays);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(applyImmediately, backupPointName, clientToken, configureNodes, createBackup, instanceId, multiAZ);
+    return Objects.hash(applyImmediately, backupPointName, clientToken, configureNodes, createBackup, instanceId, multiAZ, retentionDays);
   }
 
 
@@ -229,6 +251,7 @@ public class ModifyDBInstanceAZConfigureRequest {
     sb.append("    createBackup: ").append(toIndentedString(createBackup)).append("\n");
     sb.append("    instanceId: ").append(toIndentedString(instanceId)).append("\n");
     sb.append("    multiAZ: ").append(toIndentedString(multiAZ)).append("\n");
+    sb.append("    retentionDays: ").append(toIndentedString(retentionDays)).append("\n");
     sb.append("}");
     return sb.toString();
   }

@@ -52,7 +52,11 @@ public class FilterForListSupportedAddonsInput {
     @SerializedName("Gpu")
     GPU("Gpu"),
     @SerializedName("Image")
-    IMAGE("Image");
+    IMAGE("Image"),
+    @SerializedName("Core")
+    CORE("Core"),
+    @SerializedName("Sandbox")
+    SANDBOX("Sandbox");
 
     private String value;
 
@@ -243,7 +247,17 @@ public class FilterForListSupportedAddonsInput {
     @SerializedName("Flannel")
     FLANNEL("Flannel"),
     @SerializedName("VpcCniShared")
-    VPCCNISHARED("VpcCniShared");
+    VPCCNISHARED("VpcCniShared"),
+    @SerializedName("VpcCniHybrid")
+    VPCCNIHYBRID("VpcCniHybrid"),
+    @SerializedName("VpcCniDedicated")
+    VPCCNIDEDICATED("VpcCniDedicated"),
+    @SerializedName("CalicoBgp")
+    CALICOBGP("CalicoBgp"),
+    @SerializedName("CalicoVxlan")
+    CALICOVXLAN("CalicoVxlan"),
+    @SerializedName("Carma")
+    CARMA("Carma");
 
     private String value;
 

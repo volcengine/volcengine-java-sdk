@@ -40,6 +40,9 @@ public class CreateDiagnosticTaskRequest {
   @SerializedName("Params")
   private List<ParamForCreateDiagnosticTaskInput> params = null;
 
+  @SerializedName("RuleNames")
+  private List<String> ruleNames = null;
+
   @SerializedName("TargetResources")
   private List<TargetResourceForCreateDiagnosticTaskInput> targetResources = null;
 
@@ -89,6 +92,32 @@ public class CreateDiagnosticTaskRequest {
 
   public void setParams(List<ParamForCreateDiagnosticTaskInput> params) {
     this.params = params;
+  }
+
+  public CreateDiagnosticTaskRequest ruleNames(List<String> ruleNames) {
+    this.ruleNames = ruleNames;
+    return this;
+  }
+
+  public CreateDiagnosticTaskRequest addRuleNamesItem(String ruleNamesItem) {
+    if (this.ruleNames == null) {
+      this.ruleNames = new ArrayList<String>();
+    }
+    this.ruleNames.add(ruleNamesItem);
+    return this;
+  }
+
+   /**
+   * Get ruleNames
+   * @return ruleNames
+  **/
+  @Schema(description = "")
+  public List<String> getRuleNames() {
+    return ruleNames;
+  }
+
+  public void setRuleNames(List<String> ruleNames) {
+    this.ruleNames = ruleNames;
   }
 
   public CreateDiagnosticTaskRequest targetResources(List<TargetResourceForCreateDiagnosticTaskInput> targetResources) {
@@ -149,13 +178,14 @@ public class CreateDiagnosticTaskRequest {
     CreateDiagnosticTaskRequest createDiagnosticTaskRequest = (CreateDiagnosticTaskRequest) o;
     return Objects.equals(this.clientToken, createDiagnosticTaskRequest.clientToken) &&
         Objects.equals(this.params, createDiagnosticTaskRequest.params) &&
+        Objects.equals(this.ruleNames, createDiagnosticTaskRequest.ruleNames) &&
         Objects.equals(this.targetResources, createDiagnosticTaskRequest.targetResources) &&
         Objects.equals(this.type, createDiagnosticTaskRequest.type);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientToken, params, targetResources, type);
+    return Objects.hash(clientToken, params, ruleNames, targetResources, type);
   }
 
 
@@ -166,6 +196,7 @@ public class CreateDiagnosticTaskRequest {
     
     sb.append("    clientToken: ").append(toIndentedString(clientToken)).append("\n");
     sb.append("    params: ").append(toIndentedString(params)).append("\n");
+    sb.append("    ruleNames: ").append(toIndentedString(ruleNames)).append("\n");
     sb.append("    targetResources: ").append(toIndentedString(targetResources)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("}");

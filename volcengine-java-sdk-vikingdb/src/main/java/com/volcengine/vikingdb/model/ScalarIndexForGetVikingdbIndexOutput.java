@@ -71,7 +71,9 @@ public class ScalarIndexForGetVikingdbIndexOutput {
     @SerializedName("geo_point")
     GEO_POINT("geo_point"),
     @SerializedName("list<geo_point>")
-    LIST_GEO_POINT_("list<geo_point>");
+    LIST_GEO_POINT_("list<geo_point>"),
+    @SerializedName("json")
+    JSON("json");
 
     private String value;
 
