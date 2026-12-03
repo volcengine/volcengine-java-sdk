@@ -47,6 +47,9 @@ public class UpdateScalingPolicyRequest {
   @SerializedName("Id")
   private String id = null;
 
+  @SerializedName("Name")
+  private String name = null;
+
   @SerializedName("NodePoolId")
   private String nodePoolId = null;
 
@@ -148,6 +151,24 @@ public class UpdateScalingPolicyRequest {
     this.id = id;
   }
 
+  public UpdateScalingPolicyRequest name(String name) {
+    this.name = name;
+    return this;
+  }
+
+   /**
+   * Get name
+   * @return name
+  **/
+  @Schema(description = "")
+  public String getName() {
+    return name;
+  }
+
+  public void setName(String name) {
+    this.name = name;
+  }
+
   public UpdateScalingPolicyRequest nodePoolId(String nodePoolId) {
     this.nodePoolId = nodePoolId;
     return this;
@@ -220,6 +241,7 @@ public class UpdateScalingPolicyRequest {
         Objects.equals(this.clusterId, updateScalingPolicyRequest.clusterId) &&
         Objects.equals(this.enabled, updateScalingPolicyRequest.enabled) &&
         Objects.equals(this.id, updateScalingPolicyRequest.id) &&
+        Objects.equals(this.name, updateScalingPolicyRequest.name) &&
         Objects.equals(this.nodePoolId, updateScalingPolicyRequest.nodePoolId) &&
         Objects.equals(this.scheduledInstancePolicy, updateScalingPolicyRequest.scheduledInstancePolicy) &&
         Objects.equals(this.scheduledPolicy, updateScalingPolicyRequest.scheduledPolicy);
@@ -227,7 +249,7 @@ public class UpdateScalingPolicyRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(adjustmentValue, clientToken, clusterId, enabled, id, nodePoolId, scheduledInstancePolicy, scheduledPolicy);
+    return Objects.hash(adjustmentValue, clientToken, clusterId, enabled, id, name, nodePoolId, scheduledInstancePolicy, scheduledPolicy);
   }
 
 
@@ -241,6 +263,7 @@ public class UpdateScalingPolicyRequest {
     sb.append("    clusterId: ").append(toIndentedString(clusterId)).append("\n");
     sb.append("    enabled: ").append(toIndentedString(enabled)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
+    sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    nodePoolId: ").append(toIndentedString(nodePoolId)).append("\n");
     sb.append("    scheduledInstancePolicy: ").append(toIndentedString(scheduledInstancePolicy)).append("\n");
     sb.append("    scheduledPolicy: ").append(toIndentedString(scheduledPolicy)).append("\n");

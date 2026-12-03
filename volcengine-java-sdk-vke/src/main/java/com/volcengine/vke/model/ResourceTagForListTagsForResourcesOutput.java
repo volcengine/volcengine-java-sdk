@@ -33,8 +33,57 @@ public class ResourceTagForListTagsForResourcesOutput {
   @SerializedName("ResourceId")
   private String resourceId = null;
 
-  @SerializedName("ResourceType")
-  private String resourceType = null;
+  /**
+   * Gets or Sets resourceType
+   */
+  @JsonAdapter(ResourceTypeEnum.Adapter.class)
+  public enum ResourceTypeEnum {
+    @SerializedName("Cluster")
+    CLUSTER("Cluster"),
+    @SerializedName("NodePool")
+    NODEPOOL("NodePool"),
+    @SerializedName("vci_instance")
+    VCI_INSTANCE("vci_instance"),
+    @SerializedName("imagecache")
+    IMAGECACHE("imagecache"),
+    @SerializedName("BareMachine")
+    BAREMACHINE("BareMachine");
+
+    private String value;
+
+    ResourceTypeEnum(String value) {
+      this.value = value;
+    }
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+    public static ResourceTypeEnum fromValue(String input) {
+      for (ResourceTypeEnum b : ResourceTypeEnum.values()) {
+        if (b.value.equals(input)) {
+          return b;
+        }
+      }
+      return null;
+    }
+    public static class Adapter extends TypeAdapter<ResourceTypeEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final ResourceTypeEnum enumeration) throws IOException {
+        jsonWriter.value(String.valueOf(enumeration.getValue()));
+      }
+
+      @Override
+      public ResourceTypeEnum read(final JsonReader jsonReader) throws IOException {
+        Object value = jsonReader.nextString();
+        return ResourceTypeEnum.fromValue((String)(value));
+      }
+    }
+  }  @SerializedName("ResourceType")
+  private ResourceTypeEnum resourceType = null;
 
   @SerializedName("TagKey")
   private String tagKey = null;
@@ -42,8 +91,51 @@ public class ResourceTagForListTagsForResourcesOutput {
   @SerializedName("TagValue")
   private String tagValue = null;
 
-  @SerializedName("Type")
-  private String type = null;
+  /**
+   * Gets or Sets type
+   */
+  @JsonAdapter(TypeEnum.Adapter.class)
+  public enum TypeEnum {
+    @SerializedName("System")
+    SYSTEM("System"),
+    @SerializedName("Custom")
+    CUSTOM("Custom");
+
+    private String value;
+
+    TypeEnum(String value) {
+      this.value = value;
+    }
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+    public static TypeEnum fromValue(String input) {
+      for (TypeEnum b : TypeEnum.values()) {
+        if (b.value.equals(input)) {
+          return b;
+        }
+      }
+      return null;
+    }
+    public static class Adapter extends TypeAdapter<TypeEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final TypeEnum enumeration) throws IOException {
+        jsonWriter.value(String.valueOf(enumeration.getValue()));
+      }
+
+      @Override
+      public TypeEnum read(final JsonReader jsonReader) throws IOException {
+        Object value = jsonReader.nextString();
+        return TypeEnum.fromValue((String)(value));
+      }
+    }
+  }  @SerializedName("Type")
+  private TypeEnum type = null;
 
   public ResourceTagForListTagsForResourcesOutput resourceId(String resourceId) {
     this.resourceId = resourceId;
@@ -63,7 +155,7 @@ public class ResourceTagForListTagsForResourcesOutput {
     this.resourceId = resourceId;
   }
 
-  public ResourceTagForListTagsForResourcesOutput resourceType(String resourceType) {
+  public ResourceTagForListTagsForResourcesOutput resourceType(ResourceTypeEnum resourceType) {
     this.resourceType = resourceType;
     return this;
   }
@@ -73,11 +165,11 @@ public class ResourceTagForListTagsForResourcesOutput {
    * @return resourceType
   **/
   @Schema(description = "")
-  public String getResourceType() {
+  public ResourceTypeEnum getResourceType() {
     return resourceType;
   }
 
-  public void setResourceType(String resourceType) {
+  public void setResourceType(ResourceTypeEnum resourceType) {
     this.resourceType = resourceType;
   }
 
@@ -117,7 +209,7 @@ public class ResourceTagForListTagsForResourcesOutput {
     this.tagValue = tagValue;
   }
 
-  public ResourceTagForListTagsForResourcesOutput type(String type) {
+  public ResourceTagForListTagsForResourcesOutput type(TypeEnum type) {
     this.type = type;
     return this;
   }
@@ -127,11 +219,11 @@ public class ResourceTagForListTagsForResourcesOutput {
    * @return type
   **/
   @Schema(description = "")
-  public String getType() {
+  public TypeEnum getType() {
     return type;
   }
 
-  public void setType(String type) {
+  public void setType(TypeEnum type) {
     this.type = type;
   }
 

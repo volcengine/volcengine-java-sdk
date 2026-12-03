@@ -49,7 +49,9 @@ public class ItemForListPermissionsOutput {
     @SerializedName("Role")
     ROLE("Role"),
     @SerializedName("Account")
-    ACCOUNT("Account");
+    ACCOUNT("Account"),
+    @SerializedName("All")
+    ALL("All");
 
     private String value;
 
@@ -106,7 +108,9 @@ public class ItemForListPermissionsOutput {
     @SerializedName("Role")
     ROLE("Role"),
     @SerializedName("Account")
-    ACCOUNT("Account");
+    ACCOUNT("Account"),
+    @SerializedName("All")
+    ALL("All");
 
     private String value;
 

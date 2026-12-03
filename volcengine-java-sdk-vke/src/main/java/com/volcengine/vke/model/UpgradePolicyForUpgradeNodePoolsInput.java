@@ -30,11 +30,86 @@ import javax.validation.Valid;
 
 
 public class UpgradePolicyForUpgradeNodePoolsInput {
+  @SerializedName("BatchInterval")
+  private Integer batchInterval = null;
+
   @SerializedName("MaxFailed")
   private Integer maxFailed = null;
 
+  @SerializedName("MaxFailedPercentage")
+  private Integer maxFailedPercentage = null;
+
   @SerializedName("MaxUnavailable")
   private Integer maxUnavailable = null;
+
+  @SerializedName("MaxUnavailablePercentage")
+  private Integer maxUnavailablePercentage = null;
+
+  /**
+   * Gets or Sets pausePolicy
+   */
+  @JsonAdapter(PausePolicyEnum.Adapter.class)
+  public enum PausePolicyEnum {
+    @SerializedName("FirstBatch")
+    FIRSTBATCH("FirstBatch"),
+    @SerializedName("EveryBatch")
+    EVERYBATCH("EveryBatch"),
+    @SerializedName("NotPause")
+    NOTPAUSE("NotPause");
+
+    private String value;
+
+    PausePolicyEnum(String value) {
+      this.value = value;
+    }
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+    public static PausePolicyEnum fromValue(String input) {
+      for (PausePolicyEnum b : PausePolicyEnum.values()) {
+        if (b.value.equals(input)) {
+          return b;
+        }
+      }
+      return null;
+    }
+    public static class Adapter extends TypeAdapter<PausePolicyEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final PausePolicyEnum enumeration) throws IOException {
+        jsonWriter.value(String.valueOf(enumeration.getValue()));
+      }
+
+      @Override
+      public PausePolicyEnum read(final JsonReader jsonReader) throws IOException {
+        Object value = jsonReader.nextString();
+        return PausePolicyEnum.fromValue((String)(value));
+      }
+    }
+  }  @SerializedName("PausePolicy")
+  private PausePolicyEnum pausePolicy = null;
+
+  public UpgradePolicyForUpgradeNodePoolsInput batchInterval(Integer batchInterval) {
+    this.batchInterval = batchInterval;
+    return this;
+  }
+
+   /**
+   * Get batchInterval
+   * @return batchInterval
+  **/
+  @Schema(description = "")
+  public Integer getBatchInterval() {
+    return batchInterval;
+  }
+
+  public void setBatchInterval(Integer batchInterval) {
+    this.batchInterval = batchInterval;
+  }
 
   public UpgradePolicyForUpgradeNodePoolsInput maxFailed(Integer maxFailed) {
     this.maxFailed = maxFailed;
@@ -52,6 +127,24 @@ public class UpgradePolicyForUpgradeNodePoolsInput {
 
   public void setMaxFailed(Integer maxFailed) {
     this.maxFailed = maxFailed;
+  }
+
+  public UpgradePolicyForUpgradeNodePoolsInput maxFailedPercentage(Integer maxFailedPercentage) {
+    this.maxFailedPercentage = maxFailedPercentage;
+    return this;
+  }
+
+   /**
+   * Get maxFailedPercentage
+   * @return maxFailedPercentage
+  **/
+  @Schema(description = "")
+  public Integer getMaxFailedPercentage() {
+    return maxFailedPercentage;
+  }
+
+  public void setMaxFailedPercentage(Integer maxFailedPercentage) {
+    this.maxFailedPercentage = maxFailedPercentage;
   }
 
   public UpgradePolicyForUpgradeNodePoolsInput maxUnavailable(Integer maxUnavailable) {
@@ -72,6 +165,42 @@ public class UpgradePolicyForUpgradeNodePoolsInput {
     this.maxUnavailable = maxUnavailable;
   }
 
+  public UpgradePolicyForUpgradeNodePoolsInput maxUnavailablePercentage(Integer maxUnavailablePercentage) {
+    this.maxUnavailablePercentage = maxUnavailablePercentage;
+    return this;
+  }
+
+   /**
+   * Get maxUnavailablePercentage
+   * @return maxUnavailablePercentage
+  **/
+  @Schema(description = "")
+  public Integer getMaxUnavailablePercentage() {
+    return maxUnavailablePercentage;
+  }
+
+  public void setMaxUnavailablePercentage(Integer maxUnavailablePercentage) {
+    this.maxUnavailablePercentage = maxUnavailablePercentage;
+  }
+
+  public UpgradePolicyForUpgradeNodePoolsInput pausePolicy(PausePolicyEnum pausePolicy) {
+    this.pausePolicy = pausePolicy;
+    return this;
+  }
+
+   /**
+   * Get pausePolicy
+   * @return pausePolicy
+  **/
+  @Schema(description = "")
+  public PausePolicyEnum getPausePolicy() {
+    return pausePolicy;
+  }
+
+  public void setPausePolicy(PausePolicyEnum pausePolicy) {
+    this.pausePolicy = pausePolicy;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -82,13 +211,17 @@ public class UpgradePolicyForUpgradeNodePoolsInput {
       return false;
     }
     UpgradePolicyForUpgradeNodePoolsInput upgradePolicyForUpgradeNodePoolsInput = (UpgradePolicyForUpgradeNodePoolsInput) o;
-    return Objects.equals(this.maxFailed, upgradePolicyForUpgradeNodePoolsInput.maxFailed) &&
-        Objects.equals(this.maxUnavailable, upgradePolicyForUpgradeNodePoolsInput.maxUnavailable);
+    return Objects.equals(this.batchInterval, upgradePolicyForUpgradeNodePoolsInput.batchInterval) &&
+        Objects.equals(this.maxFailed, upgradePolicyForUpgradeNodePoolsInput.maxFailed) &&
+        Objects.equals(this.maxFailedPercentage, upgradePolicyForUpgradeNodePoolsInput.maxFailedPercentage) &&
+        Objects.equals(this.maxUnavailable, upgradePolicyForUpgradeNodePoolsInput.maxUnavailable) &&
+        Objects.equals(this.maxUnavailablePercentage, upgradePolicyForUpgradeNodePoolsInput.maxUnavailablePercentage) &&
+        Objects.equals(this.pausePolicy, upgradePolicyForUpgradeNodePoolsInput.pausePolicy);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(maxFailed, maxUnavailable);
+    return Objects.hash(batchInterval, maxFailed, maxFailedPercentage, maxUnavailable, maxUnavailablePercentage, pausePolicy);
   }
 
 
@@ -97,8 +230,12 @@ public class UpgradePolicyForUpgradeNodePoolsInput {
     StringBuilder sb = new StringBuilder();
     sb.append("class UpgradePolicyForUpgradeNodePoolsInput {\n");
     
+    sb.append("    batchInterval: ").append(toIndentedString(batchInterval)).append("\n");
     sb.append("    maxFailed: ").append(toIndentedString(maxFailed)).append("\n");
+    sb.append("    maxFailedPercentage: ").append(toIndentedString(maxFailedPercentage)).append("\n");
     sb.append("    maxUnavailable: ").append(toIndentedString(maxUnavailable)).append("\n");
+    sb.append("    maxUnavailablePercentage: ").append(toIndentedString(maxUnavailablePercentage)).append("\n");
+    sb.append("    pausePolicy: ").append(toIndentedString(pausePolicy)).append("\n");
     sb.append("}");
     return sb.toString();
   }

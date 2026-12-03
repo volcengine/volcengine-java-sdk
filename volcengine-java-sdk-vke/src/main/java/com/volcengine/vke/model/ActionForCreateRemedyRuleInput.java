@@ -24,52 +24,52 @@ import java.io.IOException;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
- * ForwardKubernetesApiResponse
+ * ActionForCreateRemedyRuleInput
  */
 
 
 
-public class ForwardKubernetesApiResponse extends com.volcengine.model.AbstractResponse {
-  @SerializedName("Body")
-  private String body = null;
+public class ActionForCreateRemedyRuleInput {
+  @SerializedName("RebootEcs")
+  private Boolean rebootEcs = null;
 
-  @SerializedName("Code")
-  private Integer code = null;
+  @SerializedName("WaitFor")
+  private Integer waitFor = null;
 
-  public ForwardKubernetesApiResponse body(String body) {
-    this.body = body;
+  public ActionForCreateRemedyRuleInput rebootEcs(Boolean rebootEcs) {
+    this.rebootEcs = rebootEcs;
     return this;
   }
 
    /**
-   * Get body
-   * @return body
+   * Get rebootEcs
+   * @return rebootEcs
   **/
   @Schema(description = "")
-  public String getBody() {
-    return body;
+  public Boolean isRebootEcs() {
+    return rebootEcs;
   }
 
-  public void setBody(String body) {
-    this.body = body;
+  public void setRebootEcs(Boolean rebootEcs) {
+    this.rebootEcs = rebootEcs;
   }
 
-  public ForwardKubernetesApiResponse code(Integer code) {
-    this.code = code;
+  public ActionForCreateRemedyRuleInput waitFor(Integer waitFor) {
+    this.waitFor = waitFor;
     return this;
   }
 
    /**
-   * Get code
-   * @return code
+   * Get waitFor
+   * @return waitFor
   **/
   @Schema(description = "")
-  public Integer getCode() {
-    return code;
+  public Integer getWaitFor() {
+    return waitFor;
   }
 
-  public void setCode(Integer code) {
-    this.code = code;
+  public void setWaitFor(Integer waitFor) {
+    this.waitFor = waitFor;
   }
 
 
@@ -81,24 +81,24 @@ public class ForwardKubernetesApiResponse extends com.volcengine.model.AbstractR
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    ForwardKubernetesApiResponse forwardKubernetesApiResponse = (ForwardKubernetesApiResponse) o;
-    return Objects.equals(this.body, forwardKubernetesApiResponse.body) &&
-        Objects.equals(this.code, forwardKubernetesApiResponse.code);
+    ActionForCreateRemedyRuleInput actionForCreateRemedyRuleInput = (ActionForCreateRemedyRuleInput) o;
+    return Objects.equals(this.rebootEcs, actionForCreateRemedyRuleInput.rebootEcs) &&
+        Objects.equals(this.waitFor, actionForCreateRemedyRuleInput.waitFor);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(body, code);
+    return Objects.hash(rebootEcs, waitFor);
   }
 
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class ForwardKubernetesApiResponse {\n");
+    sb.append("class ActionForCreateRemedyRuleInput {\n");
     
-    sb.append("    body: ").append(toIndentedString(body)).append("\n");
-    sb.append("    code: ").append(toIndentedString(code)).append("\n");
+    sb.append("    rebootEcs: ").append(toIndentedString(rebootEcs)).append("\n");
+    sb.append("    waitFor: ").append(toIndentedString(waitFor)).append("\n");
     sb.append("}");
     return sb.toString();
   }

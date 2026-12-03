@@ -19,6 +19,7 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import com.volcengine.vke.model.GpuDriverConfigForUpgradeNodePoolsInput;
 import com.volcengine.vke.model.NodePoolForUpgradeNodePoolsInput;
 import com.volcengine.vke.model.RuntimeForUpgradeNodePoolsInput;
 import com.volcengine.vke.model.UpgradePolicyForUpgradeNodePoolsInput;
@@ -41,8 +42,14 @@ public class UpgradeNodePoolsRequest {
   @SerializedName("ClusterId")
   private String clusterId = null;
 
+  @SerializedName("GpuDriverConfig")
+  private GpuDriverConfigForUpgradeNodePoolsInput gpuDriverConfig = null;
+
   @SerializedName("IgnorePrecheckWarning")
   private Boolean ignorePrecheckWarning = null;
+
+  @SerializedName("ImageId")
+  private String imageId = null;
 
   @SerializedName("KubernetesVersion")
   private String kubernetesVersion = null;
@@ -105,6 +112,52 @@ public class UpgradeNodePoolsRequest {
   @SerializedName("Runtime")
   private RuntimeForUpgradeNodePoolsInput runtime = null;
 
+  /**
+   * Gets or Sets strategy
+   */
+  @JsonAdapter(StrategyEnum.Adapter.class)
+  public enum StrategyEnum {
+    @SerializedName("Inplace")
+    INPLACE("Inplace"),
+    @SerializedName("Reinstallation")
+    REINSTALLATION("Reinstallation");
+
+    private String value;
+
+    StrategyEnum(String value) {
+      this.value = value;
+    }
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+    public static StrategyEnum fromValue(String input) {
+      for (StrategyEnum b : StrategyEnum.values()) {
+        if (b.value.equals(input)) {
+          return b;
+        }
+      }
+      return null;
+    }
+    public static class Adapter extends TypeAdapter<StrategyEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final StrategyEnum enumeration) throws IOException {
+        jsonWriter.value(String.valueOf(enumeration.getValue()));
+      }
+
+      @Override
+      public StrategyEnum read(final JsonReader jsonReader) throws IOException {
+        Object value = jsonReader.nextString();
+        return StrategyEnum.fromValue((String)(value));
+      }
+    }
+  }  @SerializedName("Strategy")
+  private StrategyEnum strategy = null;
+
   @SerializedName("UpgradePolicy")
   private UpgradePolicyForUpgradeNodePoolsInput upgradePolicy = null;
 
@@ -145,6 +198,25 @@ public class UpgradeNodePoolsRequest {
     this.clusterId = clusterId;
   }
 
+  public UpgradeNodePoolsRequest gpuDriverConfig(GpuDriverConfigForUpgradeNodePoolsInput gpuDriverConfig) {
+    this.gpuDriverConfig = gpuDriverConfig;
+    return this;
+  }
+
+   /**
+   * Get gpuDriverConfig
+   * @return gpuDriverConfig
+  **/
+  @Valid
+  @Schema(description = "")
+  public GpuDriverConfigForUpgradeNodePoolsInput getGpuDriverConfig() {
+    return gpuDriverConfig;
+  }
+
+  public void setGpuDriverConfig(GpuDriverConfigForUpgradeNodePoolsInput gpuDriverConfig) {
+    this.gpuDriverConfig = gpuDriverConfig;
+  }
+
   public UpgradeNodePoolsRequest ignorePrecheckWarning(Boolean ignorePrecheckWarning) {
     this.ignorePrecheckWarning = ignorePrecheckWarning;
     return this;
@@ -161,6 +233,24 @@ public class UpgradeNodePoolsRequest {
 
   public void setIgnorePrecheckWarning(Boolean ignorePrecheckWarning) {
     this.ignorePrecheckWarning = ignorePrecheckWarning;
+  }
+
+  public UpgradeNodePoolsRequest imageId(String imageId) {
+    this.imageId = imageId;
+    return this;
+  }
+
+   /**
+   * Get imageId
+   * @return imageId
+  **/
+  @Schema(description = "")
+  public String getImageId() {
+    return imageId;
+  }
+
+  public void setImageId(String imageId) {
+    this.imageId = imageId;
   }
 
   public UpgradeNodePoolsRequest kubernetesVersion(String kubernetesVersion) {
@@ -245,6 +335,24 @@ public class UpgradeNodePoolsRequest {
     this.runtime = runtime;
   }
 
+  public UpgradeNodePoolsRequest strategy(StrategyEnum strategy) {
+    this.strategy = strategy;
+    return this;
+  }
+
+   /**
+   * Get strategy
+   * @return strategy
+  **/
+  @Schema(description = "")
+  public StrategyEnum getStrategy() {
+    return strategy;
+  }
+
+  public void setStrategy(StrategyEnum strategy) {
+    this.strategy = strategy;
+  }
+
   public UpgradeNodePoolsRequest upgradePolicy(UpgradePolicyForUpgradeNodePoolsInput upgradePolicy) {
     this.upgradePolicy = upgradePolicy;
     return this;
@@ -276,17 +384,20 @@ public class UpgradeNodePoolsRequest {
     UpgradeNodePoolsRequest upgradeNodePoolsRequest = (UpgradeNodePoolsRequest) o;
     return Objects.equals(this.clientToken, upgradeNodePoolsRequest.clientToken) &&
         Objects.equals(this.clusterId, upgradeNodePoolsRequest.clusterId) &&
+        Objects.equals(this.gpuDriverConfig, upgradeNodePoolsRequest.gpuDriverConfig) &&
         Objects.equals(this.ignorePrecheckWarning, upgradeNodePoolsRequest.ignorePrecheckWarning) &&
+        Objects.equals(this.imageId, upgradeNodePoolsRequest.imageId) &&
         Objects.equals(this.kubernetesVersion, upgradeNodePoolsRequest.kubernetesVersion) &&
         Objects.equals(this.nodePools, upgradeNodePoolsRequest.nodePools) &&
         Objects.equals(this.operation, upgradeNodePoolsRequest.operation) &&
         Objects.equals(this.runtime, upgradeNodePoolsRequest.runtime) &&
+        Objects.equals(this.strategy, upgradeNodePoolsRequest.strategy) &&
         Objects.equals(this.upgradePolicy, upgradeNodePoolsRequest.upgradePolicy);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientToken, clusterId, ignorePrecheckWarning, kubernetesVersion, nodePools, operation, runtime, upgradePolicy);
+    return Objects.hash(clientToken, clusterId, gpuDriverConfig, ignorePrecheckWarning, imageId, kubernetesVersion, nodePools, operation, runtime, strategy, upgradePolicy);
   }
 
 
@@ -297,11 +408,14 @@ public class UpgradeNodePoolsRequest {
     
     sb.append("    clientToken: ").append(toIndentedString(clientToken)).append("\n");
     sb.append("    clusterId: ").append(toIndentedString(clusterId)).append("\n");
+    sb.append("    gpuDriverConfig: ").append(toIndentedString(gpuDriverConfig)).append("\n");
     sb.append("    ignorePrecheckWarning: ").append(toIndentedString(ignorePrecheckWarning)).append("\n");
+    sb.append("    imageId: ").append(toIndentedString(imageId)).append("\n");
     sb.append("    kubernetesVersion: ").append(toIndentedString(kubernetesVersion)).append("\n");
     sb.append("    nodePools: ").append(toIndentedString(nodePools)).append("\n");
     sb.append("    operation: ").append(toIndentedString(operation)).append("\n");
     sb.append("    runtime: ").append(toIndentedString(runtime)).append("\n");
+    sb.append("    strategy: ").append(toIndentedString(strategy)).append("\n");
     sb.append("    upgradePolicy: ").append(toIndentedString(upgradePolicy)).append("\n");
     sb.append("}");
     return sb.toString();

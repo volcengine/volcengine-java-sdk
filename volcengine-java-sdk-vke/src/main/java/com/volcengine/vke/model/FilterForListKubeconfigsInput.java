@@ -39,13 +39,13 @@ public class FilterForListKubeconfigsInput {
   private List<String> ids = null;
 
   @SerializedName("RoleIds")
-  private List<Integer> roleIds = null;
+  private List<Long> roleIds = null;
 
   @SerializedName("Types")
   private List<String> types = null;
 
   @SerializedName("UserIds")
-  private List<Integer> userIds = null;
+  private List<Long> userIds = null;
 
   public FilterForListKubeconfigsInput clusterIds(List<String> clusterIds) {
     this.clusterIds = clusterIds;
@@ -99,14 +99,14 @@ public class FilterForListKubeconfigsInput {
     this.ids = ids;
   }
 
-  public FilterForListKubeconfigsInput roleIds(List<Integer> roleIds) {
+  public FilterForListKubeconfigsInput roleIds(List<Long> roleIds) {
     this.roleIds = roleIds;
     return this;
   }
 
-  public FilterForListKubeconfigsInput addRoleIdsItem(Integer roleIdsItem) {
+  public FilterForListKubeconfigsInput addRoleIdsItem(Long roleIdsItem) {
     if (this.roleIds == null) {
-      this.roleIds = new ArrayList<Integer>();
+      this.roleIds = new ArrayList<Long>();
     }
     this.roleIds.add(roleIdsItem);
     return this;
@@ -117,11 +117,11 @@ public class FilterForListKubeconfigsInput {
    * @return roleIds
   **/
   @Schema(description = "")
-  public List<Integer> getRoleIds() {
+  public List<Long> getRoleIds() {
     return roleIds;
   }
 
-  public void setRoleIds(List<Integer> roleIds) {
+  public void setRoleIds(List<Long> roleIds) {
     this.roleIds = roleIds;
   }
 
@@ -151,14 +151,14 @@ public class FilterForListKubeconfigsInput {
     this.types = types;
   }
 
-  public FilterForListKubeconfigsInput userIds(List<Integer> userIds) {
+  public FilterForListKubeconfigsInput userIds(List<Long> userIds) {
     this.userIds = userIds;
     return this;
   }
 
-  public FilterForListKubeconfigsInput addUserIdsItem(Integer userIdsItem) {
+  public FilterForListKubeconfigsInput addUserIdsItem(Long userIdsItem) {
     if (this.userIds == null) {
-      this.userIds = new ArrayList<Integer>();
+      this.userIds = new ArrayList<Long>();
     }
     this.userIds.add(userIdsItem);
     return this;
@@ -169,11 +169,11 @@ public class FilterForListKubeconfigsInput {
    * @return userIds
   **/
   @Schema(description = "")
-  public List<Integer> getUserIds() {
+  public List<Long> getUserIds() {
     return userIds;
   }
 
-  public void setUserIds(List<Integer> userIds) {
+  public void setUserIds(List<Long> userIds) {
     this.userIds = userIds;
   }
 

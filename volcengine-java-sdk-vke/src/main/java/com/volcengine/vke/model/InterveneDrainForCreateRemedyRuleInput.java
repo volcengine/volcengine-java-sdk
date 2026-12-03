@@ -19,57 +19,59 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import com.volcengine.vke.model.LabelForCreateRemedyRuleInput;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.IOException;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
- * HeaderForForwardKubernetesApiInput
+ * InterveneDrainForCreateRemedyRuleInput
  */
 
 
 
-public class HeaderForForwardKubernetesApiInput {
-  @SerializedName("Key")
-  private String key = null;
+public class InterveneDrainForCreateRemedyRuleInput {
+  @SerializedName("Enabled")
+  private Boolean enabled = null;
 
-  @SerializedName("Value")
-  private String value = null;
+  @SerializedName("Label")
+  private LabelForCreateRemedyRuleInput label = null;
 
-  public HeaderForForwardKubernetesApiInput key(String key) {
-    this.key = key;
+  public InterveneDrainForCreateRemedyRuleInput enabled(Boolean enabled) {
+    this.enabled = enabled;
     return this;
   }
 
    /**
-   * Get key
-   * @return key
+   * Get enabled
+   * @return enabled
   **/
   @Schema(description = "")
-  public String getKey() {
-    return key;
+  public Boolean isEnabled() {
+    return enabled;
   }
 
-  public void setKey(String key) {
-    this.key = key;
+  public void setEnabled(Boolean enabled) {
+    this.enabled = enabled;
   }
 
-  public HeaderForForwardKubernetesApiInput value(String value) {
-    this.value = value;
+  public InterveneDrainForCreateRemedyRuleInput label(LabelForCreateRemedyRuleInput label) {
+    this.label = label;
     return this;
   }
 
    /**
-   * Get value
-   * @return value
+   * Get label
+   * @return label
   **/
+  @Valid
   @Schema(description = "")
-  public String getValue() {
-    return value;
+  public LabelForCreateRemedyRuleInput getLabel() {
+    return label;
   }
 
-  public void setValue(String value) {
-    this.value = value;
+  public void setLabel(LabelForCreateRemedyRuleInput label) {
+    this.label = label;
   }
 
 
@@ -81,24 +83,24 @@ public class HeaderForForwardKubernetesApiInput {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    HeaderForForwardKubernetesApiInput headerForForwardKubernetesApiInput = (HeaderForForwardKubernetesApiInput) o;
-    return Objects.equals(this.key, headerForForwardKubernetesApiInput.key) &&
-        Objects.equals(this.value, headerForForwardKubernetesApiInput.value);
+    InterveneDrainForCreateRemedyRuleInput interveneDrainForCreateRemedyRuleInput = (InterveneDrainForCreateRemedyRuleInput) o;
+    return Objects.equals(this.enabled, interveneDrainForCreateRemedyRuleInput.enabled) &&
+        Objects.equals(this.label, interveneDrainForCreateRemedyRuleInput.label);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(key, value);
+    return Objects.hash(enabled, label);
   }
 
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class HeaderForForwardKubernetesApiInput {\n");
+    sb.append("class InterveneDrainForCreateRemedyRuleInput {\n");
     
-    sb.append("    key: ").append(toIndentedString(key)).append("\n");
-    sb.append("    value: ").append(toIndentedString(value)).append("\n");
+    sb.append("    enabled: ").append(toIndentedString(enabled)).append("\n");
+    sb.append("    label: ").append(toIndentedString(label)).append("\n");
     sb.append("}");
     return sb.toString();
   }
