@@ -30,11 +30,56 @@ import javax.validation.Valid;
 
 
 public class FeatureGatesForCreateNodePoolInput {
+  @SerializedName("ClusterTrustBundle")
+  private Boolean clusterTrustBundle = null;
+
+  @SerializedName("ClusterTrustBundleProjection")
+  private Boolean clusterTrustBundleProjection = null;
+
   @SerializedName("InPlacePodVerticalScaling")
   private Boolean inPlacePodVerticalScaling = null;
 
+  @SerializedName("PodCertificateRequest")
+  private Boolean podCertificateRequest = null;
+
   @SerializedName("QoSResourceManager")
   private Boolean qoSResourceManager = null;
+
+  public FeatureGatesForCreateNodePoolInput clusterTrustBundle(Boolean clusterTrustBundle) {
+    this.clusterTrustBundle = clusterTrustBundle;
+    return this;
+  }
+
+   /**
+   * Get clusterTrustBundle
+   * @return clusterTrustBundle
+  **/
+  @Schema(description = "")
+  public Boolean isClusterTrustBundle() {
+    return clusterTrustBundle;
+  }
+
+  public void setClusterTrustBundle(Boolean clusterTrustBundle) {
+    this.clusterTrustBundle = clusterTrustBundle;
+  }
+
+  public FeatureGatesForCreateNodePoolInput clusterTrustBundleProjection(Boolean clusterTrustBundleProjection) {
+    this.clusterTrustBundleProjection = clusterTrustBundleProjection;
+    return this;
+  }
+
+   /**
+   * Get clusterTrustBundleProjection
+   * @return clusterTrustBundleProjection
+  **/
+  @Schema(description = "")
+  public Boolean isClusterTrustBundleProjection() {
+    return clusterTrustBundleProjection;
+  }
+
+  public void setClusterTrustBundleProjection(Boolean clusterTrustBundleProjection) {
+    this.clusterTrustBundleProjection = clusterTrustBundleProjection;
+  }
 
   public FeatureGatesForCreateNodePoolInput inPlacePodVerticalScaling(Boolean inPlacePodVerticalScaling) {
     this.inPlacePodVerticalScaling = inPlacePodVerticalScaling;
@@ -52,6 +97,24 @@ public class FeatureGatesForCreateNodePoolInput {
 
   public void setInPlacePodVerticalScaling(Boolean inPlacePodVerticalScaling) {
     this.inPlacePodVerticalScaling = inPlacePodVerticalScaling;
+  }
+
+  public FeatureGatesForCreateNodePoolInput podCertificateRequest(Boolean podCertificateRequest) {
+    this.podCertificateRequest = podCertificateRequest;
+    return this;
+  }
+
+   /**
+   * Get podCertificateRequest
+   * @return podCertificateRequest
+  **/
+  @Schema(description = "")
+  public Boolean isPodCertificateRequest() {
+    return podCertificateRequest;
+  }
+
+  public void setPodCertificateRequest(Boolean podCertificateRequest) {
+    this.podCertificateRequest = podCertificateRequest;
   }
 
   public FeatureGatesForCreateNodePoolInput qoSResourceManager(Boolean qoSResourceManager) {
@@ -82,13 +145,16 @@ public class FeatureGatesForCreateNodePoolInput {
       return false;
     }
     FeatureGatesForCreateNodePoolInput featureGatesForCreateNodePoolInput = (FeatureGatesForCreateNodePoolInput) o;
-    return Objects.equals(this.inPlacePodVerticalScaling, featureGatesForCreateNodePoolInput.inPlacePodVerticalScaling) &&
+    return Objects.equals(this.clusterTrustBundle, featureGatesForCreateNodePoolInput.clusterTrustBundle) &&
+        Objects.equals(this.clusterTrustBundleProjection, featureGatesForCreateNodePoolInput.clusterTrustBundleProjection) &&
+        Objects.equals(this.inPlacePodVerticalScaling, featureGatesForCreateNodePoolInput.inPlacePodVerticalScaling) &&
+        Objects.equals(this.podCertificateRequest, featureGatesForCreateNodePoolInput.podCertificateRequest) &&
         Objects.equals(this.qoSResourceManager, featureGatesForCreateNodePoolInput.qoSResourceManager);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(inPlacePodVerticalScaling, qoSResourceManager);
+    return Objects.hash(clusterTrustBundle, clusterTrustBundleProjection, inPlacePodVerticalScaling, podCertificateRequest, qoSResourceManager);
   }
 
 
@@ -97,7 +163,10 @@ public class FeatureGatesForCreateNodePoolInput {
     StringBuilder sb = new StringBuilder();
     sb.append("class FeatureGatesForCreateNodePoolInput {\n");
     
+    sb.append("    clusterTrustBundle: ").append(toIndentedString(clusterTrustBundle)).append("\n");
+    sb.append("    clusterTrustBundleProjection: ").append(toIndentedString(clusterTrustBundleProjection)).append("\n");
     sb.append("    inPlacePodVerticalScaling: ").append(toIndentedString(inPlacePodVerticalScaling)).append("\n");
+    sb.append("    podCertificateRequest: ").append(toIndentedString(podCertificateRequest)).append("\n");
     sb.append("    qoSResourceManager: ").append(toIndentedString(qoSResourceManager)).append("\n");
     sb.append("}");
     return sb.toString();

@@ -30,17 +30,92 @@ import javax.validation.Valid;
 
 
 public class FeatureGatesForUpdateClusterConfigInput {
+  @SerializedName("ClusterTrustBundle")
+  private Boolean clusterTrustBundle = null;
+
+  @SerializedName("ClusterTrustBundleProjection")
+  private Boolean clusterTrustBundleProjection = null;
+
+  @SerializedName("ImageVolume")
+  private Boolean imageVolume = null;
+
   @SerializedName("InPlacePodVerticalScaling")
   private Boolean inPlacePodVerticalScaling = null;
 
   @SerializedName("MaxUnavailableStatefulSet")
   private Boolean maxUnavailableStatefulSet = null;
 
+  @SerializedName("PodCertificateRequest")
+  private Boolean podCertificateRequest = null;
+
+  @SerializedName("ServerSideApply")
+  private Boolean serverSideApply = null;
+
   @SerializedName("SidecarContainers")
   private Boolean sidecarContainers = null;
 
+  @SerializedName("SidecarSetServerlessPod")
+  private Boolean sidecarSetServerlessPod = null;
+
   @SerializedName("StatefulSetAutoDeletePVC")
   private Boolean statefulSetAutoDeletePVC = null;
+
+  @SerializedName("TTLAfterFinished")
+  private Boolean ttLAfterFinished = null;
+
+  public FeatureGatesForUpdateClusterConfigInput clusterTrustBundle(Boolean clusterTrustBundle) {
+    this.clusterTrustBundle = clusterTrustBundle;
+    return this;
+  }
+
+   /**
+   * Get clusterTrustBundle
+   * @return clusterTrustBundle
+  **/
+  @Schema(description = "")
+  public Boolean isClusterTrustBundle() {
+    return clusterTrustBundle;
+  }
+
+  public void setClusterTrustBundle(Boolean clusterTrustBundle) {
+    this.clusterTrustBundle = clusterTrustBundle;
+  }
+
+  public FeatureGatesForUpdateClusterConfigInput clusterTrustBundleProjection(Boolean clusterTrustBundleProjection) {
+    this.clusterTrustBundleProjection = clusterTrustBundleProjection;
+    return this;
+  }
+
+   /**
+   * Get clusterTrustBundleProjection
+   * @return clusterTrustBundleProjection
+  **/
+  @Schema(description = "")
+  public Boolean isClusterTrustBundleProjection() {
+    return clusterTrustBundleProjection;
+  }
+
+  public void setClusterTrustBundleProjection(Boolean clusterTrustBundleProjection) {
+    this.clusterTrustBundleProjection = clusterTrustBundleProjection;
+  }
+
+  public FeatureGatesForUpdateClusterConfigInput imageVolume(Boolean imageVolume) {
+    this.imageVolume = imageVolume;
+    return this;
+  }
+
+   /**
+   * Get imageVolume
+   * @return imageVolume
+  **/
+  @Schema(description = "")
+  public Boolean isImageVolume() {
+    return imageVolume;
+  }
+
+  public void setImageVolume(Boolean imageVolume) {
+    this.imageVolume = imageVolume;
+  }
 
   public FeatureGatesForUpdateClusterConfigInput inPlacePodVerticalScaling(Boolean inPlacePodVerticalScaling) {
     this.inPlacePodVerticalScaling = inPlacePodVerticalScaling;
@@ -78,6 +153,42 @@ public class FeatureGatesForUpdateClusterConfigInput {
     this.maxUnavailableStatefulSet = maxUnavailableStatefulSet;
   }
 
+  public FeatureGatesForUpdateClusterConfigInput podCertificateRequest(Boolean podCertificateRequest) {
+    this.podCertificateRequest = podCertificateRequest;
+    return this;
+  }
+
+   /**
+   * Get podCertificateRequest
+   * @return podCertificateRequest
+  **/
+  @Schema(description = "")
+  public Boolean isPodCertificateRequest() {
+    return podCertificateRequest;
+  }
+
+  public void setPodCertificateRequest(Boolean podCertificateRequest) {
+    this.podCertificateRequest = podCertificateRequest;
+  }
+
+  public FeatureGatesForUpdateClusterConfigInput serverSideApply(Boolean serverSideApply) {
+    this.serverSideApply = serverSideApply;
+    return this;
+  }
+
+   /**
+   * Get serverSideApply
+   * @return serverSideApply
+  **/
+  @Schema(description = "")
+  public Boolean isServerSideApply() {
+    return serverSideApply;
+  }
+
+  public void setServerSideApply(Boolean serverSideApply) {
+    this.serverSideApply = serverSideApply;
+  }
+
   public FeatureGatesForUpdateClusterConfigInput sidecarContainers(Boolean sidecarContainers) {
     this.sidecarContainers = sidecarContainers;
     return this;
@@ -94,6 +205,24 @@ public class FeatureGatesForUpdateClusterConfigInput {
 
   public void setSidecarContainers(Boolean sidecarContainers) {
     this.sidecarContainers = sidecarContainers;
+  }
+
+  public FeatureGatesForUpdateClusterConfigInput sidecarSetServerlessPod(Boolean sidecarSetServerlessPod) {
+    this.sidecarSetServerlessPod = sidecarSetServerlessPod;
+    return this;
+  }
+
+   /**
+   * Get sidecarSetServerlessPod
+   * @return sidecarSetServerlessPod
+  **/
+  @Schema(description = "")
+  public Boolean isSidecarSetServerlessPod() {
+    return sidecarSetServerlessPod;
+  }
+
+  public void setSidecarSetServerlessPod(Boolean sidecarSetServerlessPod) {
+    this.sidecarSetServerlessPod = sidecarSetServerlessPod;
   }
 
   public FeatureGatesForUpdateClusterConfigInput statefulSetAutoDeletePVC(Boolean statefulSetAutoDeletePVC) {
@@ -114,6 +243,24 @@ public class FeatureGatesForUpdateClusterConfigInput {
     this.statefulSetAutoDeletePVC = statefulSetAutoDeletePVC;
   }
 
+  public FeatureGatesForUpdateClusterConfigInput ttLAfterFinished(Boolean ttLAfterFinished) {
+    this.ttLAfterFinished = ttLAfterFinished;
+    return this;
+  }
+
+   /**
+   * Get ttLAfterFinished
+   * @return ttLAfterFinished
+  **/
+  @Schema(description = "")
+  public Boolean isTtLAfterFinished() {
+    return ttLAfterFinished;
+  }
+
+  public void setTtLAfterFinished(Boolean ttLAfterFinished) {
+    this.ttLAfterFinished = ttLAfterFinished;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -124,15 +271,22 @@ public class FeatureGatesForUpdateClusterConfigInput {
       return false;
     }
     FeatureGatesForUpdateClusterConfigInput featureGatesForUpdateClusterConfigInput = (FeatureGatesForUpdateClusterConfigInput) o;
-    return Objects.equals(this.inPlacePodVerticalScaling, featureGatesForUpdateClusterConfigInput.inPlacePodVerticalScaling) &&
+    return Objects.equals(this.clusterTrustBundle, featureGatesForUpdateClusterConfigInput.clusterTrustBundle) &&
+        Objects.equals(this.clusterTrustBundleProjection, featureGatesForUpdateClusterConfigInput.clusterTrustBundleProjection) &&
+        Objects.equals(this.imageVolume, featureGatesForUpdateClusterConfigInput.imageVolume) &&
+        Objects.equals(this.inPlacePodVerticalScaling, featureGatesForUpdateClusterConfigInput.inPlacePodVerticalScaling) &&
         Objects.equals(this.maxUnavailableStatefulSet, featureGatesForUpdateClusterConfigInput.maxUnavailableStatefulSet) &&
+        Objects.equals(this.podCertificateRequest, featureGatesForUpdateClusterConfigInput.podCertificateRequest) &&
+        Objects.equals(this.serverSideApply, featureGatesForUpdateClusterConfigInput.serverSideApply) &&
         Objects.equals(this.sidecarContainers, featureGatesForUpdateClusterConfigInput.sidecarContainers) &&
-        Objects.equals(this.statefulSetAutoDeletePVC, featureGatesForUpdateClusterConfigInput.statefulSetAutoDeletePVC);
+        Objects.equals(this.sidecarSetServerlessPod, featureGatesForUpdateClusterConfigInput.sidecarSetServerlessPod) &&
+        Objects.equals(this.statefulSetAutoDeletePVC, featureGatesForUpdateClusterConfigInput.statefulSetAutoDeletePVC) &&
+        Objects.equals(this.ttLAfterFinished, featureGatesForUpdateClusterConfigInput.ttLAfterFinished);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(inPlacePodVerticalScaling, maxUnavailableStatefulSet, sidecarContainers, statefulSetAutoDeletePVC);
+    return Objects.hash(clusterTrustBundle, clusterTrustBundleProjection, imageVolume, inPlacePodVerticalScaling, maxUnavailableStatefulSet, podCertificateRequest, serverSideApply, sidecarContainers, sidecarSetServerlessPod, statefulSetAutoDeletePVC, ttLAfterFinished);
   }
 
 
@@ -141,10 +295,17 @@ public class FeatureGatesForUpdateClusterConfigInput {
     StringBuilder sb = new StringBuilder();
     sb.append("class FeatureGatesForUpdateClusterConfigInput {\n");
     
+    sb.append("    clusterTrustBundle: ").append(toIndentedString(clusterTrustBundle)).append("\n");
+    sb.append("    clusterTrustBundleProjection: ").append(toIndentedString(clusterTrustBundleProjection)).append("\n");
+    sb.append("    imageVolume: ").append(toIndentedString(imageVolume)).append("\n");
     sb.append("    inPlacePodVerticalScaling: ").append(toIndentedString(inPlacePodVerticalScaling)).append("\n");
     sb.append("    maxUnavailableStatefulSet: ").append(toIndentedString(maxUnavailableStatefulSet)).append("\n");
+    sb.append("    podCertificateRequest: ").append(toIndentedString(podCertificateRequest)).append("\n");
+    sb.append("    serverSideApply: ").append(toIndentedString(serverSideApply)).append("\n");
     sb.append("    sidecarContainers: ").append(toIndentedString(sidecarContainers)).append("\n");
+    sb.append("    sidecarSetServerlessPod: ").append(toIndentedString(sidecarSetServerlessPod)).append("\n");
     sb.append("    statefulSetAutoDeletePVC: ").append(toIndentedString(statefulSetAutoDeletePVC)).append("\n");
+    sb.append("    ttLAfterFinished: ").append(toIndentedString(ttLAfterFinished)).append("\n");
     sb.append("}");
     return sb.toString();
   }
