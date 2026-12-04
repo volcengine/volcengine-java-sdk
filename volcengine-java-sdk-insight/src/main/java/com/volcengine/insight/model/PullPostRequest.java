@@ -36,6 +36,9 @@ public class PullPostRequest {
   @SerializedName("PageToken")
   private String pageToken = null;
 
+  @SerializedName("SelectFullData")
+  private Boolean selectFullData = null;
+
   @SerializedName("Size")
   private Integer size = null;
 
@@ -79,6 +82,24 @@ public class PullPostRequest {
 
   public void setPageToken(String pageToken) {
     this.pageToken = pageToken;
+  }
+
+  public PullPostRequest selectFullData(Boolean selectFullData) {
+    this.selectFullData = selectFullData;
+    return this;
+  }
+
+   /**
+   * Get selectFullData
+   * @return selectFullData
+  **/
+  @Schema(description = "")
+  public Boolean isSelectFullData() {
+    return selectFullData;
+  }
+
+  public void setSelectFullData(Boolean selectFullData) {
+    this.selectFullData = selectFullData;
   }
 
   public PullPostRequest size(Integer size) {
@@ -148,6 +169,7 @@ public class PullPostRequest {
     PullPostRequest pullPostRequest = (PullPostRequest) o;
     return Objects.equals(this.endTime, pullPostRequest.endTime) &&
         Objects.equals(this.pageToken, pullPostRequest.pageToken) &&
+        Objects.equals(this.selectFullData, pullPostRequest.selectFullData) &&
         Objects.equals(this.size, pullPostRequest.size) &&
         Objects.equals(this.startTime, pullPostRequest.startTime) &&
         Objects.equals(this.taskID, pullPostRequest.taskID);
@@ -155,7 +177,7 @@ public class PullPostRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(endTime, pageToken, size, startTime, taskID);
+    return Objects.hash(endTime, pageToken, selectFullData, size, startTime, taskID);
   }
 
 
@@ -166,6 +188,7 @@ public class PullPostRequest {
     
     sb.append("    endTime: ").append(toIndentedString(endTime)).append("\n");
     sb.append("    pageToken: ").append(toIndentedString(pageToken)).append("\n");
+    sb.append("    selectFullData: ").append(toIndentedString(selectFullData)).append("\n");
     sb.append("    size: ").append(toIndentedString(size)).append("\n");
     sb.append("    startTime: ").append(toIndentedString(startTime)).append("\n");
     sb.append("    taskID: ").append(toIndentedString(taskID)).append("\n");
