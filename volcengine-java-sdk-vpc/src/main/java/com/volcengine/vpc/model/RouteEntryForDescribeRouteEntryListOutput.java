@@ -38,6 +38,9 @@ public class RouteEntryForDescribeRouteEntryListOutput {
   @SerializedName("DestinationCidrBlock")
   private String destinationCidrBlock = null;
 
+  @SerializedName("DxgwPublishStatus")
+  private String dxgwPublishStatus = null;
+
   @SerializedName("NextHopId")
   private String nextHopId = null;
 
@@ -102,6 +105,24 @@ public class RouteEntryForDescribeRouteEntryListOutput {
 
   public void setDestinationCidrBlock(String destinationCidrBlock) {
     this.destinationCidrBlock = destinationCidrBlock;
+  }
+
+  public RouteEntryForDescribeRouteEntryListOutput dxgwPublishStatus(String dxgwPublishStatus) {
+    this.dxgwPublishStatus = dxgwPublishStatus;
+    return this;
+  }
+
+   /**
+   * Get dxgwPublishStatus
+   * @return dxgwPublishStatus
+  **/
+  @Schema(description = "")
+  public String getDxgwPublishStatus() {
+    return dxgwPublishStatus;
+  }
+
+  public void setDxgwPublishStatus(String dxgwPublishStatus) {
+    this.dxgwPublishStatus = dxgwPublishStatus;
   }
 
   public RouteEntryForDescribeRouteEntryListOutput nextHopId(String nextHopId) {
@@ -304,6 +325,7 @@ public class RouteEntryForDescribeRouteEntryListOutput {
     RouteEntryForDescribeRouteEntryListOutput routeEntryForDescribeRouteEntryListOutput = (RouteEntryForDescribeRouteEntryListOutput) o;
     return Objects.equals(this.description, routeEntryForDescribeRouteEntryListOutput.description) &&
         Objects.equals(this.destinationCidrBlock, routeEntryForDescribeRouteEntryListOutput.destinationCidrBlock) &&
+        Objects.equals(this.dxgwPublishStatus, routeEntryForDescribeRouteEntryListOutput.dxgwPublishStatus) &&
         Objects.equals(this.nextHopId, routeEntryForDescribeRouteEntryListOutput.nextHopId) &&
         Objects.equals(this.nextHopName, routeEntryForDescribeRouteEntryListOutput.nextHopName) &&
         Objects.equals(this.nextHopType, routeEntryForDescribeRouteEntryListOutput.nextHopType) &&
@@ -318,7 +340,7 @@ public class RouteEntryForDescribeRouteEntryListOutput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(description, destinationCidrBlock, nextHopId, nextHopName, nextHopType, prefixListCidrBlocks, routeEntryId, routeEntryName, routeTableId, status, type, vpcId);
+    return Objects.hash(description, destinationCidrBlock, dxgwPublishStatus, nextHopId, nextHopName, nextHopType, prefixListCidrBlocks, routeEntryId, routeEntryName, routeTableId, status, type, vpcId);
   }
 
 
@@ -329,6 +351,7 @@ public class RouteEntryForDescribeRouteEntryListOutput {
     
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    destinationCidrBlock: ").append(toIndentedString(destinationCidrBlock)).append("\n");
+    sb.append("    dxgwPublishStatus: ").append(toIndentedString(dxgwPublishStatus)).append("\n");
     sb.append("    nextHopId: ").append(toIndentedString(nextHopId)).append("\n");
     sb.append("    nextHopName: ").append(toIndentedString(nextHopName)).append("\n");
     sb.append("    nextHopType: ").append(toIndentedString(nextHopType)).append("\n");

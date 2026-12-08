@@ -24,54 +24,53 @@ import java.io.IOException;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
- * DescribeIpamCloudMonitorDimensionsRequest
+ * DeletePortRangeListRequest
  */
 
 
 
-public class DescribeIpamCloudMonitorDimensionsRequest {
-  @SerializedName("IpamScopeId")
-  private String ipamScopeId = null;
+public class DeletePortRangeListRequest {
+  @SerializedName("ClientToken")
+  private String clientToken = null;
 
-  @SerializedName("TargetName")
-  private String targetName = null;
+  @SerializedName("PortRangeListId")
+  private String portRangeListId = null;
 
-  public DescribeIpamCloudMonitorDimensionsRequest ipamScopeId(String ipamScopeId) {
-    this.ipamScopeId = ipamScopeId;
+  public DeletePortRangeListRequest clientToken(String clientToken) {
+    this.clientToken = clientToken;
     return this;
   }
 
    /**
-   * Get ipamScopeId
-   * @return ipamScopeId
+   * Get clientToken
+   * @return clientToken
   **/
-  @NotNull
-  @Schema(required = true, description = "")
-  public String getIpamScopeId() {
-    return ipamScopeId;
+  @Schema(description = "")
+  public String getClientToken() {
+    return clientToken;
   }
 
-  public void setIpamScopeId(String ipamScopeId) {
-    this.ipamScopeId = ipamScopeId;
+  public void setClientToken(String clientToken) {
+    this.clientToken = clientToken;
   }
 
-  public DescribeIpamCloudMonitorDimensionsRequest targetName(String targetName) {
-    this.targetName = targetName;
+  public DeletePortRangeListRequest portRangeListId(String portRangeListId) {
+    this.portRangeListId = portRangeListId;
     return this;
   }
 
    /**
-   * Get targetName
-   * @return targetName
+   * Get portRangeListId
+   * @return portRangeListId
   **/
   @NotNull
   @Schema(required = true, description = "")
-  public String getTargetName() {
-    return targetName;
+  public String getPortRangeListId() {
+    return portRangeListId;
   }
 
-  public void setTargetName(String targetName) {
-    this.targetName = targetName;
+  public void setPortRangeListId(String portRangeListId) {
+    this.portRangeListId = portRangeListId;
   }
 
 
@@ -83,24 +82,24 @@ public class DescribeIpamCloudMonitorDimensionsRequest {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    DescribeIpamCloudMonitorDimensionsRequest describeIpamCloudMonitorDimensionsRequest = (DescribeIpamCloudMonitorDimensionsRequest) o;
-    return Objects.equals(this.ipamScopeId, describeIpamCloudMonitorDimensionsRequest.ipamScopeId) &&
-        Objects.equals(this.targetName, describeIpamCloudMonitorDimensionsRequest.targetName);
+    DeletePortRangeListRequest deletePortRangeListRequest = (DeletePortRangeListRequest) o;
+    return Objects.equals(this.clientToken, deletePortRangeListRequest.clientToken) &&
+        Objects.equals(this.portRangeListId, deletePortRangeListRequest.portRangeListId);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(ipamScopeId, targetName);
+    return Objects.hash(clientToken, portRangeListId);
   }
 
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class DescribeIpamCloudMonitorDimensionsRequest {\n");
+    sb.append("class DeletePortRangeListRequest {\n");
     
-    sb.append("    ipamScopeId: ").append(toIndentedString(ipamScopeId)).append("\n");
-    sb.append("    targetName: ").append(toIndentedString(targetName)).append("\n");
+    sb.append("    clientToken: ").append(toIndentedString(clientToken)).append("\n");
+    sb.append("    portRangeListId: ").append(toIndentedString(portRangeListId)).append("\n");
     sb.append("}");
     return sb.toString();
   }

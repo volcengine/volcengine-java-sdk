@@ -24,58 +24,37 @@ import java.io.IOException;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
- * ValueForDescribeIpamCloudMonitorDimensionsOutput
+ * TagForCreateIpamPoolInput
  */
 
 
 
-public class ValueForDescribeIpamCloudMonitorDimensionsOutput {
-  @SerializedName("DescriptionCN")
-  private String descriptionCN = null;
-
-  @SerializedName("DescriptionEN")
-  private String descriptionEN = null;
+public class TagForCreateIpamPoolInput {
+  @SerializedName("Key")
+  private String key = null;
 
   @SerializedName("Value")
   private String value = null;
 
-  public ValueForDescribeIpamCloudMonitorDimensionsOutput descriptionCN(String descriptionCN) {
-    this.descriptionCN = descriptionCN;
+  public TagForCreateIpamPoolInput key(String key) {
+    this.key = key;
     return this;
   }
 
    /**
-   * Get descriptionCN
-   * @return descriptionCN
+   * Get key
+   * @return key
   **/
   @Schema(description = "")
-  public String getDescriptionCN() {
-    return descriptionCN;
+  public String getKey() {
+    return key;
   }
 
-  public void setDescriptionCN(String descriptionCN) {
-    this.descriptionCN = descriptionCN;
+  public void setKey(String key) {
+    this.key = key;
   }
 
-  public ValueForDescribeIpamCloudMonitorDimensionsOutput descriptionEN(String descriptionEN) {
-    this.descriptionEN = descriptionEN;
-    return this;
-  }
-
-   /**
-   * Get descriptionEN
-   * @return descriptionEN
-  **/
-  @Schema(description = "")
-  public String getDescriptionEN() {
-    return descriptionEN;
-  }
-
-  public void setDescriptionEN(String descriptionEN) {
-    this.descriptionEN = descriptionEN;
-  }
-
-  public ValueForDescribeIpamCloudMonitorDimensionsOutput value(String value) {
+  public TagForCreateIpamPoolInput value(String value) {
     this.value = value;
     return this;
   }
@@ -102,25 +81,23 @@ public class ValueForDescribeIpamCloudMonitorDimensionsOutput {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    ValueForDescribeIpamCloudMonitorDimensionsOutput valueForDescribeIpamCloudMonitorDimensionsOutput = (ValueForDescribeIpamCloudMonitorDimensionsOutput) o;
-    return Objects.equals(this.descriptionCN, valueForDescribeIpamCloudMonitorDimensionsOutput.descriptionCN) &&
-        Objects.equals(this.descriptionEN, valueForDescribeIpamCloudMonitorDimensionsOutput.descriptionEN) &&
-        Objects.equals(this.value, valueForDescribeIpamCloudMonitorDimensionsOutput.value);
+    TagForCreateIpamPoolInput tagForCreateIpamPoolInput = (TagForCreateIpamPoolInput) o;
+    return Objects.equals(this.key, tagForCreateIpamPoolInput.key) &&
+        Objects.equals(this.value, tagForCreateIpamPoolInput.value);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(descriptionCN, descriptionEN, value);
+    return Objects.hash(key, value);
   }
 
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class ValueForDescribeIpamCloudMonitorDimensionsOutput {\n");
+    sb.append("class TagForCreateIpamPoolInput {\n");
     
-    sb.append("    descriptionCN: ").append(toIndentedString(descriptionCN)).append("\n");
-    sb.append("    descriptionEN: ").append(toIndentedString(descriptionEN)).append("\n");
+    sb.append("    key: ").append(toIndentedString(key)).append("\n");
     sb.append("    value: ").append(toIndentedString(value)).append("\n");
     sb.append("}");
     return sb.toString();

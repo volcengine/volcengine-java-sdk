@@ -48,6 +48,9 @@ public class DescribeIpamPoolsRequest {
   @SerializedName("IpamScopeId")
   private String ipamScopeId = null;
 
+  @SerializedName("IsShared")
+  private Boolean isShared = null;
+
   @SerializedName("MaxResults")
   private Integer maxResults = null;
 
@@ -162,6 +165,24 @@ public class DescribeIpamPoolsRequest {
 
   public void setIpamScopeId(String ipamScopeId) {
     this.ipamScopeId = ipamScopeId;
+  }
+
+  public DescribeIpamPoolsRequest isShared(Boolean isShared) {
+    this.isShared = isShared;
+    return this;
+  }
+
+   /**
+   * Get isShared
+   * @return isShared
+  **/
+  @Schema(description = "")
+  public Boolean isIsShared() {
+    return isShared;
+  }
+
+  public void setIsShared(Boolean isShared) {
+    this.isShared = isShared;
   }
 
   public DescribeIpamPoolsRequest maxResults(Integer maxResults) {
@@ -296,6 +317,7 @@ public class DescribeIpamPoolsRequest {
         Objects.equals(this.ipamPoolName, describeIpamPoolsRequest.ipamPoolName) &&
         Objects.equals(this.ipamPoolOwnerId, describeIpamPoolsRequest.ipamPoolOwnerId) &&
         Objects.equals(this.ipamScopeId, describeIpamPoolsRequest.ipamScopeId) &&
+        Objects.equals(this.isShared, describeIpamPoolsRequest.isShared) &&
         Objects.equals(this.maxResults, describeIpamPoolsRequest.maxResults) &&
         Objects.equals(this.nextToken, describeIpamPoolsRequest.nextToken) &&
         Objects.equals(this.poolRegionId, describeIpamPoolsRequest.poolRegionId) &&
@@ -306,7 +328,7 @@ public class DescribeIpamPoolsRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(ipVersion, ipamPoolIds, ipamPoolName, ipamPoolOwnerId, ipamScopeId, maxResults, nextToken, poolRegionId, projectName, sourceIpamPoolId, tagFilters);
+    return Objects.hash(ipVersion, ipamPoolIds, ipamPoolName, ipamPoolOwnerId, ipamScopeId, isShared, maxResults, nextToken, poolRegionId, projectName, sourceIpamPoolId, tagFilters);
   }
 
 
@@ -320,6 +342,7 @@ public class DescribeIpamPoolsRequest {
     sb.append("    ipamPoolName: ").append(toIndentedString(ipamPoolName)).append("\n");
     sb.append("    ipamPoolOwnerId: ").append(toIndentedString(ipamPoolOwnerId)).append("\n");
     sb.append("    ipamScopeId: ").append(toIndentedString(ipamScopeId)).append("\n");
+    sb.append("    isShared: ").append(toIndentedString(isShared)).append("\n");
     sb.append("    maxResults: ").append(toIndentedString(maxResults)).append("\n");
     sb.append("    nextToken: ").append(toIndentedString(nextToken)).append("\n");
     sb.append("    poolRegionId: ").append(toIndentedString(poolRegionId)).append("\n");

@@ -88,6 +88,9 @@ public class RouterTableListForDescribeRouteTableListOutput {
   @SerializedName("Description")
   private String description = null;
 
+  @SerializedName("EnablePropagation")
+  private Boolean enablePropagation = null;
+
   @SerializedName("Ipv4GatewayId")
   private String ipv4GatewayId = null;
 
@@ -191,6 +194,24 @@ public class RouterTableListForDescribeRouteTableListOutput {
 
   public void setDescription(String description) {
     this.description = description;
+  }
+
+  public RouterTableListForDescribeRouteTableListOutput enablePropagation(Boolean enablePropagation) {
+    this.enablePropagation = enablePropagation;
+    return this;
+  }
+
+   /**
+   * Get enablePropagation
+   * @return enablePropagation
+  **/
+  @Schema(description = "")
+  public Boolean isEnablePropagation() {
+    return enablePropagation;
+  }
+
+  public void setEnablePropagation(Boolean enablePropagation) {
+    this.enablePropagation = enablePropagation;
   }
 
   public RouterTableListForDescribeRouteTableListOutput ipv4GatewayId(String ipv4GatewayId) {
@@ -422,6 +443,7 @@ public class RouterTableListForDescribeRouteTableListOutput {
         Objects.equals(this.associateType, routerTableListForDescribeRouteTableListOutput.associateType) &&
         Objects.equals(this.creationTime, routerTableListForDescribeRouteTableListOutput.creationTime) &&
         Objects.equals(this.description, routerTableListForDescribeRouteTableListOutput.description) &&
+        Objects.equals(this.enablePropagation, routerTableListForDescribeRouteTableListOutput.enablePropagation) &&
         Objects.equals(this.ipv4GatewayId, routerTableListForDescribeRouteTableListOutput.ipv4GatewayId) &&
         Objects.equals(this.ipv6GatewayId, routerTableListForDescribeRouteTableListOutput.ipv6GatewayId) &&
         Objects.equals(this.projectName, routerTableListForDescribeRouteTableListOutput.projectName) &&
@@ -437,7 +459,7 @@ public class RouterTableListForDescribeRouteTableListOutput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(accountId, associateType, creationTime, description, ipv4GatewayId, ipv6GatewayId, projectName, routeTableId, routeTableName, routeTableType, subnetIds, tags, updateTime, vpcId, vpcName);
+    return Objects.hash(accountId, associateType, creationTime, description, enablePropagation, ipv4GatewayId, ipv6GatewayId, projectName, routeTableId, routeTableName, routeTableType, subnetIds, tags, updateTime, vpcId, vpcName);
   }
 
 
@@ -450,6 +472,7 @@ public class RouterTableListForDescribeRouteTableListOutput {
     sb.append("    associateType: ").append(toIndentedString(associateType)).append("\n");
     sb.append("    creationTime: ").append(toIndentedString(creationTime)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
+    sb.append("    enablePropagation: ").append(toIndentedString(enablePropagation)).append("\n");
     sb.append("    ipv4GatewayId: ").append(toIndentedString(ipv4GatewayId)).append("\n");
     sb.append("    ipv6GatewayId: ").append(toIndentedString(ipv6GatewayId)).append("\n");
     sb.append("    projectName: ").append(toIndentedString(projectName)).append("\n");

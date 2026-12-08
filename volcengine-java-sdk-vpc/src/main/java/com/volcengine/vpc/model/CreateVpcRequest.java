@@ -51,6 +51,9 @@ public class CreateVpcRequest {
   @SerializedName("EnableIpv6")
   private Boolean enableIpv6 = null;
 
+  @SerializedName("Ipv4IpamPoolId")
+  private String ipv4IpamPoolId = null;
+
   @SerializedName("Ipv6CidrBlock")
   private String ipv6CidrBlock = null;
 
@@ -186,6 +189,24 @@ public class CreateVpcRequest {
     this.enableIpv6 = enableIpv6;
   }
 
+  public CreateVpcRequest ipv4IpamPoolId(String ipv4IpamPoolId) {
+    this.ipv4IpamPoolId = ipv4IpamPoolId;
+    return this;
+  }
+
+   /**
+   * Get ipv4IpamPoolId
+   * @return ipv4IpamPoolId
+  **/
+  @Schema(description = "")
+  public String getIpv4IpamPoolId() {
+    return ipv4IpamPoolId;
+  }
+
+  public void setIpv4IpamPoolId(String ipv4IpamPoolId) {
+    this.ipv4IpamPoolId = ipv4IpamPoolId;
+  }
+
   public CreateVpcRequest ipv6CidrBlock(String ipv6CidrBlock) {
     this.ipv6CidrBlock = ipv6CidrBlock;
     return this;
@@ -319,6 +340,7 @@ public class CreateVpcRequest {
         Objects.equals(this.dnsServers, createVpcRequest.dnsServers) &&
         Objects.equals(this.dryRun, createVpcRequest.dryRun) &&
         Objects.equals(this.enableIpv6, createVpcRequest.enableIpv6) &&
+        Objects.equals(this.ipv4IpamPoolId, createVpcRequest.ipv4IpamPoolId) &&
         Objects.equals(this.ipv6CidrBlock, createVpcRequest.ipv6CidrBlock) &&
         Objects.equals(this.ipv6Isp, createVpcRequest.ipv6Isp) &&
         Objects.equals(this.ipv6MaskLen, createVpcRequest.ipv6MaskLen) &&
@@ -329,7 +351,7 @@ public class CreateVpcRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(cidrBlock, clientToken, description, dnsServers, dryRun, enableIpv6, ipv6CidrBlock, ipv6Isp, ipv6MaskLen, projectName, tags, vpcName);
+    return Objects.hash(cidrBlock, clientToken, description, dnsServers, dryRun, enableIpv6, ipv4IpamPoolId, ipv6CidrBlock, ipv6Isp, ipv6MaskLen, projectName, tags, vpcName);
   }
 
 
@@ -344,6 +366,7 @@ public class CreateVpcRequest {
     sb.append("    dnsServers: ").append(toIndentedString(dnsServers)).append("\n");
     sb.append("    dryRun: ").append(toIndentedString(dryRun)).append("\n");
     sb.append("    enableIpv6: ").append(toIndentedString(enableIpv6)).append("\n");
+    sb.append("    ipv4IpamPoolId: ").append(toIndentedString(ipv4IpamPoolId)).append("\n");
     sb.append("    ipv6CidrBlock: ").append(toIndentedString(ipv6CidrBlock)).append("\n");
     sb.append("    ipv6Isp: ").append(toIndentedString(ipv6Isp)).append("\n");
     sb.append("    ipv6MaskLen: ").append(toIndentedString(ipv6MaskLen)).append("\n");

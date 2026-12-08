@@ -19,27 +19,45 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
-import com.volcengine.vpc.model.ValueForDescribeIpamCloudMonitorDimensionsOutput;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
- * DescribeIpamCloudMonitorDimensionsResponse
+ * WithdrawRouteEntriesFromDxgwResponse
  */
 
 
 
-public class DescribeIpamCloudMonitorDimensionsResponse extends com.volcengine.model.AbstractResponse {
+public class WithdrawRouteEntriesFromDxgwResponse extends com.volcengine.model.AbstractResponse {
+  @SerializedName("AsyncTaskId")
+  private String asyncTaskId = null;
+
   @SerializedName("RequestId")
   private String requestId = null;
 
-  @SerializedName("Values")
-  private List<ValueForDescribeIpamCloudMonitorDimensionsOutput> values = null;
+  @SerializedName("RouteTableId")
+  private String routeTableId = null;
 
-  public DescribeIpamCloudMonitorDimensionsResponse requestId(String requestId) {
+  public WithdrawRouteEntriesFromDxgwResponse asyncTaskId(String asyncTaskId) {
+    this.asyncTaskId = asyncTaskId;
+    return this;
+  }
+
+   /**
+   * Get asyncTaskId
+   * @return asyncTaskId
+  **/
+  @Schema(description = "")
+  public String getAsyncTaskId() {
+    return asyncTaskId;
+  }
+
+  public void setAsyncTaskId(String asyncTaskId) {
+    this.asyncTaskId = asyncTaskId;
+  }
+
+  public WithdrawRouteEntriesFromDxgwResponse requestId(String requestId) {
     this.requestId = requestId;
     return this;
   }
@@ -57,31 +75,22 @@ public class DescribeIpamCloudMonitorDimensionsResponse extends com.volcengine.m
     this.requestId = requestId;
   }
 
-  public DescribeIpamCloudMonitorDimensionsResponse values(List<ValueForDescribeIpamCloudMonitorDimensionsOutput> values) {
-    this.values = values;
-    return this;
-  }
-
-  public DescribeIpamCloudMonitorDimensionsResponse addValuesItem(ValueForDescribeIpamCloudMonitorDimensionsOutput valuesItem) {
-    if (this.values == null) {
-      this.values = new ArrayList<ValueForDescribeIpamCloudMonitorDimensionsOutput>();
-    }
-    this.values.add(valuesItem);
+  public WithdrawRouteEntriesFromDxgwResponse routeTableId(String routeTableId) {
+    this.routeTableId = routeTableId;
     return this;
   }
 
    /**
-   * Get values
-   * @return values
+   * Get routeTableId
+   * @return routeTableId
   **/
-  @Valid
   @Schema(description = "")
-  public List<ValueForDescribeIpamCloudMonitorDimensionsOutput> getValues() {
-    return values;
+  public String getRouteTableId() {
+    return routeTableId;
   }
 
-  public void setValues(List<ValueForDescribeIpamCloudMonitorDimensionsOutput> values) {
-    this.values = values;
+  public void setRouteTableId(String routeTableId) {
+    this.routeTableId = routeTableId;
   }
 
 
@@ -93,24 +102,26 @@ public class DescribeIpamCloudMonitorDimensionsResponse extends com.volcengine.m
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    DescribeIpamCloudMonitorDimensionsResponse describeIpamCloudMonitorDimensionsResponse = (DescribeIpamCloudMonitorDimensionsResponse) o;
-    return Objects.equals(this.requestId, describeIpamCloudMonitorDimensionsResponse.requestId) &&
-        Objects.equals(this.values, describeIpamCloudMonitorDimensionsResponse.values);
+    WithdrawRouteEntriesFromDxgwResponse withdrawRouteEntriesFromDxgwResponse = (WithdrawRouteEntriesFromDxgwResponse) o;
+    return Objects.equals(this.asyncTaskId, withdrawRouteEntriesFromDxgwResponse.asyncTaskId) &&
+        Objects.equals(this.requestId, withdrawRouteEntriesFromDxgwResponse.requestId) &&
+        Objects.equals(this.routeTableId, withdrawRouteEntriesFromDxgwResponse.routeTableId);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(requestId, values);
+    return Objects.hash(asyncTaskId, requestId, routeTableId);
   }
 
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class DescribeIpamCloudMonitorDimensionsResponse {\n");
+    sb.append("class WithdrawRouteEntriesFromDxgwResponse {\n");
     
+    sb.append("    asyncTaskId: ").append(toIndentedString(asyncTaskId)).append("\n");
     sb.append("    requestId: ").append(toIndentedString(requestId)).append("\n");
-    sb.append("    values: ").append(toIndentedString(values)).append("\n");
+    sb.append("    routeTableId: ").append(toIndentedString(routeTableId)).append("\n");
     sb.append("}");
     return sb.toString();
   }

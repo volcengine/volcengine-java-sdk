@@ -19,8 +19,11 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import com.volcengine.vpc.model.TagForCreateIpamPoolInput;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
@@ -59,6 +62,9 @@ public class CreateIpamPoolRequest {
 
   @SerializedName("SourceIpamPoolId")
   private String sourceIpamPoolId = null;
+
+  @SerializedName("Tags")
+  private List<TagForCreateIpamPoolInput> tags = null;
 
   public CreateIpamPoolRequest allocationDefaultCidrMask(Integer allocationDefaultCidrMask) {
     this.allocationDefaultCidrMask = allocationDefaultCidrMask;
@@ -248,6 +254,33 @@ public class CreateIpamPoolRequest {
     this.sourceIpamPoolId = sourceIpamPoolId;
   }
 
+  public CreateIpamPoolRequest tags(List<TagForCreateIpamPoolInput> tags) {
+    this.tags = tags;
+    return this;
+  }
+
+  public CreateIpamPoolRequest addTagsItem(TagForCreateIpamPoolInput tagsItem) {
+    if (this.tags == null) {
+      this.tags = new ArrayList<TagForCreateIpamPoolInput>();
+    }
+    this.tags.add(tagsItem);
+    return this;
+  }
+
+   /**
+   * Get tags
+   * @return tags
+  **/
+  @Valid
+  @Schema(description = "")
+  public List<TagForCreateIpamPoolInput> getTags() {
+    return tags;
+  }
+
+  public void setTags(List<TagForCreateIpamPoolInput> tags) {
+    this.tags = tags;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -267,12 +300,13 @@ public class CreateIpamPoolRequest {
         Objects.equals(this.ipamPoolName, createIpamPoolRequest.ipamPoolName) &&
         Objects.equals(this.ipamScopeId, createIpamPoolRequest.ipamScopeId) &&
         Objects.equals(this.poolRegionId, createIpamPoolRequest.poolRegionId) &&
-        Objects.equals(this.sourceIpamPoolId, createIpamPoolRequest.sourceIpamPoolId);
+        Objects.equals(this.sourceIpamPoolId, createIpamPoolRequest.sourceIpamPoolId) &&
+        Objects.equals(this.tags, createIpamPoolRequest.tags);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(allocationDefaultCidrMask, allocationMaxCidrMask, allocationMinCidrMask, autoImport, description, ipVersion, ipamPoolName, ipamScopeId, poolRegionId, sourceIpamPoolId);
+    return Objects.hash(allocationDefaultCidrMask, allocationMaxCidrMask, allocationMinCidrMask, autoImport, description, ipVersion, ipamPoolName, ipamScopeId, poolRegionId, sourceIpamPoolId, tags);
   }
 
 
@@ -291,6 +325,7 @@ public class CreateIpamPoolRequest {
     sb.append("    ipamScopeId: ").append(toIndentedString(ipamScopeId)).append("\n");
     sb.append("    poolRegionId: ").append(toIndentedString(poolRegionId)).append("\n");
     sb.append("    sourceIpamPoolId: ").append(toIndentedString(sourceIpamPoolId)).append("\n");
+    sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     sb.append("}");
     return sb.toString();
   }
