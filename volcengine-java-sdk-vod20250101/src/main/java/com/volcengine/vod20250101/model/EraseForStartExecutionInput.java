@@ -22,6 +22,7 @@ import com.google.gson.stream.JsonWriter;
 import com.volcengine.vod20250101.model.AutoForStartExecutionInput;
 import com.volcengine.vod20250101.model.EraseOptionForStartExecutionInput;
 import com.volcengine.vod20250101.model.ManualForStartExecutionInput;
+import com.volcengine.vod20250101.model.VideoOptionForStartExecutionInput;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.IOException;
 import javax.validation.constraints.*;
@@ -47,6 +48,9 @@ public class EraseForStartExecutionInput {
 
   @SerializedName("NewVid")
   private Boolean newVid = null;
+
+  @SerializedName("VideoOption")
+  private VideoOptionForStartExecutionInput videoOption = null;
 
   @SerializedName("WithEraseInfo")
   private Boolean withEraseInfo = null;
@@ -144,6 +148,25 @@ public class EraseForStartExecutionInput {
     this.newVid = newVid;
   }
 
+  public EraseForStartExecutionInput videoOption(VideoOptionForStartExecutionInput videoOption) {
+    this.videoOption = videoOption;
+    return this;
+  }
+
+   /**
+   * Get videoOption
+   * @return videoOption
+  **/
+  @Valid
+  @Schema(description = "")
+  public VideoOptionForStartExecutionInput getVideoOption() {
+    return videoOption;
+  }
+
+  public void setVideoOption(VideoOptionForStartExecutionInput videoOption) {
+    this.videoOption = videoOption;
+  }
+
   public EraseForStartExecutionInput withEraseInfo(Boolean withEraseInfo) {
     this.withEraseInfo = withEraseInfo;
     return this;
@@ -177,12 +200,13 @@ public class EraseForStartExecutionInput {
         Objects.equals(this.manual, eraseForStartExecutionInput.manual) &&
         Objects.equals(this.mode, eraseForStartExecutionInput.mode) &&
         Objects.equals(this.newVid, eraseForStartExecutionInput.newVid) &&
+        Objects.equals(this.videoOption, eraseForStartExecutionInput.videoOption) &&
         Objects.equals(this.withEraseInfo, eraseForStartExecutionInput.withEraseInfo);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(auto, eraseOption, manual, mode, newVid, withEraseInfo);
+    return Objects.hash(auto, eraseOption, manual, mode, newVid, videoOption, withEraseInfo);
   }
 
 
@@ -196,6 +220,7 @@ public class EraseForStartExecutionInput {
     sb.append("    manual: ").append(toIndentedString(manual)).append("\n");
     sb.append("    mode: ").append(toIndentedString(mode)).append("\n");
     sb.append("    newVid: ").append(toIndentedString(newVid)).append("\n");
+    sb.append("    videoOption: ").append(toIndentedString(videoOption)).append("\n");
     sb.append("    withEraseInfo: ").append(toIndentedString(withEraseInfo)).append("\n");
     sb.append("}");
     return sb.toString();
