@@ -24,6 +24,7 @@ import com.volcengine.rdsmysqlv2.model.ChargeInfoForRestoreToNewInstanceInput;
 import com.volcengine.rdsmysqlv2.model.InstanceTagForRestoreToNewInstanceInput;
 import com.volcengine.rdsmysqlv2.model.NodeInfoForRestoreToNewInstanceInput;
 import com.volcengine.rdsmysqlv2.model.ProxyNodeCustomForRestoreToNewInstanceInput;
+import com.volcengine.rdsmysqlv2.model.TableMetaForRestoreToNewInstanceInput;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -96,6 +97,9 @@ public class RestoreToNewInstanceRequest {
 
   @SerializedName("SubnetId")
   private String subnetId = null;
+
+  @SerializedName("TableMeta")
+  private List<TableMetaForRestoreToNewInstanceInput> tableMeta = null;
 
   @SerializedName("VpcId")
   private String vpcId = null;
@@ -492,6 +496,33 @@ public class RestoreToNewInstanceRequest {
     this.subnetId = subnetId;
   }
 
+  public RestoreToNewInstanceRequest tableMeta(List<TableMetaForRestoreToNewInstanceInput> tableMeta) {
+    this.tableMeta = tableMeta;
+    return this;
+  }
+
+  public RestoreToNewInstanceRequest addTableMetaItem(TableMetaForRestoreToNewInstanceInput tableMetaItem) {
+    if (this.tableMeta == null) {
+      this.tableMeta = new ArrayList<TableMetaForRestoreToNewInstanceInput>();
+    }
+    this.tableMeta.add(tableMetaItem);
+    return this;
+  }
+
+   /**
+   * Get tableMeta
+   * @return tableMeta
+  **/
+  @Valid
+  @Schema(description = "")
+  public List<TableMetaForRestoreToNewInstanceInput> getTableMeta() {
+    return tableMeta;
+  }
+
+  public void setTableMeta(List<TableMetaForRestoreToNewInstanceInput> tableMeta) {
+    this.tableMeta = tableMeta;
+  }
+
   public RestoreToNewInstanceRequest vpcId(String vpcId) {
     this.vpcId = vpcId;
     return this;
@@ -541,12 +572,13 @@ public class RestoreToNewInstanceRequest {
         Objects.equals(this.storageSpace, restoreToNewInstanceRequest.storageSpace) &&
         Objects.equals(this.storageType, restoreToNewInstanceRequest.storageType) &&
         Objects.equals(this.subnetId, restoreToNewInstanceRequest.subnetId) &&
+        Objects.equals(this.tableMeta, restoreToNewInstanceRequest.tableMeta) &&
         Objects.equals(this.vpcId, restoreToNewInstanceRequest.vpcId);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(allowListIds, autoStorageScalingConfig, autoUpgradeMinorVersion, backupId, chargeInfo, dbParamGroupId, deletionProtection, enableExternalReplication, instanceName, instanceTags, nodeInfo, port, privateIpAddress, projectName, proxyNodeCustom, restoreTime, srcInstanceId, storageSpace, storageType, subnetId, vpcId);
+    return Objects.hash(allowListIds, autoStorageScalingConfig, autoUpgradeMinorVersion, backupId, chargeInfo, dbParamGroupId, deletionProtection, enableExternalReplication, instanceName, instanceTags, nodeInfo, port, privateIpAddress, projectName, proxyNodeCustom, restoreTime, srcInstanceId, storageSpace, storageType, subnetId, tableMeta, vpcId);
   }
 
 
@@ -575,6 +607,7 @@ public class RestoreToNewInstanceRequest {
     sb.append("    storageSpace: ").append(toIndentedString(storageSpace)).append("\n");
     sb.append("    storageType: ").append(toIndentedString(storageType)).append("\n");
     sb.append("    subnetId: ").append(toIndentedString(subnetId)).append("\n");
+    sb.append("    tableMeta: ").append(toIndentedString(tableMeta)).append("\n");
     sb.append("    vpcId: ").append(toIndentedString(vpcId)).append("\n");
     sb.append("}");
     return sb.toString();

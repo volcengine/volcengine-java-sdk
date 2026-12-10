@@ -19,6 +19,7 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import com.volcengine.rdsmysqlv2.model.AutoSpecScalingConfigForDescribeDBInstanceHAConfigOutput;
 import com.volcengine.rdsmysqlv2.model.AutoStorageScalingConfigForDescribeDBInstanceHAConfigOutput;
 import com.volcengine.rdsmysqlv2.model.NodeForDescribeDBInstanceHAConfigOutput;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -34,6 +35,9 @@ import javax.validation.Valid;
 
 
 public class DescribeDBInstanceHAConfigResponse extends com.volcengine.model.AbstractResponse {
+  @SerializedName("AutoSpecScalingConfig")
+  private AutoSpecScalingConfigForDescribeDBInstanceHAConfigOutput autoSpecScalingConfig = null;
+
   @SerializedName("AutoStorageScalingConfig")
   private AutoStorageScalingConfigForDescribeDBInstanceHAConfigOutput autoStorageScalingConfig = null;
 
@@ -42,6 +46,25 @@ public class DescribeDBInstanceHAConfigResponse extends com.volcengine.model.Abs
 
   @SerializedName("Nodes")
   private List<NodeForDescribeDBInstanceHAConfigOutput> nodes = null;
+
+  public DescribeDBInstanceHAConfigResponse autoSpecScalingConfig(AutoSpecScalingConfigForDescribeDBInstanceHAConfigOutput autoSpecScalingConfig) {
+    this.autoSpecScalingConfig = autoSpecScalingConfig;
+    return this;
+  }
+
+   /**
+   * Get autoSpecScalingConfig
+   * @return autoSpecScalingConfig
+  **/
+  @Valid
+  @Schema(description = "")
+  public AutoSpecScalingConfigForDescribeDBInstanceHAConfigOutput getAutoSpecScalingConfig() {
+    return autoSpecScalingConfig;
+  }
+
+  public void setAutoSpecScalingConfig(AutoSpecScalingConfigForDescribeDBInstanceHAConfigOutput autoSpecScalingConfig) {
+    this.autoSpecScalingConfig = autoSpecScalingConfig;
+  }
 
   public DescribeDBInstanceHAConfigResponse autoStorageScalingConfig(AutoStorageScalingConfigForDescribeDBInstanceHAConfigOutput autoStorageScalingConfig) {
     this.autoStorageScalingConfig = autoStorageScalingConfig;
@@ -117,14 +140,15 @@ public class DescribeDBInstanceHAConfigResponse extends com.volcengine.model.Abs
       return false;
     }
     DescribeDBInstanceHAConfigResponse describeDBInstanceHAConfigResponse = (DescribeDBInstanceHAConfigResponse) o;
-    return Objects.equals(this.autoStorageScalingConfig, describeDBInstanceHAConfigResponse.autoStorageScalingConfig) &&
+    return Objects.equals(this.autoSpecScalingConfig, describeDBInstanceHAConfigResponse.autoSpecScalingConfig) &&
+        Objects.equals(this.autoStorageScalingConfig, describeDBInstanceHAConfigResponse.autoStorageScalingConfig) &&
         Objects.equals(this.dataSyncMode, describeDBInstanceHAConfigResponse.dataSyncMode) &&
         Objects.equals(this.nodes, describeDBInstanceHAConfigResponse.nodes);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(autoStorageScalingConfig, dataSyncMode, nodes);
+    return Objects.hash(autoSpecScalingConfig, autoStorageScalingConfig, dataSyncMode, nodes);
   }
 
 
@@ -133,6 +157,7 @@ public class DescribeDBInstanceHAConfigResponse extends com.volcengine.model.Abs
     StringBuilder sb = new StringBuilder();
     sb.append("class DescribeDBInstanceHAConfigResponse {\n");
     
+    sb.append("    autoSpecScalingConfig: ").append(toIndentedString(autoSpecScalingConfig)).append("\n");
     sb.append("    autoStorageScalingConfig: ").append(toIndentedString(autoStorageScalingConfig)).append("\n");
     sb.append("    dataSyncMode: ").append(toIndentedString(dataSyncMode)).append("\n");
     sb.append("    nodes: ").append(toIndentedString(nodes)).append("\n");

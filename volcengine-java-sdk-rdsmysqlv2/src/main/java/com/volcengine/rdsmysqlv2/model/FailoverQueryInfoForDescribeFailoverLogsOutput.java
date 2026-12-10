@@ -36,6 +36,15 @@ public class FailoverQueryInfoForDescribeFailoverLogsOutput {
   @SerializedName("Details")
   private String details = null;
 
+  @SerializedName("EventId")
+  private String eventId = null;
+
+  @SerializedName("EventName")
+  private String eventName = null;
+
+  @SerializedName("HAChangeSource")
+  private String haChangeSource = null;
+
   @SerializedName("HAChangeType")
   private String haChangeType = null;
 
@@ -82,6 +91,60 @@ public class FailoverQueryInfoForDescribeFailoverLogsOutput {
 
   public void setDetails(String details) {
     this.details = details;
+  }
+
+  public FailoverQueryInfoForDescribeFailoverLogsOutput eventId(String eventId) {
+    this.eventId = eventId;
+    return this;
+  }
+
+   /**
+   * Get eventId
+   * @return eventId
+  **/
+  @Schema(description = "")
+  public String getEventId() {
+    return eventId;
+  }
+
+  public void setEventId(String eventId) {
+    this.eventId = eventId;
+  }
+
+  public FailoverQueryInfoForDescribeFailoverLogsOutput eventName(String eventName) {
+    this.eventName = eventName;
+    return this;
+  }
+
+   /**
+   * Get eventName
+   * @return eventName
+  **/
+  @Schema(description = "")
+  public String getEventName() {
+    return eventName;
+  }
+
+  public void setEventName(String eventName) {
+    this.eventName = eventName;
+  }
+
+  public FailoverQueryInfoForDescribeFailoverLogsOutput haChangeSource(String haChangeSource) {
+    this.haChangeSource = haChangeSource;
+    return this;
+  }
+
+   /**
+   * Get haChangeSource
+   * @return haChangeSource
+  **/
+  @Schema(description = "")
+  public String getHaChangeSource() {
+    return haChangeSource;
+  }
+
+  public void setHaChangeSource(String haChangeSource) {
+    this.haChangeSource = haChangeSource;
   }
 
   public FailoverQueryInfoForDescribeFailoverLogsOutput haChangeType(String haChangeType) {
@@ -168,6 +231,9 @@ public class FailoverQueryInfoForDescribeFailoverLogsOutput {
     FailoverQueryInfoForDescribeFailoverLogsOutput failoverQueryInfoForDescribeFailoverLogsOutput = (FailoverQueryInfoForDescribeFailoverLogsOutput) o;
     return Objects.equals(this.changeTime, failoverQueryInfoForDescribeFailoverLogsOutput.changeTime) &&
         Objects.equals(this.details, failoverQueryInfoForDescribeFailoverLogsOutput.details) &&
+        Objects.equals(this.eventId, failoverQueryInfoForDescribeFailoverLogsOutput.eventId) &&
+        Objects.equals(this.eventName, failoverQueryInfoForDescribeFailoverLogsOutput.eventName) &&
+        Objects.equals(this.haChangeSource, failoverQueryInfoForDescribeFailoverLogsOutput.haChangeSource) &&
         Objects.equals(this.haChangeType, failoverQueryInfoForDescribeFailoverLogsOutput.haChangeType) &&
         Objects.equals(this.newMaster, failoverQueryInfoForDescribeFailoverLogsOutput.newMaster) &&
         Objects.equals(this.oldMaster, failoverQueryInfoForDescribeFailoverLogsOutput.oldMaster) &&
@@ -176,7 +242,7 @@ public class FailoverQueryInfoForDescribeFailoverLogsOutput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(changeTime, details, haChangeType, newMaster, oldMaster, reason);
+    return Objects.hash(changeTime, details, eventId, eventName, haChangeSource, haChangeType, newMaster, oldMaster, reason);
   }
 
 
@@ -187,6 +253,9 @@ public class FailoverQueryInfoForDescribeFailoverLogsOutput {
     
     sb.append("    changeTime: ").append(toIndentedString(changeTime)).append("\n");
     sb.append("    details: ").append(toIndentedString(details)).append("\n");
+    sb.append("    eventId: ").append(toIndentedString(eventId)).append("\n");
+    sb.append("    eventName: ").append(toIndentedString(eventName)).append("\n");
+    sb.append("    haChangeSource: ").append(toIndentedString(haChangeSource)).append("\n");
     sb.append("    haChangeType: ").append(toIndentedString(haChangeType)).append("\n");
     sb.append("    newMaster: ").append(toIndentedString(newMaster)).append("\n");
     sb.append("    oldMaster: ").append(toIndentedString(oldMaster)).append("\n");

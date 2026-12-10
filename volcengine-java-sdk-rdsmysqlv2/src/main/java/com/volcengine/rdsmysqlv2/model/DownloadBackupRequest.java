@@ -33,8 +33,20 @@ public class DownloadBackupRequest {
   @SerializedName("BackupId")
   private String backupId = null;
 
+  @SerializedName("ExportFormat")
+  private String exportFormat = null;
+
+  @SerializedName("ExportTime")
+  private String exportTime = null;
+
   @SerializedName("InstanceId")
   private String instanceId = null;
+
+  @SerializedName("TosBucket")
+  private String tosBucket = null;
+
+  @SerializedName("TosPrefix")
+  private String tosPrefix = null;
 
   public DownloadBackupRequest backupId(String backupId) {
     this.backupId = backupId;
@@ -53,6 +65,42 @@ public class DownloadBackupRequest {
 
   public void setBackupId(String backupId) {
     this.backupId = backupId;
+  }
+
+  public DownloadBackupRequest exportFormat(String exportFormat) {
+    this.exportFormat = exportFormat;
+    return this;
+  }
+
+   /**
+   * Get exportFormat
+   * @return exportFormat
+  **/
+  @Schema(description = "")
+  public String getExportFormat() {
+    return exportFormat;
+  }
+
+  public void setExportFormat(String exportFormat) {
+    this.exportFormat = exportFormat;
+  }
+
+  public DownloadBackupRequest exportTime(String exportTime) {
+    this.exportTime = exportTime;
+    return this;
+  }
+
+   /**
+   * Get exportTime
+   * @return exportTime
+  **/
+  @Schema(description = "")
+  public String getExportTime() {
+    return exportTime;
+  }
+
+  public void setExportTime(String exportTime) {
+    this.exportTime = exportTime;
   }
 
   public DownloadBackupRequest instanceId(String instanceId) {
@@ -74,6 +122,42 @@ public class DownloadBackupRequest {
     this.instanceId = instanceId;
   }
 
+  public DownloadBackupRequest tosBucket(String tosBucket) {
+    this.tosBucket = tosBucket;
+    return this;
+  }
+
+   /**
+   * Get tosBucket
+   * @return tosBucket
+  **/
+  @Schema(description = "")
+  public String getTosBucket() {
+    return tosBucket;
+  }
+
+  public void setTosBucket(String tosBucket) {
+    this.tosBucket = tosBucket;
+  }
+
+  public DownloadBackupRequest tosPrefix(String tosPrefix) {
+    this.tosPrefix = tosPrefix;
+    return this;
+  }
+
+   /**
+   * Get tosPrefix
+   * @return tosPrefix
+  **/
+  @Schema(description = "")
+  public String getTosPrefix() {
+    return tosPrefix;
+  }
+
+  public void setTosPrefix(String tosPrefix) {
+    this.tosPrefix = tosPrefix;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -85,12 +169,16 @@ public class DownloadBackupRequest {
     }
     DownloadBackupRequest downloadBackupRequest = (DownloadBackupRequest) o;
     return Objects.equals(this.backupId, downloadBackupRequest.backupId) &&
-        Objects.equals(this.instanceId, downloadBackupRequest.instanceId);
+        Objects.equals(this.exportFormat, downloadBackupRequest.exportFormat) &&
+        Objects.equals(this.exportTime, downloadBackupRequest.exportTime) &&
+        Objects.equals(this.instanceId, downloadBackupRequest.instanceId) &&
+        Objects.equals(this.tosBucket, downloadBackupRequest.tosBucket) &&
+        Objects.equals(this.tosPrefix, downloadBackupRequest.tosPrefix);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(backupId, instanceId);
+    return Objects.hash(backupId, exportFormat, exportTime, instanceId, tosBucket, tosPrefix);
   }
 
 
@@ -100,7 +188,11 @@ public class DownloadBackupRequest {
     sb.append("class DownloadBackupRequest {\n");
     
     sb.append("    backupId: ").append(toIndentedString(backupId)).append("\n");
+    sb.append("    exportFormat: ").append(toIndentedString(exportFormat)).append("\n");
+    sb.append("    exportTime: ").append(toIndentedString(exportTime)).append("\n");
     sb.append("    instanceId: ").append(toIndentedString(instanceId)).append("\n");
+    sb.append("    tosBucket: ").append(toIndentedString(tosBucket)).append("\n");
+    sb.append("    tosPrefix: ").append(toIndentedString(tosPrefix)).append("\n");
     sb.append("}");
     return sb.toString();
   }
