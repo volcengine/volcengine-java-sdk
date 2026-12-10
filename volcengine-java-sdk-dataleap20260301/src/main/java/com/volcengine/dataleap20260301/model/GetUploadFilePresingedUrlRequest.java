@@ -51,7 +51,7 @@ public class GetUploadFilePresingedUrlRequest {
    * @return contentLength
   **/
   @NotNull
- @Min(0) @Max(5368709120)  @Schema(required = true, description = "")
+ @Min(0) @Max(5368709120L)  @Schema(required = true, description = "")
   public Long getContentLength() {
     return contentLength;
   }

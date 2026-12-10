@@ -153,7 +153,7 @@ public class ListPublishingChannelsRequest {
    * maximum: 92233720368547760
    * @return maxPoints
   **/
- @Min(0) @Max(92233720368547760)  @Schema(description = "")
+ @Min(0) @Max(9223372036854775807L)  @Schema(description = "")
   public Long getMaxPoints() {
     return maxPoints;
   }
@@ -229,7 +229,7 @@ public class ListPublishingChannelsRequest {
    * maximum: 92233720368547760
    * @return minPoints
   **/
- @Min(0) @Max(92233720368547760)  @Schema(description = "")
+ @Min(0) @Max(9223372036854775807L)  @Schema(description = "")
   public Long getMinPoints() {
     return minPoints;
   }
