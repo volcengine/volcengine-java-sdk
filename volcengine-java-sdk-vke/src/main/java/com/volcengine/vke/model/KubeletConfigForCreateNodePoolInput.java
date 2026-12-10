@@ -94,11 +94,17 @@ public class KubeletConfigForCreateNodePoolInput {
   @SerializedName("FeatureGates")
   private FeatureGatesForCreateNodePoolInput featureGates = null;
 
-  @SerializedName("ImageGCHighThresholdPercent")
-  private Integer imageGCHighThresholdPercent = null;
+  @SerializedName("ImageGcHighThresholdPercent")
+  private Integer imageGcHighThresholdPercent = null;
 
-  @SerializedName("ImageGCLowThresholdPercent")
-  private Integer imageGCLowThresholdPercent = null;
+  @SerializedName("ImageGcLowThresholdPercent")
+  private Integer imageGcLowThresholdPercent = null;
+
+  @SerializedName("ImageMaximumGcAge")
+  private String imageMaximumGcAge = null;
+
+  @SerializedName("ImageMinimumGcAge")
+  private String imageMinimumGcAge = null;
 
   @SerializedName("KubeApiBurst")
   private Integer kubeApiBurst = null;
@@ -111,6 +117,9 @@ public class KubeletConfigForCreateNodePoolInput {
 
   @SerializedName("MaxPods")
   private Integer maxPods = null;
+
+  @SerializedName("PodPidsLimit")
+  private Integer podPidsLimit = null;
 
   @SerializedName("RegistryBurst")
   private Integer registryBurst = null;
@@ -320,40 +329,76 @@ public class KubeletConfigForCreateNodePoolInput {
     this.featureGates = featureGates;
   }
 
-  public KubeletConfigForCreateNodePoolInput imageGCHighThresholdPercent(Integer imageGCHighThresholdPercent) {
-    this.imageGCHighThresholdPercent = imageGCHighThresholdPercent;
+  public KubeletConfigForCreateNodePoolInput imageGcHighThresholdPercent(Integer imageGcHighThresholdPercent) {
+    this.imageGcHighThresholdPercent = imageGcHighThresholdPercent;
     return this;
   }
 
    /**
-   * Get imageGCHighThresholdPercent
-   * @return imageGCHighThresholdPercent
+   * Get imageGcHighThresholdPercent
+   * @return imageGcHighThresholdPercent
   **/
   @Schema(description = "")
-  public Integer getImageGCHighThresholdPercent() {
-    return imageGCHighThresholdPercent;
+  public Integer getImageGcHighThresholdPercent() {
+    return imageGcHighThresholdPercent;
   }
 
-  public void setImageGCHighThresholdPercent(Integer imageGCHighThresholdPercent) {
-    this.imageGCHighThresholdPercent = imageGCHighThresholdPercent;
+  public void setImageGcHighThresholdPercent(Integer imageGcHighThresholdPercent) {
+    this.imageGcHighThresholdPercent = imageGcHighThresholdPercent;
   }
 
-  public KubeletConfigForCreateNodePoolInput imageGCLowThresholdPercent(Integer imageGCLowThresholdPercent) {
-    this.imageGCLowThresholdPercent = imageGCLowThresholdPercent;
+  public KubeletConfigForCreateNodePoolInput imageGcLowThresholdPercent(Integer imageGcLowThresholdPercent) {
+    this.imageGcLowThresholdPercent = imageGcLowThresholdPercent;
     return this;
   }
 
    /**
-   * Get imageGCLowThresholdPercent
-   * @return imageGCLowThresholdPercent
+   * Get imageGcLowThresholdPercent
+   * @return imageGcLowThresholdPercent
   **/
   @Schema(description = "")
-  public Integer getImageGCLowThresholdPercent() {
-    return imageGCLowThresholdPercent;
+  public Integer getImageGcLowThresholdPercent() {
+    return imageGcLowThresholdPercent;
   }
 
-  public void setImageGCLowThresholdPercent(Integer imageGCLowThresholdPercent) {
-    this.imageGCLowThresholdPercent = imageGCLowThresholdPercent;
+  public void setImageGcLowThresholdPercent(Integer imageGcLowThresholdPercent) {
+    this.imageGcLowThresholdPercent = imageGcLowThresholdPercent;
+  }
+
+  public KubeletConfigForCreateNodePoolInput imageMaximumGcAge(String imageMaximumGcAge) {
+    this.imageMaximumGcAge = imageMaximumGcAge;
+    return this;
+  }
+
+   /**
+   * Get imageMaximumGcAge
+   * @return imageMaximumGcAge
+  **/
+  @Schema(description = "")
+  public String getImageMaximumGcAge() {
+    return imageMaximumGcAge;
+  }
+
+  public void setImageMaximumGcAge(String imageMaximumGcAge) {
+    this.imageMaximumGcAge = imageMaximumGcAge;
+  }
+
+  public KubeletConfigForCreateNodePoolInput imageMinimumGcAge(String imageMinimumGcAge) {
+    this.imageMinimumGcAge = imageMinimumGcAge;
+    return this;
+  }
+
+   /**
+   * Get imageMinimumGcAge
+   * @return imageMinimumGcAge
+  **/
+  @Schema(description = "")
+  public String getImageMinimumGcAge() {
+    return imageMinimumGcAge;
+  }
+
+  public void setImageMinimumGcAge(String imageMinimumGcAge) {
+    this.imageMinimumGcAge = imageMinimumGcAge;
   }
 
   public KubeletConfigForCreateNodePoolInput kubeApiBurst(Integer kubeApiBurst) {
@@ -435,6 +480,24 @@ public class KubeletConfigForCreateNodePoolInput {
 
   public void setMaxPods(Integer maxPods) {
     this.maxPods = maxPods;
+  }
+
+  public KubeletConfigForCreateNodePoolInput podPidsLimit(Integer podPidsLimit) {
+    this.podPidsLimit = podPidsLimit;
+    return this;
+  }
+
+   /**
+   * Get podPidsLimit
+   * @return podPidsLimit
+  **/
+  @Schema(description = "")
+  public Integer getPodPidsLimit() {
+    return podPidsLimit;
+  }
+
+  public void setPodPidsLimit(Integer podPidsLimit) {
+    this.podPidsLimit = podPidsLimit;
   }
 
   public KubeletConfigForCreateNodePoolInput registryBurst(Integer registryBurst) {
@@ -569,12 +632,15 @@ public class KubeletConfigForCreateNodePoolInput {
         Objects.equals(this.evictionHard, kubeletConfigForCreateNodePoolInput.evictionHard) &&
         Objects.equals(this.failSwapOn, kubeletConfigForCreateNodePoolInput.failSwapOn) &&
         Objects.equals(this.featureGates, kubeletConfigForCreateNodePoolInput.featureGates) &&
-        Objects.equals(this.imageGCHighThresholdPercent, kubeletConfigForCreateNodePoolInput.imageGCHighThresholdPercent) &&
-        Objects.equals(this.imageGCLowThresholdPercent, kubeletConfigForCreateNodePoolInput.imageGCLowThresholdPercent) &&
+        Objects.equals(this.imageGcHighThresholdPercent, kubeletConfigForCreateNodePoolInput.imageGcHighThresholdPercent) &&
+        Objects.equals(this.imageGcLowThresholdPercent, kubeletConfigForCreateNodePoolInput.imageGcLowThresholdPercent) &&
+        Objects.equals(this.imageMaximumGcAge, kubeletConfigForCreateNodePoolInput.imageMaximumGcAge) &&
+        Objects.equals(this.imageMinimumGcAge, kubeletConfigForCreateNodePoolInput.imageMinimumGcAge) &&
         Objects.equals(this.kubeApiBurst, kubeletConfigForCreateNodePoolInput.kubeApiBurst) &&
         Objects.equals(this.kubeApiQps, kubeletConfigForCreateNodePoolInput.kubeApiQps) &&
         Objects.equals(this.kubeReserved, kubeletConfigForCreateNodePoolInput.kubeReserved) &&
         Objects.equals(this.maxPods, kubeletConfigForCreateNodePoolInput.maxPods) &&
+        Objects.equals(this.podPidsLimit, kubeletConfigForCreateNodePoolInput.podPidsLimit) &&
         Objects.equals(this.registryBurst, kubeletConfigForCreateNodePoolInput.registryBurst) &&
         Objects.equals(this.registryPullQps, kubeletConfigForCreateNodePoolInput.registryPullQps) &&
         Objects.equals(this.serializeImagePulls, kubeletConfigForCreateNodePoolInput.serializeImagePulls) &&
@@ -585,7 +651,7 @@ public class KubeletConfigForCreateNodePoolInput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(cpuCfsQuota, cpuManagerPolicy, evictionHard, failSwapOn, featureGates, imageGCHighThresholdPercent, imageGCLowThresholdPercent, kubeApiBurst, kubeApiQps, kubeReserved, maxPods, registryBurst, registryPullQps, serializeImagePulls, systemReserved, topologyManagerPolicy, topologyManagerScope);
+    return Objects.hash(cpuCfsQuota, cpuManagerPolicy, evictionHard, failSwapOn, featureGates, imageGcHighThresholdPercent, imageGcLowThresholdPercent, imageMaximumGcAge, imageMinimumGcAge, kubeApiBurst, kubeApiQps, kubeReserved, maxPods, podPidsLimit, registryBurst, registryPullQps, serializeImagePulls, systemReserved, topologyManagerPolicy, topologyManagerScope);
   }
 
 
@@ -599,12 +665,15 @@ public class KubeletConfigForCreateNodePoolInput {
     sb.append("    evictionHard: ").append(toIndentedString(evictionHard)).append("\n");
     sb.append("    failSwapOn: ").append(toIndentedString(failSwapOn)).append("\n");
     sb.append("    featureGates: ").append(toIndentedString(featureGates)).append("\n");
-    sb.append("    imageGCHighThresholdPercent: ").append(toIndentedString(imageGCHighThresholdPercent)).append("\n");
-    sb.append("    imageGCLowThresholdPercent: ").append(toIndentedString(imageGCLowThresholdPercent)).append("\n");
+    sb.append("    imageGcHighThresholdPercent: ").append(toIndentedString(imageGcHighThresholdPercent)).append("\n");
+    sb.append("    imageGcLowThresholdPercent: ").append(toIndentedString(imageGcLowThresholdPercent)).append("\n");
+    sb.append("    imageMaximumGcAge: ").append(toIndentedString(imageMaximumGcAge)).append("\n");
+    sb.append("    imageMinimumGcAge: ").append(toIndentedString(imageMinimumGcAge)).append("\n");
     sb.append("    kubeApiBurst: ").append(toIndentedString(kubeApiBurst)).append("\n");
     sb.append("    kubeApiQps: ").append(toIndentedString(kubeApiQps)).append("\n");
     sb.append("    kubeReserved: ").append(toIndentedString(kubeReserved)).append("\n");
     sb.append("    maxPods: ").append(toIndentedString(maxPods)).append("\n");
+    sb.append("    podPidsLimit: ").append(toIndentedString(podPidsLimit)).append("\n");
     sb.append("    registryBurst: ").append(toIndentedString(registryBurst)).append("\n");
     sb.append("    registryPullQps: ").append(toIndentedString(registryPullQps)).append("\n");
     sb.append("    serializeImagePulls: ").append(toIndentedString(serializeImagePulls)).append("\n");
