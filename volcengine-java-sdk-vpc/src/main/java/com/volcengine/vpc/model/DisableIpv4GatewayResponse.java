@@ -30,8 +30,29 @@ import javax.validation.Valid;
 
 
 public class DisableIpv4GatewayResponse extends com.volcengine.model.AbstractResponse {
+  @SerializedName("AsyncTaskId")
+  private String asyncTaskId = null;
+
   @SerializedName("RequestId")
   private String requestId = null;
+
+  public DisableIpv4GatewayResponse asyncTaskId(String asyncTaskId) {
+    this.asyncTaskId = asyncTaskId;
+    return this;
+  }
+
+   /**
+   * Get asyncTaskId
+   * @return asyncTaskId
+  **/
+  @Schema(description = "")
+  public String getAsyncTaskId() {
+    return asyncTaskId;
+  }
+
+  public void setAsyncTaskId(String asyncTaskId) {
+    this.asyncTaskId = asyncTaskId;
+  }
 
   public DisableIpv4GatewayResponse requestId(String requestId) {
     this.requestId = requestId;
@@ -61,12 +82,13 @@ public class DisableIpv4GatewayResponse extends com.volcengine.model.AbstractRes
       return false;
     }
     DisableIpv4GatewayResponse disableIpv4GatewayResponse = (DisableIpv4GatewayResponse) o;
-    return Objects.equals(this.requestId, disableIpv4GatewayResponse.requestId);
+    return Objects.equals(this.asyncTaskId, disableIpv4GatewayResponse.asyncTaskId) &&
+        Objects.equals(this.requestId, disableIpv4GatewayResponse.requestId);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(requestId);
+    return Objects.hash(asyncTaskId, requestId);
   }
 
 
@@ -75,6 +97,7 @@ public class DisableIpv4GatewayResponse extends com.volcengine.model.AbstractRes
     StringBuilder sb = new StringBuilder();
     sb.append("class DisableIpv4GatewayResponse {\n");
     
+    sb.append("    asyncTaskId: ").append(toIndentedString(asyncTaskId)).append("\n");
     sb.append("    requestId: ").append(toIndentedString(requestId)).append("\n");
     sb.append("}");
     return sb.toString();

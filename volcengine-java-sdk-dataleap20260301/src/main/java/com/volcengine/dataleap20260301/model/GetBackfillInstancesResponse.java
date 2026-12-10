@@ -19,9 +19,11 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
-import com.volcengine.dataleap20260301.model.ResultForGetBackfillInstancesOutput;
+import com.volcengine.dataleap20260301.model.ListForGetBackfillInstancesOutput;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
@@ -31,26 +33,97 @@ import javax.validation.Valid;
 
 
 public class GetBackfillInstancesResponse extends com.volcengine.model.AbstractResponse {
-  @SerializedName("Result")
-  private ResultForGetBackfillInstancesOutput result = null;
+  @SerializedName("List")
+  private List<ListForGetBackfillInstancesOutput> list = null;
 
-  public GetBackfillInstancesResponse result(ResultForGetBackfillInstancesOutput result) {
-    this.result = result;
+  @SerializedName("PageNum")
+  private Integer pageNum = null;
+
+  @SerializedName("PageSize")
+  private Integer pageSize = null;
+
+  @SerializedName("Total")
+  private Long total = null;
+
+  public GetBackfillInstancesResponse list(List<ListForGetBackfillInstancesOutput> list) {
+    this.list = list;
+    return this;
+  }
+
+  public GetBackfillInstancesResponse addListItem(ListForGetBackfillInstancesOutput listItem) {
+    if (this.list == null) {
+      this.list = new ArrayList<ListForGetBackfillInstancesOutput>();
+    }
+    this.list.add(listItem);
     return this;
   }
 
    /**
-   * Get result
-   * @return result
+   * Get list
+   * @return list
   **/
   @Valid
   @Schema(description = "")
-  public ResultForGetBackfillInstancesOutput getResult() {
-    return result;
+  public List<ListForGetBackfillInstancesOutput> getList() {
+    return list;
   }
 
-  public void setResult(ResultForGetBackfillInstancesOutput result) {
-    this.result = result;
+  public void setList(List<ListForGetBackfillInstancesOutput> list) {
+    this.list = list;
+  }
+
+  public GetBackfillInstancesResponse pageNum(Integer pageNum) {
+    this.pageNum = pageNum;
+    return this;
+  }
+
+   /**
+   * Get pageNum
+   * @return pageNum
+  **/
+  @Schema(description = "")
+  public Integer getPageNum() {
+    return pageNum;
+  }
+
+  public void setPageNum(Integer pageNum) {
+    this.pageNum = pageNum;
+  }
+
+  public GetBackfillInstancesResponse pageSize(Integer pageSize) {
+    this.pageSize = pageSize;
+    return this;
+  }
+
+   /**
+   * Get pageSize
+   * @return pageSize
+  **/
+  @Schema(description = "")
+  public Integer getPageSize() {
+    return pageSize;
+  }
+
+  public void setPageSize(Integer pageSize) {
+    this.pageSize = pageSize;
+  }
+
+  public GetBackfillInstancesResponse total(Long total) {
+    this.total = total;
+    return this;
+  }
+
+   /**
+   * Get total
+   * @return total
+  **/
+  @Schema(description = "")
+  public Long getTotal() {
+    return total;
+  }
+
+  public void setTotal(Long total) {
+    this.total = total;
   }
 
 
@@ -63,12 +136,15 @@ public class GetBackfillInstancesResponse extends com.volcengine.model.AbstractR
       return false;
     }
     GetBackfillInstancesResponse getBackfillInstancesResponse = (GetBackfillInstancesResponse) o;
-    return Objects.equals(this.result, getBackfillInstancesResponse.result);
+    return Objects.equals(this.list, getBackfillInstancesResponse.list) &&
+        Objects.equals(this.pageNum, getBackfillInstancesResponse.pageNum) &&
+        Objects.equals(this.pageSize, getBackfillInstancesResponse.pageSize) &&
+        Objects.equals(this.total, getBackfillInstancesResponse.total);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(result);
+    return Objects.hash(list, pageNum, pageSize, total);
   }
 
 
@@ -77,7 +153,10 @@ public class GetBackfillInstancesResponse extends com.volcengine.model.AbstractR
     StringBuilder sb = new StringBuilder();
     sb.append("class GetBackfillInstancesResponse {\n");
     
-    sb.append("    result: ").append(toIndentedString(result)).append("\n");
+    sb.append("    list: ").append(toIndentedString(list)).append("\n");
+    sb.append("    pageNum: ").append(toIndentedString(pageNum)).append("\n");
+    sb.append("    pageSize: ").append(toIndentedString(pageSize)).append("\n");
+    sb.append("    total: ").append(toIndentedString(total)).append("\n");
     sb.append("}");
     return sb.toString();
   }

@@ -32,11 +32,95 @@ import javax.validation.Valid;
 
 
 public class EnableNatProxyRequest {
+  @SerializedName("DefaultEgressEipIds")
+  private String defaultEgressEipIds = null;
+
+  @SerializedName("DefaultProxyRuleAction")
+  private String defaultProxyRuleAction = null;
+
+  @SerializedName("DefaultProxyRuleEgressType")
+  private String defaultProxyRuleEgressType = null;
+
+  @SerializedName("DefaultProxyRuleEipIds")
+  private String defaultProxyRuleEipIds = null;
+
   @SerializedName("ListeningPorts")
   private List<Integer> listeningPorts = null;
 
   @SerializedName("NatGatewayId")
   private String natGatewayId = null;
+
+  public EnableNatProxyRequest defaultEgressEipIds(String defaultEgressEipIds) {
+    this.defaultEgressEipIds = defaultEgressEipIds;
+    return this;
+  }
+
+   /**
+   * Get defaultEgressEipIds
+   * @return defaultEgressEipIds
+  **/
+  @Schema(description = "")
+  public String getDefaultEgressEipIds() {
+    return defaultEgressEipIds;
+  }
+
+  public void setDefaultEgressEipIds(String defaultEgressEipIds) {
+    this.defaultEgressEipIds = defaultEgressEipIds;
+  }
+
+  public EnableNatProxyRequest defaultProxyRuleAction(String defaultProxyRuleAction) {
+    this.defaultProxyRuleAction = defaultProxyRuleAction;
+    return this;
+  }
+
+   /**
+   * Get defaultProxyRuleAction
+   * @return defaultProxyRuleAction
+  **/
+  @Schema(description = "")
+  public String getDefaultProxyRuleAction() {
+    return defaultProxyRuleAction;
+  }
+
+  public void setDefaultProxyRuleAction(String defaultProxyRuleAction) {
+    this.defaultProxyRuleAction = defaultProxyRuleAction;
+  }
+
+  public EnableNatProxyRequest defaultProxyRuleEgressType(String defaultProxyRuleEgressType) {
+    this.defaultProxyRuleEgressType = defaultProxyRuleEgressType;
+    return this;
+  }
+
+   /**
+   * Get defaultProxyRuleEgressType
+   * @return defaultProxyRuleEgressType
+  **/
+  @Schema(description = "")
+  public String getDefaultProxyRuleEgressType() {
+    return defaultProxyRuleEgressType;
+  }
+
+  public void setDefaultProxyRuleEgressType(String defaultProxyRuleEgressType) {
+    this.defaultProxyRuleEgressType = defaultProxyRuleEgressType;
+  }
+
+  public EnableNatProxyRequest defaultProxyRuleEipIds(String defaultProxyRuleEipIds) {
+    this.defaultProxyRuleEipIds = defaultProxyRuleEipIds;
+    return this;
+  }
+
+   /**
+   * Get defaultProxyRuleEipIds
+   * @return defaultProxyRuleEipIds
+  **/
+  @Schema(description = "")
+  public String getDefaultProxyRuleEipIds() {
+    return defaultProxyRuleEipIds;
+  }
+
+  public void setDefaultProxyRuleEipIds(String defaultProxyRuleEipIds) {
+    this.defaultProxyRuleEipIds = defaultProxyRuleEipIds;
+  }
 
   public EnableNatProxyRequest listeningPorts(List<Integer> listeningPorts) {
     this.listeningPorts = listeningPorts;
@@ -93,13 +177,17 @@ public class EnableNatProxyRequest {
       return false;
     }
     EnableNatProxyRequest enableNatProxyRequest = (EnableNatProxyRequest) o;
-    return Objects.equals(this.listeningPorts, enableNatProxyRequest.listeningPorts) &&
+    return Objects.equals(this.defaultEgressEipIds, enableNatProxyRequest.defaultEgressEipIds) &&
+        Objects.equals(this.defaultProxyRuleAction, enableNatProxyRequest.defaultProxyRuleAction) &&
+        Objects.equals(this.defaultProxyRuleEgressType, enableNatProxyRequest.defaultProxyRuleEgressType) &&
+        Objects.equals(this.defaultProxyRuleEipIds, enableNatProxyRequest.defaultProxyRuleEipIds) &&
+        Objects.equals(this.listeningPorts, enableNatProxyRequest.listeningPorts) &&
         Objects.equals(this.natGatewayId, enableNatProxyRequest.natGatewayId);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(listeningPorts, natGatewayId);
+    return Objects.hash(defaultEgressEipIds, defaultProxyRuleAction, defaultProxyRuleEgressType, defaultProxyRuleEipIds, listeningPorts, natGatewayId);
   }
 
 
@@ -108,6 +196,10 @@ public class EnableNatProxyRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class EnableNatProxyRequest {\n");
     
+    sb.append("    defaultEgressEipIds: ").append(toIndentedString(defaultEgressEipIds)).append("\n");
+    sb.append("    defaultProxyRuleAction: ").append(toIndentedString(defaultProxyRuleAction)).append("\n");
+    sb.append("    defaultProxyRuleEgressType: ").append(toIndentedString(defaultProxyRuleEgressType)).append("\n");
+    sb.append("    defaultProxyRuleEipIds: ").append(toIndentedString(defaultProxyRuleEipIds)).append("\n");
     sb.append("    listeningPorts: ").append(toIndentedString(listeningPorts)).append("\n");
     sb.append("    natGatewayId: ").append(toIndentedString(natGatewayId)).append("\n");
     sb.append("}");

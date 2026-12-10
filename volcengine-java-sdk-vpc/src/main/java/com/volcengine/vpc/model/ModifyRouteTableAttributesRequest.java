@@ -33,6 +33,9 @@ public class ModifyRouteTableAttributesRequest {
   @SerializedName("Description")
   private String description = null;
 
+  @SerializedName("EnablePropagation")
+  private Boolean enablePropagation = null;
+
   @SerializedName("RouteTableId")
   private String routeTableId = null;
 
@@ -55,6 +58,24 @@ public class ModifyRouteTableAttributesRequest {
 
   public void setDescription(String description) {
     this.description = description;
+  }
+
+  public ModifyRouteTableAttributesRequest enablePropagation(Boolean enablePropagation) {
+    this.enablePropagation = enablePropagation;
+    return this;
+  }
+
+   /**
+   * Get enablePropagation
+   * @return enablePropagation
+  **/
+  @Schema(description = "")
+  public Boolean isEnablePropagation() {
+    return enablePropagation;
+  }
+
+  public void setEnablePropagation(Boolean enablePropagation) {
+    this.enablePropagation = enablePropagation;
   }
 
   public ModifyRouteTableAttributesRequest routeTableId(String routeTableId) {
@@ -105,13 +126,14 @@ public class ModifyRouteTableAttributesRequest {
     }
     ModifyRouteTableAttributesRequest modifyRouteTableAttributesRequest = (ModifyRouteTableAttributesRequest) o;
     return Objects.equals(this.description, modifyRouteTableAttributesRequest.description) &&
+        Objects.equals(this.enablePropagation, modifyRouteTableAttributesRequest.enablePropagation) &&
         Objects.equals(this.routeTableId, modifyRouteTableAttributesRequest.routeTableId) &&
         Objects.equals(this.routeTableName, modifyRouteTableAttributesRequest.routeTableName);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(description, routeTableId, routeTableName);
+    return Objects.hash(description, enablePropagation, routeTableId, routeTableName);
   }
 
 
@@ -121,6 +143,7 @@ public class ModifyRouteTableAttributesRequest {
     sb.append("class ModifyRouteTableAttributesRequest {\n");
     
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
+    sb.append("    enablePropagation: ").append(toIndentedString(enablePropagation)).append("\n");
     sb.append("    routeTableId: ").append(toIndentedString(routeTableId)).append("\n");
     sb.append("    routeTableName: ").append(toIndentedString(routeTableName)).append("\n");
     sb.append("}");

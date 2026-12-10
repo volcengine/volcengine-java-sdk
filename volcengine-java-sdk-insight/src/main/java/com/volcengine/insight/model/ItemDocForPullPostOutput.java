@@ -57,6 +57,9 @@ public class ItemDocForPullPostOutput {
   @SerializedName("IsFollow")
   private Boolean isFollow = null;
 
+  @SerializedName("IsSelected")
+  private Boolean isSelected = null;
+
   @SerializedName("Keywords")
   private List<String> keywords = null;
 
@@ -89,6 +92,9 @@ public class ItemDocForPullPostOutput {
 
   @SerializedName("RiskType")
   private List<String> riskType = null;
+
+  @SerializedName("SelectedReason")
+  private String selectedReason = null;
 
   @SerializedName("Summary")
   private String summary = null;
@@ -247,6 +253,24 @@ public class ItemDocForPullPostOutput {
 
   public void setIsFollow(Boolean isFollow) {
     this.isFollow = isFollow;
+  }
+
+  public ItemDocForPullPostOutput isSelected(Boolean isSelected) {
+    this.isSelected = isSelected;
+    return this;
+  }
+
+   /**
+   * Get isSelected
+   * @return isSelected
+  **/
+  @Schema(description = "")
+  public Boolean isIsSelected() {
+    return isSelected;
+  }
+
+  public void setIsSelected(Boolean isSelected) {
+    this.isSelected = isSelected;
   }
 
   public ItemDocForPullPostOutput keywords(List<String> keywords) {
@@ -463,6 +487,24 @@ public class ItemDocForPullPostOutput {
     this.riskType = riskType;
   }
 
+  public ItemDocForPullPostOutput selectedReason(String selectedReason) {
+    this.selectedReason = selectedReason;
+    return this;
+  }
+
+   /**
+   * Get selectedReason
+   * @return selectedReason
+  **/
+  @Schema(description = "")
+  public String getSelectedReason() {
+    return selectedReason;
+  }
+
+  public void setSelectedReason(String selectedReason) {
+    this.selectedReason = selectedReason;
+  }
+
   public ItemDocForPullPostOutput summary(String summary) {
     this.summary = summary;
     return this;
@@ -580,6 +622,7 @@ public class ItemDocForPullPostOutput {
         Objects.equals(this.emotion, itemDocForPullPostOutput.emotion) &&
         Objects.equals(this.fansCount, itemDocForPullPostOutput.fansCount) &&
         Objects.equals(this.isFollow, itemDocForPullPostOutput.isFollow) &&
+        Objects.equals(this.isSelected, itemDocForPullPostOutput.isSelected) &&
         Objects.equals(this.keywords, itemDocForPullPostOutput.keywords) &&
         Objects.equals(this.levelName, itemDocForPullPostOutput.levelName) &&
         Objects.equals(this.mainDomain, itemDocForPullPostOutput.mainDomain) &&
@@ -591,6 +634,7 @@ public class ItemDocForPullPostOutput {
         Objects.equals(this.publishTime, itemDocForPullPostOutput.publishTime) &&
         Objects.equals(this.reason, itemDocForPullPostOutput.reason) &&
         Objects.equals(this.riskType, itemDocForPullPostOutput.riskType) &&
+        Objects.equals(this.selectedReason, itemDocForPullPostOutput.selectedReason) &&
         Objects.equals(this.summary, itemDocForPullPostOutput.summary) &&
         Objects.equals(this.title, itemDocForPullPostOutput.title) &&
         Objects.equals(this.url, itemDocForPullPostOutput.url) &&
@@ -600,7 +644,7 @@ public class ItemDocForPullPostOutput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(asr, content, coverUrl, dedupID, docStatus, emotion, fansCount, isFollow, keywords, levelName, mainDomain, mediaName, mediaUid, ocr, ocrHigh, postID, publishTime, reason, riskType, summary, title, url, warnLevel, locations);
+    return Objects.hash(asr, content, coverUrl, dedupID, docStatus, emotion, fansCount, isFollow, isSelected, keywords, levelName, mainDomain, mediaName, mediaUid, ocr, ocrHigh, postID, publishTime, reason, riskType, selectedReason, summary, title, url, warnLevel, locations);
   }
 
 
@@ -617,6 +661,7 @@ public class ItemDocForPullPostOutput {
     sb.append("    emotion: ").append(toIndentedString(emotion)).append("\n");
     sb.append("    fansCount: ").append(toIndentedString(fansCount)).append("\n");
     sb.append("    isFollow: ").append(toIndentedString(isFollow)).append("\n");
+    sb.append("    isSelected: ").append(toIndentedString(isSelected)).append("\n");
     sb.append("    keywords: ").append(toIndentedString(keywords)).append("\n");
     sb.append("    levelName: ").append(toIndentedString(levelName)).append("\n");
     sb.append("    mainDomain: ").append(toIndentedString(mainDomain)).append("\n");
@@ -628,6 +673,7 @@ public class ItemDocForPullPostOutput {
     sb.append("    publishTime: ").append(toIndentedString(publishTime)).append("\n");
     sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
     sb.append("    riskType: ").append(toIndentedString(riskType)).append("\n");
+    sb.append("    selectedReason: ").append(toIndentedString(selectedReason)).append("\n");
     sb.append("    summary: ").append(toIndentedString(summary)).append("\n");
     sb.append("    title: ").append(toIndentedString(title)).append("\n");
     sb.append("    url: ").append(toIndentedString(url)).append("\n");

@@ -19,7 +19,7 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
-import com.volcengine.vod20250101.model.ConvertVideoOptionForStartExecutionInput;
+import com.volcengine.vod20250101.model.ConvertConvertVideoOptionForStartExecutionInput;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.IOException;
 import javax.validation.constraints.*;
@@ -38,7 +38,7 @@ public class VideoMattingForStartExecutionInput {
   private Boolean newVid = null;
 
   @SerializedName("VideoOption")
-  private ConvertVideoOptionForStartExecutionInput videoOption = null;
+  private ConvertConvertVideoOptionForStartExecutionInput videoOption = null;
 
   public VideoMattingForStartExecutionInput model(String model) {
     this.model = model;
@@ -76,7 +76,7 @@ public class VideoMattingForStartExecutionInput {
     this.newVid = newVid;
   }
 
-  public VideoMattingForStartExecutionInput videoOption(ConvertVideoOptionForStartExecutionInput videoOption) {
+  public VideoMattingForStartExecutionInput videoOption(ConvertConvertVideoOptionForStartExecutionInput videoOption) {
     this.videoOption = videoOption;
     return this;
   }
@@ -87,11 +87,11 @@ public class VideoMattingForStartExecutionInput {
   **/
   @Valid
   @Schema(description = "")
-  public ConvertVideoOptionForStartExecutionInput getVideoOption() {
+  public ConvertConvertVideoOptionForStartExecutionInput getVideoOption() {
     return videoOption;
   }
 
-  public void setVideoOption(ConvertVideoOptionForStartExecutionInput videoOption) {
+  public void setVideoOption(ConvertConvertVideoOptionForStartExecutionInput videoOption) {
     this.videoOption = videoOption;
   }
 

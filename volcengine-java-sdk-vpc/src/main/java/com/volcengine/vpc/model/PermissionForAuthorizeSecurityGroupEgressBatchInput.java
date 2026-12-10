@@ -45,6 +45,9 @@ public class PermissionForAuthorizeSecurityGroupEgressBatchInput {
   @SerializedName("PortEnd")
   private String portEnd = null;
 
+  @SerializedName("PortRangeListId")
+  private String portRangeListId = null;
+
   @SerializedName("PortStart")
   private String portStart = null;
 
@@ -147,14 +150,31 @@ public class PermissionForAuthorizeSecurityGroupEgressBatchInput {
    * Get portEnd
    * @return portEnd
   **/
-  @NotNull
-  @Schema(required = true, description = "")
+  @Schema(description = "")
   public String getPortEnd() {
     return portEnd;
   }
 
   public void setPortEnd(String portEnd) {
     this.portEnd = portEnd;
+  }
+
+  public PermissionForAuthorizeSecurityGroupEgressBatchInput portRangeListId(String portRangeListId) {
+    this.portRangeListId = portRangeListId;
+    return this;
+  }
+
+   /**
+   * Get portRangeListId
+   * @return portRangeListId
+  **/
+  @Schema(description = "")
+  public String getPortRangeListId() {
+    return portRangeListId;
+  }
+
+  public void setPortRangeListId(String portRangeListId) {
+    this.portRangeListId = portRangeListId;
   }
 
   public PermissionForAuthorizeSecurityGroupEgressBatchInput portStart(String portStart) {
@@ -166,8 +186,7 @@ public class PermissionForAuthorizeSecurityGroupEgressBatchInput {
    * Get portStart
    * @return portStart
   **/
-  @NotNull
-  @Schema(required = true, description = "")
+  @Schema(description = "")
   public String getPortStart() {
     return portStart;
   }
@@ -300,6 +319,7 @@ public class PermissionForAuthorizeSecurityGroupEgressBatchInput {
         Objects.equals(this.localCidrIp, permissionForAuthorizeSecurityGroupEgressBatchInput.localCidrIp) &&
         Objects.equals(this.policy, permissionForAuthorizeSecurityGroupEgressBatchInput.policy) &&
         Objects.equals(this.portEnd, permissionForAuthorizeSecurityGroupEgressBatchInput.portEnd) &&
+        Objects.equals(this.portRangeListId, permissionForAuthorizeSecurityGroupEgressBatchInput.portRangeListId) &&
         Objects.equals(this.portStart, permissionForAuthorizeSecurityGroupEgressBatchInput.portStart) &&
         Objects.equals(this.prefixListId, permissionForAuthorizeSecurityGroupEgressBatchInput.prefixListId) &&
         Objects.equals(this.priority, permissionForAuthorizeSecurityGroupEgressBatchInput.priority) &&
@@ -311,7 +331,7 @@ public class PermissionForAuthorizeSecurityGroupEgressBatchInput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(cidrIp, description, localCidrIp, policy, portEnd, portStart, prefixListId, priority, protocol, sourceGroupId, sourcePortEnd, sourcePortStart);
+    return Objects.hash(cidrIp, description, localCidrIp, policy, portEnd, portRangeListId, portStart, prefixListId, priority, protocol, sourceGroupId, sourcePortEnd, sourcePortStart);
   }
 
 
@@ -325,6 +345,7 @@ public class PermissionForAuthorizeSecurityGroupEgressBatchInput {
     sb.append("    localCidrIp: ").append(toIndentedString(localCidrIp)).append("\n");
     sb.append("    policy: ").append(toIndentedString(policy)).append("\n");
     sb.append("    portEnd: ").append(toIndentedString(portEnd)).append("\n");
+    sb.append("    portRangeListId: ").append(toIndentedString(portRangeListId)).append("\n");
     sb.append("    portStart: ").append(toIndentedString(portStart)).append("\n");
     sb.append("    prefixListId: ").append(toIndentedString(prefixListId)).append("\n");
     sb.append("    priority: ").append(toIndentedString(priority)).append("\n");

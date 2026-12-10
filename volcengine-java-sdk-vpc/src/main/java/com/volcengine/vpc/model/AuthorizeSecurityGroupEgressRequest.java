@@ -45,6 +45,9 @@ public class AuthorizeSecurityGroupEgressRequest {
   @SerializedName("PortEnd")
   private Integer portEnd = null;
 
+  @SerializedName("PortRangeListId")
+  private String portRangeListId = null;
+
   @SerializedName("PortStart")
   private Integer portStart = null;
 
@@ -144,14 +147,31 @@ public class AuthorizeSecurityGroupEgressRequest {
    * Get portEnd
    * @return portEnd
   **/
-  @NotNull
-  @Schema(required = true, description = "")
+  @Schema(description = "")
   public Integer getPortEnd() {
     return portEnd;
   }
 
   public void setPortEnd(Integer portEnd) {
     this.portEnd = portEnd;
+  }
+
+  public AuthorizeSecurityGroupEgressRequest portRangeListId(String portRangeListId) {
+    this.portRangeListId = portRangeListId;
+    return this;
+  }
+
+   /**
+   * Get portRangeListId
+   * @return portRangeListId
+  **/
+  @Schema(description = "")
+  public String getPortRangeListId() {
+    return portRangeListId;
+  }
+
+  public void setPortRangeListId(String portRangeListId) {
+    this.portRangeListId = portRangeListId;
   }
 
   public AuthorizeSecurityGroupEgressRequest portStart(Integer portStart) {
@@ -163,8 +183,7 @@ public class AuthorizeSecurityGroupEgressRequest {
    * Get portStart
    * @return portStart
   **/
-  @NotNull
-  @Schema(required = true, description = "")
+  @Schema(description = "")
   public Integer getPortStart() {
     return portStart;
   }
@@ -280,6 +299,7 @@ public class AuthorizeSecurityGroupEgressRequest {
         Objects.equals(this.description, authorizeSecurityGroupEgressRequest.description) &&
         Objects.equals(this.policy, authorizeSecurityGroupEgressRequest.policy) &&
         Objects.equals(this.portEnd, authorizeSecurityGroupEgressRequest.portEnd) &&
+        Objects.equals(this.portRangeListId, authorizeSecurityGroupEgressRequest.portRangeListId) &&
         Objects.equals(this.portStart, authorizeSecurityGroupEgressRequest.portStart) &&
         Objects.equals(this.prefixListId, authorizeSecurityGroupEgressRequest.prefixListId) &&
         Objects.equals(this.priority, authorizeSecurityGroupEgressRequest.priority) &&
@@ -290,7 +310,7 @@ public class AuthorizeSecurityGroupEgressRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(cidrIp, clientToken, description, policy, portEnd, portStart, prefixListId, priority, protocol, securityGroupId, sourceGroupId);
+    return Objects.hash(cidrIp, clientToken, description, policy, portEnd, portRangeListId, portStart, prefixListId, priority, protocol, securityGroupId, sourceGroupId);
   }
 
 
@@ -304,6 +324,7 @@ public class AuthorizeSecurityGroupEgressRequest {
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    policy: ").append(toIndentedString(policy)).append("\n");
     sb.append("    portEnd: ").append(toIndentedString(portEnd)).append("\n");
+    sb.append("    portRangeListId: ").append(toIndentedString(portRangeListId)).append("\n");
     sb.append("    portStart: ").append(toIndentedString(portStart)).append("\n");
     sb.append("    prefixListId: ").append(toIndentedString(prefixListId)).append("\n");
     sb.append("    priority: ").append(toIndentedString(priority)).append("\n");

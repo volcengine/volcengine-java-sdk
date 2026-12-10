@@ -30,11 +30,32 @@ import javax.validation.Valid;
 
 
 public class AssociateIpamResourceDiscoveryResponse extends com.volcengine.model.AbstractResponse {
+  @SerializedName("AsyncTaskId")
+  private String asyncTaskId = null;
+
   @SerializedName("IpamResourceDiscoveryAssociationId")
   private String ipamResourceDiscoveryAssociationId = null;
 
   @SerializedName("RequestId")
   private String requestId = null;
+
+  public AssociateIpamResourceDiscoveryResponse asyncTaskId(String asyncTaskId) {
+    this.asyncTaskId = asyncTaskId;
+    return this;
+  }
+
+   /**
+   * Get asyncTaskId
+   * @return asyncTaskId
+  **/
+  @Schema(description = "")
+  public String getAsyncTaskId() {
+    return asyncTaskId;
+  }
+
+  public void setAsyncTaskId(String asyncTaskId) {
+    this.asyncTaskId = asyncTaskId;
+  }
 
   public AssociateIpamResourceDiscoveryResponse ipamResourceDiscoveryAssociationId(String ipamResourceDiscoveryAssociationId) {
     this.ipamResourceDiscoveryAssociationId = ipamResourceDiscoveryAssociationId;
@@ -82,13 +103,14 @@ public class AssociateIpamResourceDiscoveryResponse extends com.volcengine.model
       return false;
     }
     AssociateIpamResourceDiscoveryResponse associateIpamResourceDiscoveryResponse = (AssociateIpamResourceDiscoveryResponse) o;
-    return Objects.equals(this.ipamResourceDiscoveryAssociationId, associateIpamResourceDiscoveryResponse.ipamResourceDiscoveryAssociationId) &&
+    return Objects.equals(this.asyncTaskId, associateIpamResourceDiscoveryResponse.asyncTaskId) &&
+        Objects.equals(this.ipamResourceDiscoveryAssociationId, associateIpamResourceDiscoveryResponse.ipamResourceDiscoveryAssociationId) &&
         Objects.equals(this.requestId, associateIpamResourceDiscoveryResponse.requestId);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(ipamResourceDiscoveryAssociationId, requestId);
+    return Objects.hash(asyncTaskId, ipamResourceDiscoveryAssociationId, requestId);
   }
 
 
@@ -97,6 +119,7 @@ public class AssociateIpamResourceDiscoveryResponse extends com.volcengine.model
     StringBuilder sb = new StringBuilder();
     sb.append("class AssociateIpamResourceDiscoveryResponse {\n");
     
+    sb.append("    asyncTaskId: ").append(toIndentedString(asyncTaskId)).append("\n");
     sb.append("    ipamResourceDiscoveryAssociationId: ").append(toIndentedString(ipamResourceDiscoveryAssociationId)).append("\n");
     sb.append("    requestId: ").append(toIndentedString(requestId)).append("\n");
     sb.append("}");

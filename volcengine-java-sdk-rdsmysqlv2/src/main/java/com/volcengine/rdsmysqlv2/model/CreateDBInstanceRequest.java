@@ -24,6 +24,7 @@ import com.volcengine.rdsmysqlv2.model.ChargeInfoForCreateDBInstanceInput;
 import com.volcengine.rdsmysqlv2.model.InstanceTagForCreateDBInstanceInput;
 import com.volcengine.rdsmysqlv2.model.MaintenanceWindowForCreateDBInstanceInput;
 import com.volcengine.rdsmysqlv2.model.NodeInfoForCreateDBInstanceInput;
+import com.volcengine.rdsmysqlv2.model.PasswordPolicyForCreateDBInstanceInput;
 import com.volcengine.rdsmysqlv2.model.ProxyNodeCustomForCreateDBInstanceInput;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.IOException;
@@ -85,6 +86,9 @@ public class CreateDBInstanceRequest {
 
   @SerializedName("NodeInfo")
   private List<NodeInfoForCreateDBInstanceInput> nodeInfo = null;
+
+  @SerializedName("PasswordPolicy")
+  private PasswordPolicyForCreateDBInstanceInput passwordPolicy = null;
 
   @SerializedName("Port")
   private Integer port = null;
@@ -434,6 +438,25 @@ public class CreateDBInstanceRequest {
     this.nodeInfo = nodeInfo;
   }
 
+  public CreateDBInstanceRequest passwordPolicy(PasswordPolicyForCreateDBInstanceInput passwordPolicy) {
+    this.passwordPolicy = passwordPolicy;
+    return this;
+  }
+
+   /**
+   * Get passwordPolicy
+   * @return passwordPolicy
+  **/
+  @Valid
+  @Schema(description = "")
+  public PasswordPolicyForCreateDBInstanceInput getPasswordPolicy() {
+    return passwordPolicy;
+  }
+
+  public void setPasswordPolicy(PasswordPolicyForCreateDBInstanceInput passwordPolicy) {
+    this.passwordPolicy = passwordPolicy;
+  }
+
   public CreateDBInstanceRequest port(Integer port) {
     this.port = port;
     return this;
@@ -645,6 +668,7 @@ public class CreateDBInstanceRequest {
         Objects.equals(this.lowerCaseTableNames, createDBInstanceRequest.lowerCaseTableNames) &&
         Objects.equals(this.maintenanceWindow, createDBInstanceRequest.maintenanceWindow) &&
         Objects.equals(this.nodeInfo, createDBInstanceRequest.nodeInfo) &&
+        Objects.equals(this.passwordPolicy, createDBInstanceRequest.passwordPolicy) &&
         Objects.equals(this.port, createDBInstanceRequest.port) &&
         Objects.equals(this.privateIpAddress, createDBInstanceRequest.privateIpAddress) &&
         Objects.equals(this.projectName, createDBInstanceRequest.projectName) &&
@@ -659,7 +683,7 @@ public class CreateDBInstanceRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(allowListIds, autoStorageScalingConfig, autoUpgradeMinorVersion, chargeInfo, dbEngineVersion, dbParamGroupId, dbTimeZone, deletionProtection, enableExternalReplication, engineType, instanceName, instanceTags, instanceType, lowerCaseTableNames, maintenanceWindow, nodeInfo, port, privateIpAddress, projectName, proxyNodeCustom, storageSpace, storageType, subnetId, superAccountName, superAccountPassword, vpcId);
+    return Objects.hash(allowListIds, autoStorageScalingConfig, autoUpgradeMinorVersion, chargeInfo, dbEngineVersion, dbParamGroupId, dbTimeZone, deletionProtection, enableExternalReplication, engineType, instanceName, instanceTags, instanceType, lowerCaseTableNames, maintenanceWindow, nodeInfo, passwordPolicy, port, privateIpAddress, projectName, proxyNodeCustom, storageSpace, storageType, subnetId, superAccountName, superAccountPassword, vpcId);
   }
 
 
@@ -684,6 +708,7 @@ public class CreateDBInstanceRequest {
     sb.append("    lowerCaseTableNames: ").append(toIndentedString(lowerCaseTableNames)).append("\n");
     sb.append("    maintenanceWindow: ").append(toIndentedString(maintenanceWindow)).append("\n");
     sb.append("    nodeInfo: ").append(toIndentedString(nodeInfo)).append("\n");
+    sb.append("    passwordPolicy: ").append(toIndentedString(passwordPolicy)).append("\n");
     sb.append("    port: ").append(toIndentedString(port)).append("\n");
     sb.append("    privateIpAddress: ").append(toIndentedString(privateIpAddress)).append("\n");
     sb.append("    projectName: ").append(toIndentedString(projectName)).append("\n");

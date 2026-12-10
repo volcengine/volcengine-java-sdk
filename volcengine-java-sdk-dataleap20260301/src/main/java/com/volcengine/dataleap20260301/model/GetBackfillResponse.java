@@ -19,7 +19,6 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
-import com.volcengine.dataleap20260301.model.ResultForGetBackfillOutput;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.IOException;
 import javax.validation.constraints.*;
@@ -31,26 +30,67 @@ import javax.validation.Valid;
 
 
 public class GetBackfillResponse extends com.volcengine.model.AbstractResponse {
-  @SerializedName("Result")
-  private ResultForGetBackfillOutput result = null;
+  @SerializedName("BackfillId")
+  private Long backfillId = null;
 
-  public GetBackfillResponse result(ResultForGetBackfillOutput result) {
-    this.result = result;
+  @SerializedName("BackfillStatus")
+  private String backfillStatus = null;
+
+  @SerializedName("ErrorMsg")
+  private String errorMsg = null;
+
+  public GetBackfillResponse backfillId(Long backfillId) {
+    this.backfillId = backfillId;
     return this;
   }
 
    /**
-   * Get result
-   * @return result
+   * Get backfillId
+   * @return backfillId
   **/
-  @Valid
   @Schema(description = "")
-  public ResultForGetBackfillOutput getResult() {
-    return result;
+  public Long getBackfillId() {
+    return backfillId;
   }
 
-  public void setResult(ResultForGetBackfillOutput result) {
-    this.result = result;
+  public void setBackfillId(Long backfillId) {
+    this.backfillId = backfillId;
+  }
+
+  public GetBackfillResponse backfillStatus(String backfillStatus) {
+    this.backfillStatus = backfillStatus;
+    return this;
+  }
+
+   /**
+   * Get backfillStatus
+   * @return backfillStatus
+  **/
+  @Schema(description = "")
+  public String getBackfillStatus() {
+    return backfillStatus;
+  }
+
+  public void setBackfillStatus(String backfillStatus) {
+    this.backfillStatus = backfillStatus;
+  }
+
+  public GetBackfillResponse errorMsg(String errorMsg) {
+    this.errorMsg = errorMsg;
+    return this;
+  }
+
+   /**
+   * Get errorMsg
+   * @return errorMsg
+  **/
+  @Schema(description = "")
+  public String getErrorMsg() {
+    return errorMsg;
+  }
+
+  public void setErrorMsg(String errorMsg) {
+    this.errorMsg = errorMsg;
   }
 
 
@@ -63,12 +103,14 @@ public class GetBackfillResponse extends com.volcengine.model.AbstractResponse {
       return false;
     }
     GetBackfillResponse getBackfillResponse = (GetBackfillResponse) o;
-    return Objects.equals(this.result, getBackfillResponse.result);
+    return Objects.equals(this.backfillId, getBackfillResponse.backfillId) &&
+        Objects.equals(this.backfillStatus, getBackfillResponse.backfillStatus) &&
+        Objects.equals(this.errorMsg, getBackfillResponse.errorMsg);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(result);
+    return Objects.hash(backfillId, backfillStatus, errorMsg);
   }
 
 
@@ -77,7 +119,9 @@ public class GetBackfillResponse extends com.volcengine.model.AbstractResponse {
     StringBuilder sb = new StringBuilder();
     sb.append("class GetBackfillResponse {\n");
     
-    sb.append("    result: ").append(toIndentedString(result)).append("\n");
+    sb.append("    backfillId: ").append(toIndentedString(backfillId)).append("\n");
+    sb.append("    backfillStatus: ").append(toIndentedString(backfillStatus)).append("\n");
+    sb.append("    errorMsg: ").append(toIndentedString(errorMsg)).append("\n");
     sb.append("}");
     return sb.toString();
   }

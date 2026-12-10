@@ -42,6 +42,9 @@ public class DescribeBinlogFilesRequest {
   @SerializedName("InstanceId")
   private String instanceId = null;
 
+  @SerializedName("NodeId")
+  private String nodeId = null;
+
   @SerializedName("ResultSorter")
   private String resultSorter = null;
 
@@ -122,6 +125,24 @@ public class DescribeBinlogFilesRequest {
     this.instanceId = instanceId;
   }
 
+  public DescribeBinlogFilesRequest nodeId(String nodeId) {
+    this.nodeId = nodeId;
+    return this;
+  }
+
+   /**
+   * Get nodeId
+   * @return nodeId
+  **/
+  @Schema(description = "")
+  public String getNodeId() {
+    return nodeId;
+  }
+
+  public void setNodeId(String nodeId) {
+    this.nodeId = nodeId;
+  }
+
   public DescribeBinlogFilesRequest resultSorter(String resultSorter) {
     this.resultSorter = resultSorter;
     return this;
@@ -173,13 +194,14 @@ public class DescribeBinlogFilesRequest {
         Objects.equals(this.context, describeBinlogFilesRequest.context) &&
         Objects.equals(this.endTime, describeBinlogFilesRequest.endTime) &&
         Objects.equals(this.instanceId, describeBinlogFilesRequest.instanceId) &&
+        Objects.equals(this.nodeId, describeBinlogFilesRequest.nodeId) &&
         Objects.equals(this.resultSorter, describeBinlogFilesRequest.resultSorter) &&
         Objects.equals(this.startTime, describeBinlogFilesRequest.startTime);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(backupFileNumber, context, endTime, instanceId, resultSorter, startTime);
+    return Objects.hash(backupFileNumber, context, endTime, instanceId, nodeId, resultSorter, startTime);
   }
 
 
@@ -192,6 +214,7 @@ public class DescribeBinlogFilesRequest {
     sb.append("    context: ").append(toIndentedString(context)).append("\n");
     sb.append("    endTime: ").append(toIndentedString(endTime)).append("\n");
     sb.append("    instanceId: ").append(toIndentedString(instanceId)).append("\n");
+    sb.append("    nodeId: ").append(toIndentedString(nodeId)).append("\n");
     sb.append("    resultSorter: ").append(toIndentedString(resultSorter)).append("\n");
     sb.append("    startTime: ").append(toIndentedString(startTime)).append("\n");
     sb.append("}");
