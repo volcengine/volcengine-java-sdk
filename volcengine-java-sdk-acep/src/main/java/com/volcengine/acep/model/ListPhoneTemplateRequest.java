@@ -33,6 +33,9 @@ public class ListPhoneTemplateRequest {
   @SerializedName("AospVersion")
   private String aospVersion = null;
 
+  @SerializedName("IsPublic")
+  private Boolean isPublic = null;
+
   @SerializedName("MaxResults")
   private Integer maxResults = null;
 
@@ -67,6 +70,24 @@ public class ListPhoneTemplateRequest {
 
   public void setAospVersion(String aospVersion) {
     this.aospVersion = aospVersion;
+  }
+
+  public ListPhoneTemplateRequest isPublic(Boolean isPublic) {
+    this.isPublic = isPublic;
+    return this;
+  }
+
+   /**
+   * Get isPublic
+   * @return isPublic
+  **/
+  @Schema(description = "")
+  public Boolean isIsPublic() {
+    return isPublic;
+  }
+
+  public void setIsPublic(Boolean isPublic) {
+    this.isPublic = isPublic;
   }
 
   public ListPhoneTemplateRequest maxResults(Integer maxResults) {
@@ -188,6 +209,7 @@ public class ListPhoneTemplateRequest {
     }
     ListPhoneTemplateRequest listPhoneTemplateRequest = (ListPhoneTemplateRequest) o;
     return Objects.equals(this.aospVersion, listPhoneTemplateRequest.aospVersion) &&
+        Objects.equals(this.isPublic, listPhoneTemplateRequest.isPublic) &&
         Objects.equals(this.maxResults, listPhoneTemplateRequest.maxResults) &&
         Objects.equals(this.nextToken, listPhoneTemplateRequest.nextToken) &&
         Objects.equals(this.phoneTemplateId, listPhoneTemplateRequest.phoneTemplateId) &&
@@ -198,7 +220,7 @@ public class ListPhoneTemplateRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(aospVersion, maxResults, nextToken, phoneTemplateId, phoneTemplateName, status, tagId);
+    return Objects.hash(aospVersion, isPublic, maxResults, nextToken, phoneTemplateId, phoneTemplateName, status, tagId);
   }
 
 
@@ -208,6 +230,7 @@ public class ListPhoneTemplateRequest {
     sb.append("class ListPhoneTemplateRequest {\n");
     
     sb.append("    aospVersion: ").append(toIndentedString(aospVersion)).append("\n");
+    sb.append("    isPublic: ").append(toIndentedString(isPublic)).append("\n");
     sb.append("    maxResults: ").append(toIndentedString(maxResults)).append("\n");
     sb.append("    nextToken: ").append(toIndentedString(nextToken)).append("\n");
     sb.append("    phoneTemplateId: ").append(toIndentedString(phoneTemplateId)).append("\n");
