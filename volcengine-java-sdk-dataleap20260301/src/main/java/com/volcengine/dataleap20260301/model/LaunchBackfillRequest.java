@@ -19,6 +19,7 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import com.volcengine.dataleap20260301.model.LookBackEngineQueueForLaunchBackfillInput;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -82,6 +83,12 @@ public class LaunchBackfillRequest {
   @SerializedName("ExcludeSelfDependency")
   private Boolean excludeSelfDependency = null;
 
+  @SerializedName("LookBackEngineQueues")
+  private List<LookBackEngineQueueForLaunchBackfillInput> lookBackEngineQueues = null;
+
+  @SerializedName("LookBackQueueMode")
+  private String lookBackQueueMode = null;
+
   @SerializedName("MaxParallelism")
   private Integer maxParallelism = null;
 
@@ -96,6 +103,9 @@ public class LaunchBackfillRequest {
 
   @SerializedName("SkipRootCheck")
   private Boolean skipRootCheck = null;
+
+  @SerializedName("SpecifyQueueForLookback")
+  private Boolean specifyQueueForLookback = null;
 
   @SerializedName("StartBizDay")
   private String startBizDay = null;
@@ -200,6 +210,51 @@ public class LaunchBackfillRequest {
     this.excludeSelfDependency = excludeSelfDependency;
   }
 
+  public LaunchBackfillRequest lookBackEngineQueues(List<LookBackEngineQueueForLaunchBackfillInput> lookBackEngineQueues) {
+    this.lookBackEngineQueues = lookBackEngineQueues;
+    return this;
+  }
+
+  public LaunchBackfillRequest addLookBackEngineQueuesItem(LookBackEngineQueueForLaunchBackfillInput lookBackEngineQueuesItem) {
+    if (this.lookBackEngineQueues == null) {
+      this.lookBackEngineQueues = new ArrayList<LookBackEngineQueueForLaunchBackfillInput>();
+    }
+    this.lookBackEngineQueues.add(lookBackEngineQueuesItem);
+    return this;
+  }
+
+   /**
+   * Get lookBackEngineQueues
+   * @return lookBackEngineQueues
+  **/
+  @Valid
+  @Schema(description = "")
+  public List<LookBackEngineQueueForLaunchBackfillInput> getLookBackEngineQueues() {
+    return lookBackEngineQueues;
+  }
+
+  public void setLookBackEngineQueues(List<LookBackEngineQueueForLaunchBackfillInput> lookBackEngineQueues) {
+    this.lookBackEngineQueues = lookBackEngineQueues;
+  }
+
+  public LaunchBackfillRequest lookBackQueueMode(String lookBackQueueMode) {
+    this.lookBackQueueMode = lookBackQueueMode;
+    return this;
+  }
+
+   /**
+   * Get lookBackQueueMode
+   * @return lookBackQueueMode
+  **/
+  @Schema(description = "")
+  public String getLookBackQueueMode() {
+    return lookBackQueueMode;
+  }
+
+  public void setLookBackQueueMode(String lookBackQueueMode) {
+    this.lookBackQueueMode = lookBackQueueMode;
+  }
+
   public LaunchBackfillRequest maxParallelism(Integer maxParallelism) {
     this.maxParallelism = maxParallelism;
     return this;
@@ -299,6 +354,24 @@ public class LaunchBackfillRequest {
     this.skipRootCheck = skipRootCheck;
   }
 
+  public LaunchBackfillRequest specifyQueueForLookback(Boolean specifyQueueForLookback) {
+    this.specifyQueueForLookback = specifyQueueForLookback;
+    return this;
+  }
+
+   /**
+   * Get specifyQueueForLookback
+   * @return specifyQueueForLookback
+  **/
+  @Schema(description = "")
+  public Boolean isSpecifyQueueForLookback() {
+    return specifyQueueForLookback;
+  }
+
+  public void setSpecifyQueueForLookback(Boolean specifyQueueForLookback) {
+    this.specifyQueueForLookback = specifyQueueForLookback;
+  }
+
   public LaunchBackfillRequest startBizDay(String startBizDay) {
     this.startBizDay = startBizDay;
     return this;
@@ -350,18 +423,21 @@ public class LaunchBackfillRequest {
     return Objects.equals(this.backfillScope, launchBackfillRequest.backfillScope) &&
         Objects.equals(this.endBizDay, launchBackfillRequest.endBizDay) &&
         Objects.equals(this.excludeSelfDependency, launchBackfillRequest.excludeSelfDependency) &&
+        Objects.equals(this.lookBackEngineQueues, launchBackfillRequest.lookBackEngineQueues) &&
+        Objects.equals(this.lookBackQueueMode, launchBackfillRequest.lookBackQueueMode) &&
         Objects.equals(this.maxParallelism, launchBackfillRequest.maxParallelism) &&
         Objects.equals(this.message, launchBackfillRequest.message) &&
         Objects.equals(this.projectId, launchBackfillRequest.projectId) &&
         Objects.equals(this.rootTaskIds, launchBackfillRequest.rootTaskIds) &&
         Objects.equals(this.skipRootCheck, launchBackfillRequest.skipRootCheck) &&
+        Objects.equals(this.specifyQueueForLookback, launchBackfillRequest.specifyQueueForLookback) &&
         Objects.equals(this.startBizDay, launchBackfillRequest.startBizDay) &&
         Objects.equals(this.triggerType, launchBackfillRequest.triggerType);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(backfillScope, endBizDay, excludeSelfDependency, maxParallelism, message, projectId, rootTaskIds, skipRootCheck, startBizDay, triggerType);
+    return Objects.hash(backfillScope, endBizDay, excludeSelfDependency, lookBackEngineQueues, lookBackQueueMode, maxParallelism, message, projectId, rootTaskIds, skipRootCheck, specifyQueueForLookback, startBizDay, triggerType);
   }
 
 
@@ -373,11 +449,14 @@ public class LaunchBackfillRequest {
     sb.append("    backfillScope: ").append(toIndentedString(backfillScope)).append("\n");
     sb.append("    endBizDay: ").append(toIndentedString(endBizDay)).append("\n");
     sb.append("    excludeSelfDependency: ").append(toIndentedString(excludeSelfDependency)).append("\n");
+    sb.append("    lookBackEngineQueues: ").append(toIndentedString(lookBackEngineQueues)).append("\n");
+    sb.append("    lookBackQueueMode: ").append(toIndentedString(lookBackQueueMode)).append("\n");
     sb.append("    maxParallelism: ").append(toIndentedString(maxParallelism)).append("\n");
     sb.append("    message: ").append(toIndentedString(message)).append("\n");
     sb.append("    projectId: ").append(toIndentedString(projectId)).append("\n");
     sb.append("    rootTaskIds: ").append(toIndentedString(rootTaskIds)).append("\n");
     sb.append("    skipRootCheck: ").append(toIndentedString(skipRootCheck)).append("\n");
+    sb.append("    specifyQueueForLookback: ").append(toIndentedString(specifyQueueForLookback)).append("\n");
     sb.append("    startBizDay: ").append(toIndentedString(startBizDay)).append("\n");
     sb.append("    triggerType: ").append(toIndentedString(triggerType)).append("\n");
     sb.append("}");
