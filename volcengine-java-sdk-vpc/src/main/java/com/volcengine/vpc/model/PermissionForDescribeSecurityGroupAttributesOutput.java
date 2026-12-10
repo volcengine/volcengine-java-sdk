@@ -19,6 +19,7 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import com.volcengine.vpc.model.PortRangeListForDescribeSecurityGroupAttributesOutput;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -49,6 +50,9 @@ public class PermissionForDescribeSecurityGroupAttributesOutput {
 
   @SerializedName("PortEnd")
   private Integer portEnd = null;
+
+  @SerializedName("PortRangeList")
+  private PortRangeListForDescribeSecurityGroupAttributesOutput portRangeList = null;
 
   @SerializedName("PortStart")
   private Integer portStart = null;
@@ -180,6 +184,25 @@ public class PermissionForDescribeSecurityGroupAttributesOutput {
 
   public void setPortEnd(Integer portEnd) {
     this.portEnd = portEnd;
+  }
+
+  public PermissionForDescribeSecurityGroupAttributesOutput portRangeList(PortRangeListForDescribeSecurityGroupAttributesOutput portRangeList) {
+    this.portRangeList = portRangeList;
+    return this;
+  }
+
+   /**
+   * Get portRangeList
+   * @return portRangeList
+  **/
+  @Valid
+  @Schema(description = "")
+  public PortRangeListForDescribeSecurityGroupAttributesOutput getPortRangeList() {
+    return portRangeList;
+  }
+
+  public void setPortRangeList(PortRangeListForDescribeSecurityGroupAttributesOutput portRangeList) {
+    this.portRangeList = portRangeList;
   }
 
   public PermissionForDescribeSecurityGroupAttributesOutput portStart(Integer portStart) {
@@ -350,6 +373,7 @@ public class PermissionForDescribeSecurityGroupAttributesOutput {
         Objects.equals(this.direction, permissionForDescribeSecurityGroupAttributesOutput.direction) &&
         Objects.equals(this.policy, permissionForDescribeSecurityGroupAttributesOutput.policy) &&
         Objects.equals(this.portEnd, permissionForDescribeSecurityGroupAttributesOutput.portEnd) &&
+        Objects.equals(this.portRangeList, permissionForDescribeSecurityGroupAttributesOutput.portRangeList) &&
         Objects.equals(this.portStart, permissionForDescribeSecurityGroupAttributesOutput.portStart) &&
         Objects.equals(this.prefixListCidrs, permissionForDescribeSecurityGroupAttributesOutput.prefixListCidrs) &&
         Objects.equals(this.prefixListId, permissionForDescribeSecurityGroupAttributesOutput.prefixListId) &&
@@ -362,7 +386,7 @@ public class PermissionForDescribeSecurityGroupAttributesOutput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(cidrIp, creationTime, description, direction, policy, portEnd, portStart, prefixListCidrs, prefixListId, priority, protocol, securityGroupRuleId, sourceGroupId, updateTime);
+    return Objects.hash(cidrIp, creationTime, description, direction, policy, portEnd, portRangeList, portStart, prefixListCidrs, prefixListId, priority, protocol, securityGroupRuleId, sourceGroupId, updateTime);
   }
 
 
@@ -377,6 +401,7 @@ public class PermissionForDescribeSecurityGroupAttributesOutput {
     sb.append("    direction: ").append(toIndentedString(direction)).append("\n");
     sb.append("    policy: ").append(toIndentedString(policy)).append("\n");
     sb.append("    portEnd: ").append(toIndentedString(portEnd)).append("\n");
+    sb.append("    portRangeList: ").append(toIndentedString(portRangeList)).append("\n");
     sb.append("    portStart: ").append(toIndentedString(portStart)).append("\n");
     sb.append("    prefixListCidrs: ").append(toIndentedString(prefixListCidrs)).append("\n");
     sb.append("    prefixListId: ").append(toIndentedString(prefixListId)).append("\n");

@@ -19,8 +19,11 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import com.volcengine.vpc.model.TagForCreateIpamScopeInput;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
@@ -41,6 +44,9 @@ public class CreateIpamScopeRequest {
 
   @SerializedName("IpamScopeType")
   private String ipamScopeType = null;
+
+  @SerializedName("Tags")
+  private List<TagForCreateIpamScopeInput> tags = null;
 
   public CreateIpamScopeRequest description(String description) {
     this.description = description;
@@ -115,6 +121,33 @@ public class CreateIpamScopeRequest {
     this.ipamScopeType = ipamScopeType;
   }
 
+  public CreateIpamScopeRequest tags(List<TagForCreateIpamScopeInput> tags) {
+    this.tags = tags;
+    return this;
+  }
+
+  public CreateIpamScopeRequest addTagsItem(TagForCreateIpamScopeInput tagsItem) {
+    if (this.tags == null) {
+      this.tags = new ArrayList<TagForCreateIpamScopeInput>();
+    }
+    this.tags.add(tagsItem);
+    return this;
+  }
+
+   /**
+   * Get tags
+   * @return tags
+  **/
+  @Valid
+  @Schema(description = "")
+  public List<TagForCreateIpamScopeInput> getTags() {
+    return tags;
+  }
+
+  public void setTags(List<TagForCreateIpamScopeInput> tags) {
+    this.tags = tags;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -128,12 +161,13 @@ public class CreateIpamScopeRequest {
     return Objects.equals(this.description, createIpamScopeRequest.description) &&
         Objects.equals(this.ipamId, createIpamScopeRequest.ipamId) &&
         Objects.equals(this.ipamScopeName, createIpamScopeRequest.ipamScopeName) &&
-        Objects.equals(this.ipamScopeType, createIpamScopeRequest.ipamScopeType);
+        Objects.equals(this.ipamScopeType, createIpamScopeRequest.ipamScopeType) &&
+        Objects.equals(this.tags, createIpamScopeRequest.tags);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(description, ipamId, ipamScopeName, ipamScopeType);
+    return Objects.hash(description, ipamId, ipamScopeName, ipamScopeType, tags);
   }
 
 
@@ -146,6 +180,7 @@ public class CreateIpamScopeRequest {
     sb.append("    ipamId: ").append(toIndentedString(ipamId)).append("\n");
     sb.append("    ipamScopeName: ").append(toIndentedString(ipamScopeName)).append("\n");
     sb.append("    ipamScopeType: ").append(toIndentedString(ipamScopeType)).append("\n");
+    sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     sb.append("}");
     return sb.toString();
   }
