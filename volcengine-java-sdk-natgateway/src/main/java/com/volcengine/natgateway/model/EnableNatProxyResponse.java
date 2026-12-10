@@ -30,8 +30,29 @@ import javax.validation.Valid;
 
 
 public class EnableNatProxyResponse extends com.volcengine.model.AbstractResponse {
+  @SerializedName("ProxyRuleId")
+  private String proxyRuleId = null;
+
   @SerializedName("RequestId")
   private String requestId = null;
+
+  public EnableNatProxyResponse proxyRuleId(String proxyRuleId) {
+    this.proxyRuleId = proxyRuleId;
+    return this;
+  }
+
+   /**
+   * Get proxyRuleId
+   * @return proxyRuleId
+  **/
+  @Schema(description = "")
+  public String getProxyRuleId() {
+    return proxyRuleId;
+  }
+
+  public void setProxyRuleId(String proxyRuleId) {
+    this.proxyRuleId = proxyRuleId;
+  }
 
   public EnableNatProxyResponse requestId(String requestId) {
     this.requestId = requestId;
@@ -61,12 +82,13 @@ public class EnableNatProxyResponse extends com.volcengine.model.AbstractRespons
       return false;
     }
     EnableNatProxyResponse enableNatProxyResponse = (EnableNatProxyResponse) o;
-    return Objects.equals(this.requestId, enableNatProxyResponse.requestId);
+    return Objects.equals(this.proxyRuleId, enableNatProxyResponse.proxyRuleId) &&
+        Objects.equals(this.requestId, enableNatProxyResponse.requestId);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(requestId);
+    return Objects.hash(proxyRuleId, requestId);
   }
 
 
@@ -75,6 +97,7 @@ public class EnableNatProxyResponse extends com.volcengine.model.AbstractRespons
     StringBuilder sb = new StringBuilder();
     sb.append("class EnableNatProxyResponse {\n");
     
+    sb.append("    proxyRuleId: ").append(toIndentedString(proxyRuleId)).append("\n");
     sb.append("    requestId: ").append(toIndentedString(requestId)).append("\n");
     sb.append("}");
     return sb.toString();
