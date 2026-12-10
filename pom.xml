@@ -363,5 +363,6 @@
         <module>volcengine-java-sdk-vod20210101</module>
         <module>volcengine-java-sdk-vod20211201</module>
         <module>volcengine-java-sdk-vod</module>
+        <module>volcengine-java-sdk-vod20221201</module>
     </modules>
 </project>
