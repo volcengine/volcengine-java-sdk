@@ -358,5 +358,6 @@
         <module>volcengine-java-sdk-aidap</module>
         <module>volcengine-java-sdk-mse</module>
         <module>volcengine-java-sdk-bytehouse20250730</module>
+        <module>volcengine-java-sdk-vod20180101</module>
     </modules>
 </project>
