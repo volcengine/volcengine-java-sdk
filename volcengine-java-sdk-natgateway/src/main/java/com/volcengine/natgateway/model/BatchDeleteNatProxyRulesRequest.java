@@ -35,8 +35,8 @@ public class BatchDeleteNatProxyRulesRequest {
   @SerializedName("NatGatewayId")
   private String natGatewayId = null;
 
-  @SerializedName("RuleIds")
-  private List<String> ruleIds = null;
+  @SerializedName("ProxyRuleIds")
+  private List<String> proxyRuleIds = null;
 
   public BatchDeleteNatProxyRulesRequest natGatewayId(String natGatewayId) {
     this.natGatewayId = natGatewayId;
@@ -57,30 +57,30 @@ public class BatchDeleteNatProxyRulesRequest {
     this.natGatewayId = natGatewayId;
   }
 
-  public BatchDeleteNatProxyRulesRequest ruleIds(List<String> ruleIds) {
-    this.ruleIds = ruleIds;
+  public BatchDeleteNatProxyRulesRequest proxyRuleIds(List<String> proxyRuleIds) {
+    this.proxyRuleIds = proxyRuleIds;
     return this;
   }
 
-  public BatchDeleteNatProxyRulesRequest addRuleIdsItem(String ruleIdsItem) {
-    if (this.ruleIds == null) {
-      this.ruleIds = new ArrayList<String>();
+  public BatchDeleteNatProxyRulesRequest addProxyRuleIdsItem(String proxyRuleIdsItem) {
+    if (this.proxyRuleIds == null) {
+      this.proxyRuleIds = new ArrayList<String>();
     }
-    this.ruleIds.add(ruleIdsItem);
+    this.proxyRuleIds.add(proxyRuleIdsItem);
     return this;
   }
 
    /**
-   * Get ruleIds
-   * @return ruleIds
+   * Get proxyRuleIds
+   * @return proxyRuleIds
   **/
   @Schema(description = "")
-  public List<String> getRuleIds() {
-    return ruleIds;
+  public List<String> getProxyRuleIds() {
+    return proxyRuleIds;
   }
 
-  public void setRuleIds(List<String> ruleIds) {
-    this.ruleIds = ruleIds;
+  public void setProxyRuleIds(List<String> proxyRuleIds) {
+    this.proxyRuleIds = proxyRuleIds;
   }
 
 
@@ -94,12 +94,12 @@ public class BatchDeleteNatProxyRulesRequest {
     }
     BatchDeleteNatProxyRulesRequest batchDeleteNatProxyRulesRequest = (BatchDeleteNatProxyRulesRequest) o;
     return Objects.equals(this.natGatewayId, batchDeleteNatProxyRulesRequest.natGatewayId) &&
-        Objects.equals(this.ruleIds, batchDeleteNatProxyRulesRequest.ruleIds);
+        Objects.equals(this.proxyRuleIds, batchDeleteNatProxyRulesRequest.proxyRuleIds);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(natGatewayId, ruleIds);
+    return Objects.hash(natGatewayId, proxyRuleIds);
   }
 
 
@@ -109,7 +109,7 @@ public class BatchDeleteNatProxyRulesRequest {
     sb.append("class BatchDeleteNatProxyRulesRequest {\n");
     
     sb.append("    natGatewayId: ").append(toIndentedString(natGatewayId)).append("\n");
-    sb.append("    ruleIds: ").append(toIndentedString(ruleIds)).append("\n");
+    sb.append("    proxyRuleIds: ").append(toIndentedString(proxyRuleIds)).append("\n");
     sb.append("}");
     return sb.toString();
   }

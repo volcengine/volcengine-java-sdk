@@ -21,8 +21,6 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
@@ -36,7 +34,13 @@ public class CreateNatProxyRuleRequest {
   private String description = null;
 
   @SerializedName("DomainPatterns")
-  private List<String> domainPatterns = null;
+  private String domainPatterns = null;
+
+  @SerializedName("EgressType")
+  private String egressType = null;
+
+  @SerializedName("EipIds")
+  private String eipIds = null;
 
   @SerializedName("NatGatewayId")
   private String natGatewayId = null;
@@ -44,14 +48,14 @@ public class CreateNatProxyRuleRequest {
   @SerializedName("Priority")
   private Integer priority = null;
 
-  @SerializedName("RuleAction")
-  private String ruleAction = null;
+  @SerializedName("ProxyRuleAction")
+  private String proxyRuleAction = null;
 
-  @SerializedName("RuleName")
-  private String ruleName = null;
+  @SerializedName("ProxyRuleName")
+  private String proxyRuleName = null;
 
   @SerializedName("SourceCidrs")
-  private List<String> sourceCidrs = null;
+  private String sourceCidrs = null;
 
   public CreateNatProxyRuleRequest description(String description) {
     this.description = description;
@@ -71,16 +75,8 @@ public class CreateNatProxyRuleRequest {
     this.description = description;
   }
 
-  public CreateNatProxyRuleRequest domainPatterns(List<String> domainPatterns) {
+  public CreateNatProxyRuleRequest domainPatterns(String domainPatterns) {
     this.domainPatterns = domainPatterns;
-    return this;
-  }
-
-  public CreateNatProxyRuleRequest addDomainPatternsItem(String domainPatternsItem) {
-    if (this.domainPatterns == null) {
-      this.domainPatterns = new ArrayList<String>();
-    }
-    this.domainPatterns.add(domainPatternsItem);
     return this;
   }
 
@@ -89,12 +85,50 @@ public class CreateNatProxyRuleRequest {
    * @return domainPatterns
   **/
   @Schema(description = "")
-  public List<String> getDomainPatterns() {
+  public String getDomainPatterns() {
     return domainPatterns;
   }
 
-  public void setDomainPatterns(List<String> domainPatterns) {
+  public void setDomainPatterns(String domainPatterns) {
     this.domainPatterns = domainPatterns;
+  }
+
+  public CreateNatProxyRuleRequest egressType(String egressType) {
+    this.egressType = egressType;
+    return this;
+  }
+
+   /**
+   * Get egressType
+   * @return egressType
+  **/
+  @NotNull
+  @Schema(required = true, description = "")
+  public String getEgressType() {
+    return egressType;
+  }
+
+  public void setEgressType(String egressType) {
+    this.egressType = egressType;
+  }
+
+  public CreateNatProxyRuleRequest eipIds(String eipIds) {
+    this.eipIds = eipIds;
+    return this;
+  }
+
+   /**
+   * Get eipIds
+   * @return eipIds
+  **/
+  @NotNull
+  @Schema(required = true, description = "")
+  public String getEipIds() {
+    return eipIds;
+  }
+
+  public void setEipIds(String eipIds) {
+    this.eipIds = eipIds;
   }
 
   public CreateNatProxyRuleRequest natGatewayId(String natGatewayId) {
@@ -135,53 +169,45 @@ public class CreateNatProxyRuleRequest {
     this.priority = priority;
   }
 
-  public CreateNatProxyRuleRequest ruleAction(String ruleAction) {
-    this.ruleAction = ruleAction;
+  public CreateNatProxyRuleRequest proxyRuleAction(String proxyRuleAction) {
+    this.proxyRuleAction = proxyRuleAction;
     return this;
   }
 
    /**
-   * Get ruleAction
-   * @return ruleAction
+   * Get proxyRuleAction
+   * @return proxyRuleAction
   **/
   @NotNull
   @Schema(required = true, description = "")
-  public String getRuleAction() {
-    return ruleAction;
+  public String getProxyRuleAction() {
+    return proxyRuleAction;
   }
 
-  public void setRuleAction(String ruleAction) {
-    this.ruleAction = ruleAction;
+  public void setProxyRuleAction(String proxyRuleAction) {
+    this.proxyRuleAction = proxyRuleAction;
   }
 
-  public CreateNatProxyRuleRequest ruleName(String ruleName) {
-    this.ruleName = ruleName;
+  public CreateNatProxyRuleRequest proxyRuleName(String proxyRuleName) {
+    this.proxyRuleName = proxyRuleName;
     return this;
   }
 
    /**
-   * Get ruleName
-   * @return ruleName
+   * Get proxyRuleName
+   * @return proxyRuleName
   **/
   @Schema(description = "")
-  public String getRuleName() {
-    return ruleName;
+  public String getProxyRuleName() {
+    return proxyRuleName;
   }
 
-  public void setRuleName(String ruleName) {
-    this.ruleName = ruleName;
+  public void setProxyRuleName(String proxyRuleName) {
+    this.proxyRuleName = proxyRuleName;
   }
 
-  public CreateNatProxyRuleRequest sourceCidrs(List<String> sourceCidrs) {
+  public CreateNatProxyRuleRequest sourceCidrs(String sourceCidrs) {
     this.sourceCidrs = sourceCidrs;
-    return this;
-  }
-
-  public CreateNatProxyRuleRequest addSourceCidrsItem(String sourceCidrsItem) {
-    if (this.sourceCidrs == null) {
-      this.sourceCidrs = new ArrayList<String>();
-    }
-    this.sourceCidrs.add(sourceCidrsItem);
     return this;
   }
 
@@ -190,11 +216,11 @@ public class CreateNatProxyRuleRequest {
    * @return sourceCidrs
   **/
   @Schema(description = "")
-  public List<String> getSourceCidrs() {
+  public String getSourceCidrs() {
     return sourceCidrs;
   }
 
-  public void setSourceCidrs(List<String> sourceCidrs) {
+  public void setSourceCidrs(String sourceCidrs) {
     this.sourceCidrs = sourceCidrs;
   }
 
@@ -210,16 +236,18 @@ public class CreateNatProxyRuleRequest {
     CreateNatProxyRuleRequest createNatProxyRuleRequest = (CreateNatProxyRuleRequest) o;
     return Objects.equals(this.description, createNatProxyRuleRequest.description) &&
         Objects.equals(this.domainPatterns, createNatProxyRuleRequest.domainPatterns) &&
+        Objects.equals(this.egressType, createNatProxyRuleRequest.egressType) &&
+        Objects.equals(this.eipIds, createNatProxyRuleRequest.eipIds) &&
         Objects.equals(this.natGatewayId, createNatProxyRuleRequest.natGatewayId) &&
         Objects.equals(this.priority, createNatProxyRuleRequest.priority) &&
-        Objects.equals(this.ruleAction, createNatProxyRuleRequest.ruleAction) &&
-        Objects.equals(this.ruleName, createNatProxyRuleRequest.ruleName) &&
+        Objects.equals(this.proxyRuleAction, createNatProxyRuleRequest.proxyRuleAction) &&
+        Objects.equals(this.proxyRuleName, createNatProxyRuleRequest.proxyRuleName) &&
         Objects.equals(this.sourceCidrs, createNatProxyRuleRequest.sourceCidrs);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(description, domainPatterns, natGatewayId, priority, ruleAction, ruleName, sourceCidrs);
+    return Objects.hash(description, domainPatterns, egressType, eipIds, natGatewayId, priority, proxyRuleAction, proxyRuleName, sourceCidrs);
   }
 
 
@@ -230,10 +258,12 @@ public class CreateNatProxyRuleRequest {
     
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    domainPatterns: ").append(toIndentedString(domainPatterns)).append("\n");
+    sb.append("    egressType: ").append(toIndentedString(egressType)).append("\n");
+    sb.append("    eipIds: ").append(toIndentedString(eipIds)).append("\n");
     sb.append("    natGatewayId: ").append(toIndentedString(natGatewayId)).append("\n");
     sb.append("    priority: ").append(toIndentedString(priority)).append("\n");
-    sb.append("    ruleAction: ").append(toIndentedString(ruleAction)).append("\n");
-    sb.append("    ruleName: ").append(toIndentedString(ruleName)).append("\n");
+    sb.append("    proxyRuleAction: ").append(toIndentedString(proxyRuleAction)).append("\n");
+    sb.append("    proxyRuleName: ").append(toIndentedString(proxyRuleName)).append("\n");
     sb.append("    sourceCidrs: ").append(toIndentedString(sourceCidrs)).append("\n");
     sb.append("}");
     return sb.toString();
