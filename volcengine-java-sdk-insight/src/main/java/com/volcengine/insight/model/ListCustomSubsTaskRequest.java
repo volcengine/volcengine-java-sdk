@@ -34,7 +34,7 @@ public class ListCustomSubsTaskRequest {
   private Long pageNum = null;
 
   @SerializedName("PageSize")
-  private String pageSize = null;
+  private Long pageSize = null;
 
   @SerializedName("Status")
   private Integer status = null;
@@ -60,7 +60,7 @@ public class ListCustomSubsTaskRequest {
     this.pageNum = pageNum;
   }
 
-  public ListCustomSubsTaskRequest pageSize(String pageSize) {
+  public ListCustomSubsTaskRequest pageSize(Long pageSize) {
     this.pageSize = pageSize;
     return this;
   }
@@ -70,11 +70,11 @@ public class ListCustomSubsTaskRequest {
    * @return pageSize
   **/
   @Schema(description = "")
-  public String getPageSize() {
+  public Long getPageSize() {
     return pageSize;
   }
 
-  public void setPageSize(String pageSize) {
+  public void setPageSize(Long pageSize) {
     this.pageSize = pageSize;
   }
 
