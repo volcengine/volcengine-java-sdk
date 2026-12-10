@@ -30,172 +30,25 @@ import javax.validation.Valid;
 
 
 public class VideoOptionForStartExecutionInput {
-  @SerializedName("AspectRatio")
-  private String aspectRatio = null;
+  @SerializedName("EncodeMode")
+  private String encodeMode = null;
 
-  @SerializedName("Duration")
-  private Integer duration = null;
-
-  @SerializedName("FixedCamera")
-  private Boolean fixedCamera = null;
-
-  @SerializedName("Fps")
-  private Integer fps = null;
-
-  @SerializedName("Model")
-  private String model = null;
-
-  @SerializedName("Resolution")
-  private String resolution = null;
-
-  @SerializedName("Seed")
-  private String seed = null;
-
-  @SerializedName("Watermark")
-  private Boolean watermark = null;
-
-  public VideoOptionForStartExecutionInput aspectRatio(String aspectRatio) {
-    this.aspectRatio = aspectRatio;
+  public VideoOptionForStartExecutionInput encodeMode(String encodeMode) {
+    this.encodeMode = encodeMode;
     return this;
   }
 
    /**
-   * Get aspectRatio
-   * @return aspectRatio
+   * Get encodeMode
+   * @return encodeMode
   **/
   @Schema(description = "")
-  public String getAspectRatio() {
-    return aspectRatio;
+  public String getEncodeMode() {
+    return encodeMode;
   }
 
-  public void setAspectRatio(String aspectRatio) {
-    this.aspectRatio = aspectRatio;
-  }
-
-  public VideoOptionForStartExecutionInput duration(Integer duration) {
-    this.duration = duration;
-    return this;
-  }
-
-   /**
-   * Get duration
-   * @return duration
-  **/
-  @Schema(description = "")
-  public Integer getDuration() {
-    return duration;
-  }
-
-  public void setDuration(Integer duration) {
-    this.duration = duration;
-  }
-
-  public VideoOptionForStartExecutionInput fixedCamera(Boolean fixedCamera) {
-    this.fixedCamera = fixedCamera;
-    return this;
-  }
-
-   /**
-   * Get fixedCamera
-   * @return fixedCamera
-  **/
-  @Schema(description = "")
-  public Boolean isFixedCamera() {
-    return fixedCamera;
-  }
-
-  public void setFixedCamera(Boolean fixedCamera) {
-    this.fixedCamera = fixedCamera;
-  }
-
-  public VideoOptionForStartExecutionInput fps(Integer fps) {
-    this.fps = fps;
-    return this;
-  }
-
-   /**
-   * Get fps
-   * @return fps
-  **/
-  @Schema(description = "")
-  public Integer getFps() {
-    return fps;
-  }
-
-  public void setFps(Integer fps) {
-    this.fps = fps;
-  }
-
-  public VideoOptionForStartExecutionInput model(String model) {
-    this.model = model;
-    return this;
-  }
-
-   /**
-   * Get model
-   * @return model
-  **/
-  @Schema(description = "")
-  public String getModel() {
-    return model;
-  }
-
-  public void setModel(String model) {
-    this.model = model;
-  }
-
-  public VideoOptionForStartExecutionInput resolution(String resolution) {
-    this.resolution = resolution;
-    return this;
-  }
-
-   /**
-   * Get resolution
-   * @return resolution
-  **/
-  @Schema(description = "")
-  public String getResolution() {
-    return resolution;
-  }
-
-  public void setResolution(String resolution) {
-    this.resolution = resolution;
-  }
-
-  public VideoOptionForStartExecutionInput seed(String seed) {
-    this.seed = seed;
-    return this;
-  }
-
-   /**
-   * Get seed
-   * @return seed
-  **/
-  @Schema(description = "")
-  public String getSeed() {
-    return seed;
-  }
-
-  public void setSeed(String seed) {
-    this.seed = seed;
-  }
-
-  public VideoOptionForStartExecutionInput watermark(Boolean watermark) {
-    this.watermark = watermark;
-    return this;
-  }
-
-   /**
-   * Get watermark
-   * @return watermark
-  **/
-  @Schema(description = "")
-  public Boolean isWatermark() {
-    return watermark;
-  }
-
-  public void setWatermark(Boolean watermark) {
-    this.watermark = watermark;
+  public void setEncodeMode(String encodeMode) {
+    this.encodeMode = encodeMode;
   }
 
 
@@ -208,19 +61,12 @@ public class VideoOptionForStartExecutionInput {
       return false;
     }
     VideoOptionForStartExecutionInput videoOptionForStartExecutionInput = (VideoOptionForStartExecutionInput) o;
-    return Objects.equals(this.aspectRatio, videoOptionForStartExecutionInput.aspectRatio) &&
-        Objects.equals(this.duration, videoOptionForStartExecutionInput.duration) &&
-        Objects.equals(this.fixedCamera, videoOptionForStartExecutionInput.fixedCamera) &&
-        Objects.equals(this.fps, videoOptionForStartExecutionInput.fps) &&
-        Objects.equals(this.model, videoOptionForStartExecutionInput.model) &&
-        Objects.equals(this.resolution, videoOptionForStartExecutionInput.resolution) &&
-        Objects.equals(this.seed, videoOptionForStartExecutionInput.seed) &&
-        Objects.equals(this.watermark, videoOptionForStartExecutionInput.watermark);
+    return Objects.equals(this.encodeMode, videoOptionForStartExecutionInput.encodeMode);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(aspectRatio, duration, fixedCamera, fps, model, resolution, seed, watermark);
+    return Objects.hash(encodeMode);
   }
 
 
@@ -229,14 +75,7 @@ public class VideoOptionForStartExecutionInput {
     StringBuilder sb = new StringBuilder();
     sb.append("class VideoOptionForStartExecutionInput {\n");
     
-    sb.append("    aspectRatio: ").append(toIndentedString(aspectRatio)).append("\n");
-    sb.append("    duration: ").append(toIndentedString(duration)).append("\n");
-    sb.append("    fixedCamera: ").append(toIndentedString(fixedCamera)).append("\n");
-    sb.append("    fps: ").append(toIndentedString(fps)).append("\n");
-    sb.append("    model: ").append(toIndentedString(model)).append("\n");
-    sb.append("    resolution: ").append(toIndentedString(resolution)).append("\n");
-    sb.append("    seed: ").append(toIndentedString(seed)).append("\n");
-    sb.append("    watermark: ").append(toIndentedString(watermark)).append("\n");
+    sb.append("    encodeMode: ").append(toIndentedString(encodeMode)).append("\n");
     sb.append("}");
     return sb.toString();
   }
