@@ -36,14 +36,23 @@ public class ModifyNatProxyRuleAttributesRequest {
   @SerializedName("DomainPatterns")
   private String domainPatterns = null;
 
+  @SerializedName("EgressType")
+  private String egressType = null;
+
+  @SerializedName("EipIds")
+  private String eipIds = null;
+
+  @SerializedName("Priority")
+  private Integer priority = null;
+
   @SerializedName("ProxyRuleAction")
   private String proxyRuleAction = null;
 
-  @SerializedName("RuleId")
-  private String ruleId = null;
+  @SerializedName("ProxyRuleId")
+  private String proxyRuleId = null;
 
-  @SerializedName("RuleName")
-  private String ruleName = null;
+  @SerializedName("ProxyRuleName")
+  private String proxyRuleName = null;
 
   @SerializedName("SourceCidrs")
   private String sourceCidrs = null;
@@ -84,6 +93,61 @@ public class ModifyNatProxyRuleAttributesRequest {
     this.domainPatterns = domainPatterns;
   }
 
+  public ModifyNatProxyRuleAttributesRequest egressType(String egressType) {
+    this.egressType = egressType;
+    return this;
+  }
+
+   /**
+   * Get egressType
+   * @return egressType
+  **/
+  @Schema(description = "")
+  public String getEgressType() {
+    return egressType;
+  }
+
+  public void setEgressType(String egressType) {
+    this.egressType = egressType;
+  }
+
+  public ModifyNatProxyRuleAttributesRequest eipIds(String eipIds) {
+    this.eipIds = eipIds;
+    return this;
+  }
+
+   /**
+   * Get eipIds
+   * @return eipIds
+  **/
+  @NotNull
+  @Schema(required = true, description = "")
+  public String getEipIds() {
+    return eipIds;
+  }
+
+  public void setEipIds(String eipIds) {
+    this.eipIds = eipIds;
+  }
+
+  public ModifyNatProxyRuleAttributesRequest priority(Integer priority) {
+    this.priority = priority;
+    return this;
+  }
+
+   /**
+   * Get priority
+   * @return priority
+  **/
+  @Schema(description = "")
+  public Integer getPriority() {
+    return priority;
+  }
+
+  public void setPriority(Integer priority) {
+    this.priority = priority;
+  }
+
   public ModifyNatProxyRuleAttributesRequest proxyRuleAction(String proxyRuleAction) {
     this.proxyRuleAction = proxyRuleAction;
     return this;
@@ -102,41 +166,41 @@ public class ModifyNatProxyRuleAttributesRequest {
     this.proxyRuleAction = proxyRuleAction;
   }
 
-  public ModifyNatProxyRuleAttributesRequest ruleId(String ruleId) {
-    this.ruleId = ruleId;
+  public ModifyNatProxyRuleAttributesRequest proxyRuleId(String proxyRuleId) {
+    this.proxyRuleId = proxyRuleId;
     return this;
   }
 
    /**
-   * Get ruleId
-   * @return ruleId
+   * Get proxyRuleId
+   * @return proxyRuleId
   **/
   @NotNull
   @Schema(required = true, description = "")
-  public String getRuleId() {
-    return ruleId;
+  public String getProxyRuleId() {
+    return proxyRuleId;
   }
 
-  public void setRuleId(String ruleId) {
-    this.ruleId = ruleId;
+  public void setProxyRuleId(String proxyRuleId) {
+    this.proxyRuleId = proxyRuleId;
   }
 
-  public ModifyNatProxyRuleAttributesRequest ruleName(String ruleName) {
-    this.ruleName = ruleName;
+  public ModifyNatProxyRuleAttributesRequest proxyRuleName(String proxyRuleName) {
+    this.proxyRuleName = proxyRuleName;
     return this;
   }
 
    /**
-   * Get ruleName
-   * @return ruleName
+   * Get proxyRuleName
+   * @return proxyRuleName
   **/
   @Schema(description = "")
-  public String getRuleName() {
-    return ruleName;
+  public String getProxyRuleName() {
+    return proxyRuleName;
   }
 
-  public void setRuleName(String ruleName) {
-    this.ruleName = ruleName;
+  public void setProxyRuleName(String proxyRuleName) {
+    this.proxyRuleName = proxyRuleName;
   }
 
   public ModifyNatProxyRuleAttributesRequest sourceCidrs(String sourceCidrs) {
@@ -169,15 +233,18 @@ public class ModifyNatProxyRuleAttributesRequest {
     ModifyNatProxyRuleAttributesRequest modifyNatProxyRuleAttributesRequest = (ModifyNatProxyRuleAttributesRequest) o;
     return Objects.equals(this.description, modifyNatProxyRuleAttributesRequest.description) &&
         Objects.equals(this.domainPatterns, modifyNatProxyRuleAttributesRequest.domainPatterns) &&
+        Objects.equals(this.egressType, modifyNatProxyRuleAttributesRequest.egressType) &&
+        Objects.equals(this.eipIds, modifyNatProxyRuleAttributesRequest.eipIds) &&
+        Objects.equals(this.priority, modifyNatProxyRuleAttributesRequest.priority) &&
         Objects.equals(this.proxyRuleAction, modifyNatProxyRuleAttributesRequest.proxyRuleAction) &&
-        Objects.equals(this.ruleId, modifyNatProxyRuleAttributesRequest.ruleId) &&
-        Objects.equals(this.ruleName, modifyNatProxyRuleAttributesRequest.ruleName) &&
+        Objects.equals(this.proxyRuleId, modifyNatProxyRuleAttributesRequest.proxyRuleId) &&
+        Objects.equals(this.proxyRuleName, modifyNatProxyRuleAttributesRequest.proxyRuleName) &&
         Objects.equals(this.sourceCidrs, modifyNatProxyRuleAttributesRequest.sourceCidrs);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(description, domainPatterns, proxyRuleAction, ruleId, ruleName, sourceCidrs);
+    return Objects.hash(description, domainPatterns, egressType, eipIds, priority, proxyRuleAction, proxyRuleId, proxyRuleName, sourceCidrs);
   }
 
 
@@ -188,9 +255,12 @@ public class ModifyNatProxyRuleAttributesRequest {
     
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    domainPatterns: ").append(toIndentedString(domainPatterns)).append("\n");
+    sb.append("    egressType: ").append(toIndentedString(egressType)).append("\n");
+    sb.append("    eipIds: ").append(toIndentedString(eipIds)).append("\n");
+    sb.append("    priority: ").append(toIndentedString(priority)).append("\n");
     sb.append("    proxyRuleAction: ").append(toIndentedString(proxyRuleAction)).append("\n");
-    sb.append("    ruleId: ").append(toIndentedString(ruleId)).append("\n");
-    sb.append("    ruleName: ").append(toIndentedString(ruleName)).append("\n");
+    sb.append("    proxyRuleId: ").append(toIndentedString(proxyRuleId)).append("\n");
+    sb.append("    proxyRuleName: ").append(toIndentedString(proxyRuleName)).append("\n");
     sb.append("    sourceCidrs: ").append(toIndentedString(sourceCidrs)).append("\n");
     sb.append("}");
     return sb.toString();

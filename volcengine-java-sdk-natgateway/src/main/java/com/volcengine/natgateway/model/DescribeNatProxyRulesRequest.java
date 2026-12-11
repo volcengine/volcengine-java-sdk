@@ -41,8 +41,8 @@ public class DescribeNatProxyRulesRequest {
   @SerializedName("PageSize")
   private Integer pageSize = null;
 
-  @SerializedName("RuleIds")
-  private List<String> ruleIds = null;
+  @SerializedName("ProxyRuleIds")
+  private List<String> proxyRuleIds = null;
 
   public DescribeNatProxyRulesRequest natGatewayId(String natGatewayId) {
     this.natGatewayId = natGatewayId;
@@ -99,30 +99,30 @@ public class DescribeNatProxyRulesRequest {
     this.pageSize = pageSize;
   }
 
-  public DescribeNatProxyRulesRequest ruleIds(List<String> ruleIds) {
-    this.ruleIds = ruleIds;
+  public DescribeNatProxyRulesRequest proxyRuleIds(List<String> proxyRuleIds) {
+    this.proxyRuleIds = proxyRuleIds;
     return this;
   }
 
-  public DescribeNatProxyRulesRequest addRuleIdsItem(String ruleIdsItem) {
-    if (this.ruleIds == null) {
-      this.ruleIds = new ArrayList<String>();
+  public DescribeNatProxyRulesRequest addProxyRuleIdsItem(String proxyRuleIdsItem) {
+    if (this.proxyRuleIds == null) {
+      this.proxyRuleIds = new ArrayList<String>();
     }
-    this.ruleIds.add(ruleIdsItem);
+    this.proxyRuleIds.add(proxyRuleIdsItem);
     return this;
   }
 
    /**
-   * Get ruleIds
-   * @return ruleIds
+   * Get proxyRuleIds
+   * @return proxyRuleIds
   **/
   @Schema(description = "")
-  public List<String> getRuleIds() {
-    return ruleIds;
+  public List<String> getProxyRuleIds() {
+    return proxyRuleIds;
   }
 
-  public void setRuleIds(List<String> ruleIds) {
-    this.ruleIds = ruleIds;
+  public void setProxyRuleIds(List<String> proxyRuleIds) {
+    this.proxyRuleIds = proxyRuleIds;
   }
 
 
@@ -138,12 +138,12 @@ public class DescribeNatProxyRulesRequest {
     return Objects.equals(this.natGatewayId, describeNatProxyRulesRequest.natGatewayId) &&
         Objects.equals(this.pageNumber, describeNatProxyRulesRequest.pageNumber) &&
         Objects.equals(this.pageSize, describeNatProxyRulesRequest.pageSize) &&
-        Objects.equals(this.ruleIds, describeNatProxyRulesRequest.ruleIds);
+        Objects.equals(this.proxyRuleIds, describeNatProxyRulesRequest.proxyRuleIds);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(natGatewayId, pageNumber, pageSize, ruleIds);
+    return Objects.hash(natGatewayId, pageNumber, pageSize, proxyRuleIds);
   }
 
 
@@ -155,7 +155,7 @@ public class DescribeNatProxyRulesRequest {
     sb.append("    natGatewayId: ").append(toIndentedString(natGatewayId)).append("\n");
     sb.append("    pageNumber: ").append(toIndentedString(pageNumber)).append("\n");
     sb.append("    pageSize: ").append(toIndentedString(pageSize)).append("\n");
-    sb.append("    ruleIds: ").append(toIndentedString(ruleIds)).append("\n");
+    sb.append("    proxyRuleIds: ").append(toIndentedString(proxyRuleIds)).append("\n");
     sb.append("}");
     return sb.toString();
   }
