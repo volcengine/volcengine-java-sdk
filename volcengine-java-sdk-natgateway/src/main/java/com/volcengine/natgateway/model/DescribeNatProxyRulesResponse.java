@@ -19,8 +19,11 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import com.volcengine.natgateway.model.NatProxyRuleForDescribeNatProxyRulesOutput;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
@@ -30,8 +33,38 @@ import javax.validation.Valid;
 
 
 public class DescribeNatProxyRulesResponse extends com.volcengine.model.AbstractResponse {
+  @SerializedName("NatProxyRules")
+  private List<NatProxyRuleForDescribeNatProxyRulesOutput> natProxyRules = null;
+
   @SerializedName("RequestId")
   private String requestId = null;
+
+  public DescribeNatProxyRulesResponse natProxyRules(List<NatProxyRuleForDescribeNatProxyRulesOutput> natProxyRules) {
+    this.natProxyRules = natProxyRules;
+    return this;
+  }
+
+  public DescribeNatProxyRulesResponse addNatProxyRulesItem(NatProxyRuleForDescribeNatProxyRulesOutput natProxyRulesItem) {
+    if (this.natProxyRules == null) {
+      this.natProxyRules = new ArrayList<NatProxyRuleForDescribeNatProxyRulesOutput>();
+    }
+    this.natProxyRules.add(natProxyRulesItem);
+    return this;
+  }
+
+   /**
+   * Get natProxyRules
+   * @return natProxyRules
+  **/
+  @Valid
+  @Schema(description = "")
+  public List<NatProxyRuleForDescribeNatProxyRulesOutput> getNatProxyRules() {
+    return natProxyRules;
+  }
+
+  public void setNatProxyRules(List<NatProxyRuleForDescribeNatProxyRulesOutput> natProxyRules) {
+    this.natProxyRules = natProxyRules;
+  }
 
   public DescribeNatProxyRulesResponse requestId(String requestId) {
     this.requestId = requestId;
@@ -61,12 +94,13 @@ public class DescribeNatProxyRulesResponse extends com.volcengine.model.Abstract
       return false;
     }
     DescribeNatProxyRulesResponse describeNatProxyRulesResponse = (DescribeNatProxyRulesResponse) o;
-    return Objects.equals(this.requestId, describeNatProxyRulesResponse.requestId);
+    return Objects.equals(this.natProxyRules, describeNatProxyRulesResponse.natProxyRules) &&
+        Objects.equals(this.requestId, describeNatProxyRulesResponse.requestId);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(requestId);
+    return Objects.hash(natProxyRules, requestId);
   }
 
 
@@ -75,6 +109,7 @@ public class DescribeNatProxyRulesResponse extends com.volcengine.model.Abstract
     StringBuilder sb = new StringBuilder();
     sb.append("class DescribeNatProxyRulesResponse {\n");
     
+    sb.append("    natProxyRules: ").append(toIndentedString(natProxyRules)).append("\n");
     sb.append("    requestId: ").append(toIndentedString(requestId)).append("\n");
     sb.append("}");
     return sb.toString();
