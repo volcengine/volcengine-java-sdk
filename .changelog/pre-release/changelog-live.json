@@ -1,0 +1,32 @@
+{
+  "actions": [
+    "StopGenTask",
+    "CreateGenTask",
+    "UpdateTemplate",
+    "DisableLiveStream",
+    "GetMaterial",
+    "ApplyMaterialUpload",
+    "CreateTemporaryApiKey",
+    "StopLiveStream",
+    "ApplyLiveStreamAudience",
+    "GetTemplate",
+    "UpdateGenTask",
+    "GenerateTemplatePreview",
+    "CreateLiveStream",
+    "UpdateLiveStreamRelays",
+    "DeleteLiveStream",
+    "ListGenTasks",
+    "ListLiveStreams",
+    "CompleteMaterialUpload",
+    "DeleteTemplate",
+    "GetLiveStream",
+    "ListTemplates",
+    "CreateTemplate",
+    "GetUserDefaultConfig",
+    "EnableLiveStream",
+    "GetGenTask"
+  ],
+  "description": "LIVE: 新增 CreateGenTask, GetLiveStream, ListTemplates, StopLiveStream, UpdateLiveStreamRelays, UpdateTemplate, CreateTemplate, DeleteLiveStream, GetUserDefaultConfig, ListGenTasks, ListLiveStreams, ApplyLiveStreamAudience, CompleteMaterialUpload, DeleteTemplate, DisableLiveStream, EnableLiveStream, GenerateTemplatePreview, GetGenTask, GetMaterial, GetTemplate, ApplyMaterialUpload, CreateLiveStream, CreateTemporaryApiKey, StopGenTask, UpdateGenTask",
+  "modules": "service/live",
+  "type": "feature"
+}

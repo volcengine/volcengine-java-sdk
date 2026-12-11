@@ -4,7 +4,7 @@
     <groupId>com.volcengine</groupId>
     <artifactId>volcengine-java-sdk</artifactId>
     <packaging>pom</packaging>
-    <version>2.0.40</version>
+    <version>2.0.41</version>
     <name>volcengine-java-sdk</name>
     <url>https://github.com/volcengine/volcengine-java-sdk</url>
     <description>Volcengine unified Java SDK covering all current cloud services. New projects should use volcengine-java-sdk-* modules; the legacy com.volcengine:volc-sdk-java remains supported for existing integrations.</description>
@@ -368,5 +368,6 @@
         <module>volcengine-java-sdk-vod20230201</module>
         <module>volcengine-java-sdk-vod20230701</module>
         <module>volcengine-java-sdk-vod20250303</module>
+        <module>volcengine-java-sdk-live20261106</module>
     </modules>
 </project>
