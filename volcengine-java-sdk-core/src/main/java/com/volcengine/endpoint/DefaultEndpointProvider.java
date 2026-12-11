@@ -972,6 +972,14 @@ public class DefaultEndpointProvider implements EndpointResolver {
                 ENDPOINT,
                 createRegionEndpointMap()
         ));
+        // --------------------------- live ---------------------------
+        DEFAULT_ENDPOINT_MAP.put("live", new ServiceEndpointInfo(
+                "live",
+                true,
+                "",
+                ENDPOINT,
+                createRegionEndpointMap()
+        ));
     }
 
     // 创建区域端点映射的辅助方法
