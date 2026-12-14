@@ -14,6 +14,16 @@ package com.volcengine.live20261106.model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import com.google.gson.TypeAdapter;
+import com.google.gson.annotations.JsonAdapter;
+import com.google.gson.annotations.SerializedName;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonWriter;
+import com.volcengine.live20261106.model.RelayForUpdateLiveStreamRelaysOutput;
+import io.swagger.v3.oas.annotations.media.Schema;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
@@ -23,6 +33,57 @@ import javax.validation.Valid;
 
 
 public class UpdateLiveStreamRelaysResponse extends com.volcengine.model.AbstractResponse {
+  @SerializedName("Relays")
+  private List<RelayForUpdateLiveStreamRelaysOutput> relays = null;
+
+  @SerializedName("Stream")
+  private String stream = null;
+
+  public UpdateLiveStreamRelaysResponse relays(List<RelayForUpdateLiveStreamRelaysOutput> relays) {
+    this.relays = relays;
+    return this;
+  }
+
+  public UpdateLiveStreamRelaysResponse addRelaysItem(RelayForUpdateLiveStreamRelaysOutput relaysItem) {
+    if (this.relays == null) {
+      this.relays = new ArrayList<RelayForUpdateLiveStreamRelaysOutput>();
+    }
+    this.relays.add(relaysItem);
+    return this;
+  }
+
+   /**
+   * Get relays
+   * @return relays
+  **/
+  @Valid
+  @Schema(description = "")
+  public List<RelayForUpdateLiveStreamRelaysOutput> getRelays() {
+    return relays;
+  }
+
+  public void setRelays(List<RelayForUpdateLiveStreamRelaysOutput> relays) {
+    this.relays = relays;
+  }
+
+  public UpdateLiveStreamRelaysResponse stream(String stream) {
+    this.stream = stream;
+    return this;
+  }
+
+   /**
+   * Get stream
+   * @return stream
+  **/
+  @Schema(description = "")
+  public String getStream() {
+    return stream;
+  }
+
+  public void setStream(String stream) {
+    this.stream = stream;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -32,12 +93,14 @@ public class UpdateLiveStreamRelaysResponse extends com.volcengine.model.Abstrac
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    return true;
+    UpdateLiveStreamRelaysResponse updateLiveStreamRelaysResponse = (UpdateLiveStreamRelaysResponse) o;
+    return Objects.equals(this.relays, updateLiveStreamRelaysResponse.relays) &&
+        Objects.equals(this.stream, updateLiveStreamRelaysResponse.stream);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash();
+    return Objects.hash(relays, stream);
   }
 
 
@@ -46,6 +109,8 @@ public class UpdateLiveStreamRelaysResponse extends com.volcengine.model.Abstrac
     StringBuilder sb = new StringBuilder();
     sb.append("class UpdateLiveStreamRelaysResponse {\n");
     
+    sb.append("    relays: ").append(toIndentedString(relays)).append("\n");
+    sb.append("    stream: ").append(toIndentedString(stream)).append("\n");
     sb.append("}");
     return sb.toString();
   }

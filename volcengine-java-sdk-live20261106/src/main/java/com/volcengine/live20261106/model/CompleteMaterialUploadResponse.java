@@ -14,6 +14,13 @@ package com.volcengine.live20261106.model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import com.google.gson.TypeAdapter;
+import com.google.gson.annotations.JsonAdapter;
+import com.google.gson.annotations.SerializedName;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonWriter;
+import io.swagger.v3.oas.annotations.media.Schema;
+import java.io.IOException;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
@@ -23,6 +30,153 @@ import javax.validation.Valid;
 
 
 public class CompleteMaterialUploadResponse extends com.volcengine.model.AbstractResponse {
+  @SerializedName("FailureCode")
+  private String failureCode = null;
+
+  @SerializedName("FailureReason")
+  private String failureReason = null;
+
+  @SerializedName("ImageExpiresAt")
+  private Long imageExpiresAt = null;
+
+  @SerializedName("ImageURL")
+  private String imageURL = null;
+
+  @SerializedName("MaterialID")
+  private String materialID = null;
+
+  @SerializedName("Model")
+  private String model = null;
+
+  @SerializedName("ProcessStatus")
+  private String processStatus = null;
+
+  public CompleteMaterialUploadResponse failureCode(String failureCode) {
+    this.failureCode = failureCode;
+    return this;
+  }
+
+   /**
+   * Get failureCode
+   * @return failureCode
+  **/
+  @Schema(description = "")
+  public String getFailureCode() {
+    return failureCode;
+  }
+
+  public void setFailureCode(String failureCode) {
+    this.failureCode = failureCode;
+  }
+
+  public CompleteMaterialUploadResponse failureReason(String failureReason) {
+    this.failureReason = failureReason;
+    return this;
+  }
+
+   /**
+   * Get failureReason
+   * @return failureReason
+  **/
+  @Schema(description = "")
+  public String getFailureReason() {
+    return failureReason;
+  }
+
+  public void setFailureReason(String failureReason) {
+    this.failureReason = failureReason;
+  }
+
+  public CompleteMaterialUploadResponse imageExpiresAt(Long imageExpiresAt) {
+    this.imageExpiresAt = imageExpiresAt;
+    return this;
+  }
+
+   /**
+   * Get imageExpiresAt
+   * @return imageExpiresAt
+  **/
+  @Schema(description = "")
+  public Long getImageExpiresAt() {
+    return imageExpiresAt;
+  }
+
+  public void setImageExpiresAt(Long imageExpiresAt) {
+    this.imageExpiresAt = imageExpiresAt;
+  }
+
+  public CompleteMaterialUploadResponse imageURL(String imageURL) {
+    this.imageURL = imageURL;
+    return this;
+  }
+
+   /**
+   * Get imageURL
+   * @return imageURL
+  **/
+  @Schema(description = "")
+  public String getImageURL() {
+    return imageURL;
+  }
+
+  public void setImageURL(String imageURL) {
+    this.imageURL = imageURL;
+  }
+
+  public CompleteMaterialUploadResponse materialID(String materialID) {
+    this.materialID = materialID;
+    return this;
+  }
+
+   /**
+   * Get materialID
+   * @return materialID
+  **/
+  @Schema(description = "")
+  public String getMaterialID() {
+    return materialID;
+  }
+
+  public void setMaterialID(String materialID) {
+    this.materialID = materialID;
+  }
+
+  public CompleteMaterialUploadResponse model(String model) {
+    this.model = model;
+    return this;
+  }
+
+   /**
+   * Get model
+   * @return model
+  **/
+  @Schema(description = "")
+  public String getModel() {
+    return model;
+  }
+
+  public void setModel(String model) {
+    this.model = model;
+  }
+
+  public CompleteMaterialUploadResponse processStatus(String processStatus) {
+    this.processStatus = processStatus;
+    return this;
+  }
+
+   /**
+   * Get processStatus
+   * @return processStatus
+  **/
+  @Schema(description = "")
+  public String getProcessStatus() {
+    return processStatus;
+  }
+
+  public void setProcessStatus(String processStatus) {
+    this.processStatus = processStatus;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -32,12 +186,19 @@ public class CompleteMaterialUploadResponse extends com.volcengine.model.Abstrac
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    return true;
+    CompleteMaterialUploadResponse completeMaterialUploadResponse = (CompleteMaterialUploadResponse) o;
+    return Objects.equals(this.failureCode, completeMaterialUploadResponse.failureCode) &&
+        Objects.equals(this.failureReason, completeMaterialUploadResponse.failureReason) &&
+        Objects.equals(this.imageExpiresAt, completeMaterialUploadResponse.imageExpiresAt) &&
+        Objects.equals(this.imageURL, completeMaterialUploadResponse.imageURL) &&
+        Objects.equals(this.materialID, completeMaterialUploadResponse.materialID) &&
+        Objects.equals(this.model, completeMaterialUploadResponse.model) &&
+        Objects.equals(this.processStatus, completeMaterialUploadResponse.processStatus);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash();
+    return Objects.hash(failureCode, failureReason, imageExpiresAt, imageURL, materialID, model, processStatus);
   }
 
 
@@ -46,6 +207,13 @@ public class CompleteMaterialUploadResponse extends com.volcengine.model.Abstrac
     StringBuilder sb = new StringBuilder();
     sb.append("class CompleteMaterialUploadResponse {\n");
     
+    sb.append("    failureCode: ").append(toIndentedString(failureCode)).append("\n");
+    sb.append("    failureReason: ").append(toIndentedString(failureReason)).append("\n");
+    sb.append("    imageExpiresAt: ").append(toIndentedString(imageExpiresAt)).append("\n");
+    sb.append("    imageURL: ").append(toIndentedString(imageURL)).append("\n");
+    sb.append("    materialID: ").append(toIndentedString(materialID)).append("\n");
+    sb.append("    model: ").append(toIndentedString(model)).append("\n");
+    sb.append("    processStatus: ").append(toIndentedString(processStatus)).append("\n");
     sb.append("}");
     return sb.toString();
   }

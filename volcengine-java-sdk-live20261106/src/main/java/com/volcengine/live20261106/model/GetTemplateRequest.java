@@ -14,6 +14,13 @@ package com.volcengine.live20261106.model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import com.google.gson.TypeAdapter;
+import com.google.gson.annotations.JsonAdapter;
+import com.google.gson.annotations.SerializedName;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonWriter;
+import io.swagger.v3.oas.annotations.media.Schema;
+import java.io.IOException;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
@@ -23,6 +30,114 @@ import javax.validation.Valid;
 
 
 public class GetTemplateRequest {
+  @SerializedName("IncludeImage")
+  private Boolean includeImage = null;
+
+  @SerializedName("Model")
+  private String model = null;
+
+  @SerializedName("PresetName")
+  private String presetName = null;
+
+  @SerializedName("Scope")
+  private String scope = null;
+
+  @SerializedName("Type")
+  private String type = null;
+
+  public GetTemplateRequest includeImage(Boolean includeImage) {
+    this.includeImage = includeImage;
+    return this;
+  }
+
+   /**
+   * Get includeImage
+   * @return includeImage
+  **/
+  @Schema(description = "")
+  public Boolean isIncludeImage() {
+    return includeImage;
+  }
+
+  public void setIncludeImage(Boolean includeImage) {
+    this.includeImage = includeImage;
+  }
+
+  public GetTemplateRequest model(String model) {
+    this.model = model;
+    return this;
+  }
+
+   /**
+   * Get model
+   * @return model
+  **/
+  @NotNull
+  @Schema(required = true, description = "")
+  public String getModel() {
+    return model;
+  }
+
+  public void setModel(String model) {
+    this.model = model;
+  }
+
+  public GetTemplateRequest presetName(String presetName) {
+    this.presetName = presetName;
+    return this;
+  }
+
+   /**
+   * Get presetName
+   * @return presetName
+  **/
+  @NotNull
+  @Schema(required = true, description = "")
+  public String getPresetName() {
+    return presetName;
+  }
+
+  public void setPresetName(String presetName) {
+    this.presetName = presetName;
+  }
+
+  public GetTemplateRequest scope(String scope) {
+    this.scope = scope;
+    return this;
+  }
+
+   /**
+   * Get scope
+   * @return scope
+  **/
+  @Schema(description = "")
+  public String getScope() {
+    return scope;
+  }
+
+  public void setScope(String scope) {
+    this.scope = scope;
+  }
+
+  public GetTemplateRequest type(String type) {
+    this.type = type;
+    return this;
+  }
+
+   /**
+   * Get type
+   * @return type
+  **/
+  @NotNull
+  @Schema(required = true, description = "")
+  public String getType() {
+    return type;
+  }
+
+  public void setType(String type) {
+    this.type = type;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -32,12 +147,17 @@ public class GetTemplateRequest {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    return true;
+    GetTemplateRequest getTemplateRequest = (GetTemplateRequest) o;
+    return Objects.equals(this.includeImage, getTemplateRequest.includeImage) &&
+        Objects.equals(this.model, getTemplateRequest.model) &&
+        Objects.equals(this.presetName, getTemplateRequest.presetName) &&
+        Objects.equals(this.scope, getTemplateRequest.scope) &&
+        Objects.equals(this.type, getTemplateRequest.type);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash();
+    return Objects.hash(includeImage, model, presetName, scope, type);
   }
 
 
@@ -46,6 +166,11 @@ public class GetTemplateRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class GetTemplateRequest {\n");
     
+    sb.append("    includeImage: ").append(toIndentedString(includeImage)).append("\n");
+    sb.append("    model: ").append(toIndentedString(model)).append("\n");
+    sb.append("    presetName: ").append(toIndentedString(presetName)).append("\n");
+    sb.append("    scope: ").append(toIndentedString(scope)).append("\n");
+    sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("}");
     return sb.toString();
   }

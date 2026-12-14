@@ -14,6 +14,18 @@ package com.volcengine.live20261106.model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import com.google.gson.TypeAdapter;
+import com.google.gson.annotations.JsonAdapter;
+import com.google.gson.annotations.SerializedName;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonWriter;
+import com.volcengine.live20261106.model.PullForCreateLiveStreamOutput;
+import com.volcengine.live20261106.model.PushForCreateLiveStreamOutput;
+import com.volcengine.live20261106.model.RelayForCreateLiveStreamOutput;
+import io.swagger.v3.oas.annotations.media.Schema;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
@@ -23,6 +35,222 @@ import javax.validation.Valid;
 
 
 public class CreateLiveStreamResponse extends com.volcengine.model.AbstractResponse {
+  @SerializedName("App")
+  private String app = null;
+
+  @SerializedName("CreatedAt")
+  private Long createdAt = null;
+
+  @SerializedName("CreationStatus")
+  private String creationStatus = null;
+
+  @SerializedName("Pull")
+  private List<PullForCreateLiveStreamOutput> pull = null;
+
+  @SerializedName("Push")
+  private List<PushForCreateLiveStreamOutput> push = null;
+
+  @SerializedName("Relays")
+  private List<RelayForCreateLiveStreamOutput> relays = null;
+
+  @SerializedName("RoomID")
+  private String roomID = null;
+
+  @SerializedName("Status")
+  private String status = null;
+
+  @SerializedName("Stream")
+  private String stream = null;
+
+  public CreateLiveStreamResponse app(String app) {
+    this.app = app;
+    return this;
+  }
+
+   /**
+   * Get app
+   * @return app
+  **/
+  @Schema(description = "")
+  public String getApp() {
+    return app;
+  }
+
+  public void setApp(String app) {
+    this.app = app;
+  }
+
+  public CreateLiveStreamResponse createdAt(Long createdAt) {
+    this.createdAt = createdAt;
+    return this;
+  }
+
+   /**
+   * Get createdAt
+   * @return createdAt
+  **/
+  @Schema(description = "")
+  public Long getCreatedAt() {
+    return createdAt;
+  }
+
+  public void setCreatedAt(Long createdAt) {
+    this.createdAt = createdAt;
+  }
+
+  public CreateLiveStreamResponse creationStatus(String creationStatus) {
+    this.creationStatus = creationStatus;
+    return this;
+  }
+
+   /**
+   * Get creationStatus
+   * @return creationStatus
+  **/
+  @Schema(description = "")
+  public String getCreationStatus() {
+    return creationStatus;
+  }
+
+  public void setCreationStatus(String creationStatus) {
+    this.creationStatus = creationStatus;
+  }
+
+  public CreateLiveStreamResponse pull(List<PullForCreateLiveStreamOutput> pull) {
+    this.pull = pull;
+    return this;
+  }
+
+  public CreateLiveStreamResponse addPullItem(PullForCreateLiveStreamOutput pullItem) {
+    if (this.pull == null) {
+      this.pull = new ArrayList<PullForCreateLiveStreamOutput>();
+    }
+    this.pull.add(pullItem);
+    return this;
+  }
+
+   /**
+   * Get pull
+   * @return pull
+  **/
+  @Valid
+  @Schema(description = "")
+  public List<PullForCreateLiveStreamOutput> getPull() {
+    return pull;
+  }
+
+  public void setPull(List<PullForCreateLiveStreamOutput> pull) {
+    this.pull = pull;
+  }
+
+  public CreateLiveStreamResponse push(List<PushForCreateLiveStreamOutput> push) {
+    this.push = push;
+    return this;
+  }
+
+  public CreateLiveStreamResponse addPushItem(PushForCreateLiveStreamOutput pushItem) {
+    if (this.push == null) {
+      this.push = new ArrayList<PushForCreateLiveStreamOutput>();
+    }
+    this.push.add(pushItem);
+    return this;
+  }
+
+   /**
+   * Get push
+   * @return push
+  **/
+  @Valid
+  @Schema(description = "")
+  public List<PushForCreateLiveStreamOutput> getPush() {
+    return push;
+  }
+
+  public void setPush(List<PushForCreateLiveStreamOutput> push) {
+    this.push = push;
+  }
+
+  public CreateLiveStreamResponse relays(List<RelayForCreateLiveStreamOutput> relays) {
+    this.relays = relays;
+    return this;
+  }
+
+  public CreateLiveStreamResponse addRelaysItem(RelayForCreateLiveStreamOutput relaysItem) {
+    if (this.relays == null) {
+      this.relays = new ArrayList<RelayForCreateLiveStreamOutput>();
+    }
+    this.relays.add(relaysItem);
+    return this;
+  }
+
+   /**
+   * Get relays
+   * @return relays
+  **/
+  @Valid
+  @Schema(description = "")
+  public List<RelayForCreateLiveStreamOutput> getRelays() {
+    return relays;
+  }
+
+  public void setRelays(List<RelayForCreateLiveStreamOutput> relays) {
+    this.relays = relays;
+  }
+
+  public CreateLiveStreamResponse roomID(String roomID) {
+    this.roomID = roomID;
+    return this;
+  }
+
+   /**
+   * Get roomID
+   * @return roomID
+  **/
+  @Schema(description = "")
+  public String getRoomID() {
+    return roomID;
+  }
+
+  public void setRoomID(String roomID) {
+    this.roomID = roomID;
+  }
+
+  public CreateLiveStreamResponse status(String status) {
+    this.status = status;
+    return this;
+  }
+
+   /**
+   * Get status
+   * @return status
+  **/
+  @Schema(description = "")
+  public String getStatus() {
+    return status;
+  }
+
+  public void setStatus(String status) {
+    this.status = status;
+  }
+
+  public CreateLiveStreamResponse stream(String stream) {
+    this.stream = stream;
+    return this;
+  }
+
+   /**
+   * Get stream
+   * @return stream
+  **/
+  @Schema(description = "")
+  public String getStream() {
+    return stream;
+  }
+
+  public void setStream(String stream) {
+    this.stream = stream;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -32,12 +260,21 @@ public class CreateLiveStreamResponse extends com.volcengine.model.AbstractRespo
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    return true;
+    CreateLiveStreamResponse createLiveStreamResponse = (CreateLiveStreamResponse) o;
+    return Objects.equals(this.app, createLiveStreamResponse.app) &&
+        Objects.equals(this.createdAt, createLiveStreamResponse.createdAt) &&
+        Objects.equals(this.creationStatus, createLiveStreamResponse.creationStatus) &&
+        Objects.equals(this.pull, createLiveStreamResponse.pull) &&
+        Objects.equals(this.push, createLiveStreamResponse.push) &&
+        Objects.equals(this.relays, createLiveStreamResponse.relays) &&
+        Objects.equals(this.roomID, createLiveStreamResponse.roomID) &&
+        Objects.equals(this.status, createLiveStreamResponse.status) &&
+        Objects.equals(this.stream, createLiveStreamResponse.stream);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash();
+    return Objects.hash(app, createdAt, creationStatus, pull, push, relays, roomID, status, stream);
   }
 
 
@@ -46,6 +283,15 @@ public class CreateLiveStreamResponse extends com.volcengine.model.AbstractRespo
     StringBuilder sb = new StringBuilder();
     sb.append("class CreateLiveStreamResponse {\n");
     
+    sb.append("    app: ").append(toIndentedString(app)).append("\n");
+    sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
+    sb.append("    creationStatus: ").append(toIndentedString(creationStatus)).append("\n");
+    sb.append("    pull: ").append(toIndentedString(pull)).append("\n");
+    sb.append("    push: ").append(toIndentedString(push)).append("\n");
+    sb.append("    relays: ").append(toIndentedString(relays)).append("\n");
+    sb.append("    roomID: ").append(toIndentedString(roomID)).append("\n");
+    sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append("    stream: ").append(toIndentedString(stream)).append("\n");
     sb.append("}");
     return sb.toString();
   }

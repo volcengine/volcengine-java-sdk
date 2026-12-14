@@ -14,6 +14,13 @@ package com.volcengine.live20261106.model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import com.google.gson.TypeAdapter;
+import com.google.gson.annotations.JsonAdapter;
+import com.google.gson.annotations.SerializedName;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonWriter;
+import io.swagger.v3.oas.annotations.media.Schema;
+import java.io.IOException;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
@@ -23,6 +30,219 @@ import javax.validation.Valid;
 
 
 public class UpdateTemplateRequest {
+  @SerializedName("Duration")
+  private Long duration = null;
+
+  @SerializedName("MaterialID")
+  private String materialID = null;
+
+  @SerializedName("Model")
+  private String model = null;
+
+  @SerializedName("Name")
+  private String name = null;
+
+  @SerializedName("PresetName")
+  private String presetName = null;
+
+  @SerializedName("PreviewID")
+  private String previewID = null;
+
+  @SerializedName("Prompt")
+  private String prompt = null;
+
+  @SerializedName("Refined")
+  private Boolean refined = null;
+
+  @SerializedName("Type")
+  private String type = null;
+
+  @SerializedName("V2VText")
+  private String v2VText = null;
+
+  public UpdateTemplateRequest duration(Long duration) {
+    this.duration = duration;
+    return this;
+  }
+
+   /**
+   * Get duration
+   * @return duration
+  **/
+  @Schema(description = "")
+  public Long getDuration() {
+    return duration;
+  }
+
+  public void setDuration(Long duration) {
+    this.duration = duration;
+  }
+
+  public UpdateTemplateRequest materialID(String materialID) {
+    this.materialID = materialID;
+    return this;
+  }
+
+   /**
+   * Get materialID
+   * @return materialID
+  **/
+  @Schema(description = "")
+  public String getMaterialID() {
+    return materialID;
+  }
+
+  public void setMaterialID(String materialID) {
+    this.materialID = materialID;
+  }
+
+  public UpdateTemplateRequest model(String model) {
+    this.model = model;
+    return this;
+  }
+
+   /**
+   * Get model
+   * @return model
+  **/
+  @NotNull
+  @Schema(required = true, description = "")
+  public String getModel() {
+    return model;
+  }
+
+  public void setModel(String model) {
+    this.model = model;
+  }
+
+  public UpdateTemplateRequest name(String name) {
+    this.name = name;
+    return this;
+  }
+
+   /**
+   * Get name
+   * @return name
+  **/
+  @Schema(description = "")
+  public String getName() {
+    return name;
+  }
+
+  public void setName(String name) {
+    this.name = name;
+  }
+
+  public UpdateTemplateRequest presetName(String presetName) {
+    this.presetName = presetName;
+    return this;
+  }
+
+   /**
+   * Get presetName
+   * @return presetName
+  **/
+  @NotNull
+  @Schema(required = true, description = "")
+  public String getPresetName() {
+    return presetName;
+  }
+
+  public void setPresetName(String presetName) {
+    this.presetName = presetName;
+  }
+
+  public UpdateTemplateRequest previewID(String previewID) {
+    this.previewID = previewID;
+    return this;
+  }
+
+   /**
+   * Get previewID
+   * @return previewID
+  **/
+  @Schema(description = "")
+  public String getPreviewID() {
+    return previewID;
+  }
+
+  public void setPreviewID(String previewID) {
+    this.previewID = previewID;
+  }
+
+  public UpdateTemplateRequest prompt(String prompt) {
+    this.prompt = prompt;
+    return this;
+  }
+
+   /**
+   * Get prompt
+   * @return prompt
+  **/
+  @Schema(description = "")
+  public String getPrompt() {
+    return prompt;
+  }
+
+  public void setPrompt(String prompt) {
+    this.prompt = prompt;
+  }
+
+  public UpdateTemplateRequest refined(Boolean refined) {
+    this.refined = refined;
+    return this;
+  }
+
+   /**
+   * Get refined
+   * @return refined
+  **/
+  @Schema(description = "")
+  public Boolean isRefined() {
+    return refined;
+  }
+
+  public void setRefined(Boolean refined) {
+    this.refined = refined;
+  }
+
+  public UpdateTemplateRequest type(String type) {
+    this.type = type;
+    return this;
+  }
+
+   /**
+   * Get type
+   * @return type
+  **/
+  @NotNull
+  @Schema(required = true, description = "")
+  public String getType() {
+    return type;
+  }
+
+  public void setType(String type) {
+    this.type = type;
+  }
+
+  public UpdateTemplateRequest v2VText(String v2VText) {
+    this.v2VText = v2VText;
+    return this;
+  }
+
+   /**
+   * Get v2VText
+   * @return v2VText
+  **/
+  @Schema(description = "")
+  public String getV2VText() {
+    return v2VText;
+  }
+
+  public void setV2VText(String v2VText) {
+    this.v2VText = v2VText;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -32,12 +252,22 @@ public class UpdateTemplateRequest {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    return true;
+    UpdateTemplateRequest updateTemplateRequest = (UpdateTemplateRequest) o;
+    return Objects.equals(this.duration, updateTemplateRequest.duration) &&
+        Objects.equals(this.materialID, updateTemplateRequest.materialID) &&
+        Objects.equals(this.model, updateTemplateRequest.model) &&
+        Objects.equals(this.name, updateTemplateRequest.name) &&
+        Objects.equals(this.presetName, updateTemplateRequest.presetName) &&
+        Objects.equals(this.previewID, updateTemplateRequest.previewID) &&
+        Objects.equals(this.prompt, updateTemplateRequest.prompt) &&
+        Objects.equals(this.refined, updateTemplateRequest.refined) &&
+        Objects.equals(this.type, updateTemplateRequest.type) &&
+        Objects.equals(this.v2VText, updateTemplateRequest.v2VText);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash();
+    return Objects.hash(duration, materialID, model, name, presetName, previewID, prompt, refined, type, v2VText);
   }
 
 
@@ -46,6 +276,16 @@ public class UpdateTemplateRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class UpdateTemplateRequest {\n");
     
+    sb.append("    duration: ").append(toIndentedString(duration)).append("\n");
+    sb.append("    materialID: ").append(toIndentedString(materialID)).append("\n");
+    sb.append("    model: ").append(toIndentedString(model)).append("\n");
+    sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append("    presetName: ").append(toIndentedString(presetName)).append("\n");
+    sb.append("    previewID: ").append(toIndentedString(previewID)).append("\n");
+    sb.append("    prompt: ").append(toIndentedString(prompt)).append("\n");
+    sb.append("    refined: ").append(toIndentedString(refined)).append("\n");
+    sb.append("    type: ").append(toIndentedString(type)).append("\n");
+    sb.append("    v2VText: ").append(toIndentedString(v2VText)).append("\n");
     sb.append("}");
     return sb.toString();
   }

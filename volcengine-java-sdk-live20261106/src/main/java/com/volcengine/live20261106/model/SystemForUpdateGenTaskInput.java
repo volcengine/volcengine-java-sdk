@@ -30,29 +30,8 @@ import javax.validation.Valid;
 
 
 public class SystemForUpdateGenTaskInput {
-  @SerializedName("FVDisconnectWhenEffectEnd")
-  private Boolean fvDisconnectWhenEffectEnd = null;
-
   @SerializedName("FVFadeEnable")
   private Boolean fvFadeEnable = null;
-
-  public SystemForUpdateGenTaskInput fvDisconnectWhenEffectEnd(Boolean fvDisconnectWhenEffectEnd) {
-    this.fvDisconnectWhenEffectEnd = fvDisconnectWhenEffectEnd;
-    return this;
-  }
-
-   /**
-   * Get fvDisconnectWhenEffectEnd
-   * @return fvDisconnectWhenEffectEnd
-  **/
-  @Schema(description = "")
-  public Boolean isFvDisconnectWhenEffectEnd() {
-    return fvDisconnectWhenEffectEnd;
-  }
-
-  public void setFvDisconnectWhenEffectEnd(Boolean fvDisconnectWhenEffectEnd) {
-    this.fvDisconnectWhenEffectEnd = fvDisconnectWhenEffectEnd;
-  }
 
   public SystemForUpdateGenTaskInput fvFadeEnable(Boolean fvFadeEnable) {
     this.fvFadeEnable = fvFadeEnable;
@@ -82,13 +61,12 @@ public class SystemForUpdateGenTaskInput {
       return false;
     }
     SystemForUpdateGenTaskInput systemForUpdateGenTaskInput = (SystemForUpdateGenTaskInput) o;
-    return Objects.equals(this.fvDisconnectWhenEffectEnd, systemForUpdateGenTaskInput.fvDisconnectWhenEffectEnd) &&
-        Objects.equals(this.fvFadeEnable, systemForUpdateGenTaskInput.fvFadeEnable);
+    return Objects.equals(this.fvFadeEnable, systemForUpdateGenTaskInput.fvFadeEnable);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(fvDisconnectWhenEffectEnd, fvFadeEnable);
+    return Objects.hash(fvFadeEnable);
   }
 
 
@@ -97,7 +75,6 @@ public class SystemForUpdateGenTaskInput {
     StringBuilder sb = new StringBuilder();
     sb.append("class SystemForUpdateGenTaskInput {\n");
     
-    sb.append("    fvDisconnectWhenEffectEnd: ").append(toIndentedString(fvDisconnectWhenEffectEnd)).append("\n");
     sb.append("    fvFadeEnable: ").append(toIndentedString(fvFadeEnable)).append("\n");
     sb.append("}");
     return sb.toString();

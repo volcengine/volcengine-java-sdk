@@ -14,6 +14,16 @@ package com.volcengine.live20261106.model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import com.google.gson.TypeAdapter;
+import com.google.gson.annotations.JsonAdapter;
+import com.google.gson.annotations.SerializedName;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonWriter;
+import com.volcengine.live20261106.model.RelayForCreateLiveStreamInput;
+import io.swagger.v3.oas.annotations.media.Schema;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
@@ -23,6 +33,99 @@ import javax.validation.Valid;
 
 
 public class CreateLiveStreamRequest {
+  @SerializedName("App")
+  private String app = null;
+
+  @SerializedName("Relays")
+  private List<RelayForCreateLiveStreamInput> relays = null;
+
+  @SerializedName("Stream")
+  private String stream = null;
+
+  @SerializedName("UID")
+  private String UID = null;
+
+  public CreateLiveStreamRequest app(String app) {
+    this.app = app;
+    return this;
+  }
+
+   /**
+   * Get app
+   * @return app
+  **/
+  @Schema(description = "")
+  public String getApp() {
+    return app;
+  }
+
+  public void setApp(String app) {
+    this.app = app;
+  }
+
+  public CreateLiveStreamRequest relays(List<RelayForCreateLiveStreamInput> relays) {
+    this.relays = relays;
+    return this;
+  }
+
+  public CreateLiveStreamRequest addRelaysItem(RelayForCreateLiveStreamInput relaysItem) {
+    if (this.relays == null) {
+      this.relays = new ArrayList<RelayForCreateLiveStreamInput>();
+    }
+    this.relays.add(relaysItem);
+    return this;
+  }
+
+   /**
+   * Get relays
+   * @return relays
+  **/
+  @Valid
+  @Schema(description = "")
+  public List<RelayForCreateLiveStreamInput> getRelays() {
+    return relays;
+  }
+
+  public void setRelays(List<RelayForCreateLiveStreamInput> relays) {
+    this.relays = relays;
+  }
+
+  public CreateLiveStreamRequest stream(String stream) {
+    this.stream = stream;
+    return this;
+  }
+
+   /**
+   * Get stream
+   * @return stream
+  **/
+  @Schema(description = "")
+  public String getStream() {
+    return stream;
+  }
+
+  public void setStream(String stream) {
+    this.stream = stream;
+  }
+
+  public CreateLiveStreamRequest UID(String UID) {
+    this.UID = UID;
+    return this;
+  }
+
+   /**
+   * Get UID
+   * @return UID
+  **/
+  @Schema(description = "")
+  public String getUID() {
+    return UID;
+  }
+
+  public void setUID(String UID) {
+    this.UID = UID;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -32,12 +135,16 @@ public class CreateLiveStreamRequest {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    return true;
+    CreateLiveStreamRequest createLiveStreamRequest = (CreateLiveStreamRequest) o;
+    return Objects.equals(this.app, createLiveStreamRequest.app) &&
+        Objects.equals(this.relays, createLiveStreamRequest.relays) &&
+        Objects.equals(this.stream, createLiveStreamRequest.stream) &&
+        Objects.equals(this.UID, createLiveStreamRequest.UID);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash();
+    return Objects.hash(app, relays, stream, UID);
   }
 
 
@@ -46,6 +153,10 @@ public class CreateLiveStreamRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class CreateLiveStreamRequest {\n");
     
+    sb.append("    app: ").append(toIndentedString(app)).append("\n");
+    sb.append("    relays: ").append(toIndentedString(relays)).append("\n");
+    sb.append("    stream: ").append(toIndentedString(stream)).append("\n");
+    sb.append("    UID: ").append(toIndentedString(UID)).append("\n");
     sb.append("}");
     return sb.toString();
   }

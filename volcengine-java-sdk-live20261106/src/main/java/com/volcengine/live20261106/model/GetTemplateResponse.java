@@ -14,6 +14,13 @@ package com.volcengine.live20261106.model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import com.google.gson.TypeAdapter;
+import com.google.gson.annotations.JsonAdapter;
+import com.google.gson.annotations.SerializedName;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonWriter;
+import io.swagger.v3.oas.annotations.media.Schema;
+import java.io.IOException;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
@@ -23,6 +30,279 @@ import javax.validation.Valid;
 
 
 public class GetTemplateResponse extends com.volcengine.model.AbstractResponse {
+  @SerializedName("Duration")
+  private Long duration = null;
+
+  @SerializedName("ImageExpiresAt")
+  private Long imageExpiresAt = null;
+
+  @SerializedName("ImageURL")
+  private String imageURL = null;
+
+  @SerializedName("MaterialID")
+  private String materialID = null;
+
+  @SerializedName("Model")
+  private String model = null;
+
+  @SerializedName("Name")
+  private String name = null;
+
+  @SerializedName("PresetName")
+  private String presetName = null;
+
+  @SerializedName("PreviewImageExpiresAt")
+  private Long previewImageExpiresAt = null;
+
+  @SerializedName("PreviewImageURL")
+  private String previewImageURL = null;
+
+  @SerializedName("ProcessStatus")
+  private String processStatus = null;
+
+  @SerializedName("Prompt")
+  private String prompt = null;
+
+  @SerializedName("Scope")
+  private String scope = null;
+
+  @SerializedName("Type")
+  private String type = null;
+
+  public GetTemplateResponse duration(Long duration) {
+    this.duration = duration;
+    return this;
+  }
+
+   /**
+   * Get duration
+   * @return duration
+  **/
+  @Schema(description = "")
+  public Long getDuration() {
+    return duration;
+  }
+
+  public void setDuration(Long duration) {
+    this.duration = duration;
+  }
+
+  public GetTemplateResponse imageExpiresAt(Long imageExpiresAt) {
+    this.imageExpiresAt = imageExpiresAt;
+    return this;
+  }
+
+   /**
+   * Get imageExpiresAt
+   * @return imageExpiresAt
+  **/
+  @Schema(description = "")
+  public Long getImageExpiresAt() {
+    return imageExpiresAt;
+  }
+
+  public void setImageExpiresAt(Long imageExpiresAt) {
+    this.imageExpiresAt = imageExpiresAt;
+  }
+
+  public GetTemplateResponse imageURL(String imageURL) {
+    this.imageURL = imageURL;
+    return this;
+  }
+
+   /**
+   * Get imageURL
+   * @return imageURL
+  **/
+  @Schema(description = "")
+  public String getImageURL() {
+    return imageURL;
+  }
+
+  public void setImageURL(String imageURL) {
+    this.imageURL = imageURL;
+  }
+
+  public GetTemplateResponse materialID(String materialID) {
+    this.materialID = materialID;
+    return this;
+  }
+
+   /**
+   * Get materialID
+   * @return materialID
+  **/
+  @Schema(description = "")
+  public String getMaterialID() {
+    return materialID;
+  }
+
+  public void setMaterialID(String materialID) {
+    this.materialID = materialID;
+  }
+
+  public GetTemplateResponse model(String model) {
+    this.model = model;
+    return this;
+  }
+
+   /**
+   * Get model
+   * @return model
+  **/
+  @Schema(description = "")
+  public String getModel() {
+    return model;
+  }
+
+  public void setModel(String model) {
+    this.model = model;
+  }
+
+  public GetTemplateResponse name(String name) {
+    this.name = name;
+    return this;
+  }
+
+   /**
+   * Get name
+   * @return name
+  **/
+  @Schema(description = "")
+  public String getName() {
+    return name;
+  }
+
+  public void setName(String name) {
+    this.name = name;
+  }
+
+  public GetTemplateResponse presetName(String presetName) {
+    this.presetName = presetName;
+    return this;
+  }
+
+   /**
+   * Get presetName
+   * @return presetName
+  **/
+  @Schema(description = "")
+  public String getPresetName() {
+    return presetName;
+  }
+
+  public void setPresetName(String presetName) {
+    this.presetName = presetName;
+  }
+
+  public GetTemplateResponse previewImageExpiresAt(Long previewImageExpiresAt) {
+    this.previewImageExpiresAt = previewImageExpiresAt;
+    return this;
+  }
+
+   /**
+   * Get previewImageExpiresAt
+   * @return previewImageExpiresAt
+  **/
+  @Schema(description = "")
+  public Long getPreviewImageExpiresAt() {
+    return previewImageExpiresAt;
+  }
+
+  public void setPreviewImageExpiresAt(Long previewImageExpiresAt) {
+    this.previewImageExpiresAt = previewImageExpiresAt;
+  }
+
+  public GetTemplateResponse previewImageURL(String previewImageURL) {
+    this.previewImageURL = previewImageURL;
+    return this;
+  }
+
+   /**
+   * Get previewImageURL
+   * @return previewImageURL
+  **/
+  @Schema(description = "")
+  public String getPreviewImageURL() {
+    return previewImageURL;
+  }
+
+  public void setPreviewImageURL(String previewImageURL) {
+    this.previewImageURL = previewImageURL;
+  }
+
+  public GetTemplateResponse processStatus(String processStatus) {
+    this.processStatus = processStatus;
+    return this;
+  }
+
+   /**
+   * Get processStatus
+   * @return processStatus
+  **/
+  @Schema(description = "")
+  public String getProcessStatus() {
+    return processStatus;
+  }
+
+  public void setProcessStatus(String processStatus) {
+    this.processStatus = processStatus;
+  }
+
+  public GetTemplateResponse prompt(String prompt) {
+    this.prompt = prompt;
+    return this;
+  }
+
+   /**
+   * Get prompt
+   * @return prompt
+  **/
+  @Schema(description = "")
+  public String getPrompt() {
+    return prompt;
+  }
+
+  public void setPrompt(String prompt) {
+    this.prompt = prompt;
+  }
+
+  public GetTemplateResponse scope(String scope) {
+    this.scope = scope;
+    return this;
+  }
+
+   /**
+   * Get scope
+   * @return scope
+  **/
+  @Schema(description = "")
+  public String getScope() {
+    return scope;
+  }
+
+  public void setScope(String scope) {
+    this.scope = scope;
+  }
+
+  public GetTemplateResponse type(String type) {
+    this.type = type;
+    return this;
+  }
+
+   /**
+   * Get type
+   * @return type
+  **/
+  @Schema(description = "")
+  public String getType() {
+    return type;
+  }
+
+  public void setType(String type) {
+    this.type = type;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -32,12 +312,25 @@ public class GetTemplateResponse extends com.volcengine.model.AbstractResponse {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    return true;
+    GetTemplateResponse getTemplateResponse = (GetTemplateResponse) o;
+    return Objects.equals(this.duration, getTemplateResponse.duration) &&
+        Objects.equals(this.imageExpiresAt, getTemplateResponse.imageExpiresAt) &&
+        Objects.equals(this.imageURL, getTemplateResponse.imageURL) &&
+        Objects.equals(this.materialID, getTemplateResponse.materialID) &&
+        Objects.equals(this.model, getTemplateResponse.model) &&
+        Objects.equals(this.name, getTemplateResponse.name) &&
+        Objects.equals(this.presetName, getTemplateResponse.presetName) &&
+        Objects.equals(this.previewImageExpiresAt, getTemplateResponse.previewImageExpiresAt) &&
+        Objects.equals(this.previewImageURL, getTemplateResponse.previewImageURL) &&
+        Objects.equals(this.processStatus, getTemplateResponse.processStatus) &&
+        Objects.equals(this.prompt, getTemplateResponse.prompt) &&
+        Objects.equals(this.scope, getTemplateResponse.scope) &&
+        Objects.equals(this.type, getTemplateResponse.type);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash();
+    return Objects.hash(duration, imageExpiresAt, imageURL, materialID, model, name, presetName, previewImageExpiresAt, previewImageURL, processStatus, prompt, scope, type);
   }
 
 
@@ -46,6 +339,19 @@ public class GetTemplateResponse extends com.volcengine.model.AbstractResponse {
     StringBuilder sb = new StringBuilder();
     sb.append("class GetTemplateResponse {\n");
     
+    sb.append("    duration: ").append(toIndentedString(duration)).append("\n");
+    sb.append("    imageExpiresAt: ").append(toIndentedString(imageExpiresAt)).append("\n");
+    sb.append("    imageURL: ").append(toIndentedString(imageURL)).append("\n");
+    sb.append("    materialID: ").append(toIndentedString(materialID)).append("\n");
+    sb.append("    model: ").append(toIndentedString(model)).append("\n");
+    sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append("    presetName: ").append(toIndentedString(presetName)).append("\n");
+    sb.append("    previewImageExpiresAt: ").append(toIndentedString(previewImageExpiresAt)).append("\n");
+    sb.append("    previewImageURL: ").append(toIndentedString(previewImageURL)).append("\n");
+    sb.append("    processStatus: ").append(toIndentedString(processStatus)).append("\n");
+    sb.append("    prompt: ").append(toIndentedString(prompt)).append("\n");
+    sb.append("    scope: ").append(toIndentedString(scope)).append("\n");
+    sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("}");
     return sb.toString();
   }

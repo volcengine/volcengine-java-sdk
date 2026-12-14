@@ -14,6 +14,13 @@ package com.volcengine.live20261106.model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import com.google.gson.TypeAdapter;
+import com.google.gson.annotations.JsonAdapter;
+import com.google.gson.annotations.SerializedName;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonWriter;
+import io.swagger.v3.oas.annotations.media.Schema;
+import java.io.IOException;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
@@ -23,6 +30,136 @@ import javax.validation.Valid;
 
 
 public class GenerateTemplatePreviewRequest {
+  @SerializedName("BaseImageURL")
+  private String baseImageURL = null;
+
+  @SerializedName("MaterialID")
+  private String materialID = null;
+
+  @SerializedName("Model")
+  private String model = null;
+
+  @SerializedName("Prompt")
+  private String prompt = null;
+
+  @SerializedName("Refined")
+  private Boolean refined = null;
+
+  @SerializedName("Type")
+  private String type = null;
+
+  public GenerateTemplatePreviewRequest baseImageURL(String baseImageURL) {
+    this.baseImageURL = baseImageURL;
+    return this;
+  }
+
+   /**
+   * Get baseImageURL
+   * @return baseImageURL
+  **/
+  @Schema(description = "")
+  public String getBaseImageURL() {
+    return baseImageURL;
+  }
+
+  public void setBaseImageURL(String baseImageURL) {
+    this.baseImageURL = baseImageURL;
+  }
+
+  public GenerateTemplatePreviewRequest materialID(String materialID) {
+    this.materialID = materialID;
+    return this;
+  }
+
+   /**
+   * Get materialID
+   * @return materialID
+  **/
+  @NotNull
+  @Schema(required = true, description = "")
+  public String getMaterialID() {
+    return materialID;
+  }
+
+  public void setMaterialID(String materialID) {
+    this.materialID = materialID;
+  }
+
+  public GenerateTemplatePreviewRequest model(String model) {
+    this.model = model;
+    return this;
+  }
+
+   /**
+   * Get model
+   * @return model
+  **/
+  @NotNull
+  @Schema(required = true, description = "")
+  public String getModel() {
+    return model;
+  }
+
+  public void setModel(String model) {
+    this.model = model;
+  }
+
+  public GenerateTemplatePreviewRequest prompt(String prompt) {
+    this.prompt = prompt;
+    return this;
+  }
+
+   /**
+   * Get prompt
+   * @return prompt
+  **/
+  @NotNull
+  @Schema(required = true, description = "")
+  public String getPrompt() {
+    return prompt;
+  }
+
+  public void setPrompt(String prompt) {
+    this.prompt = prompt;
+  }
+
+  public GenerateTemplatePreviewRequest refined(Boolean refined) {
+    this.refined = refined;
+    return this;
+  }
+
+   /**
+   * Get refined
+   * @return refined
+  **/
+  @Schema(description = "")
+  public Boolean isRefined() {
+    return refined;
+  }
+
+  public void setRefined(Boolean refined) {
+    this.refined = refined;
+  }
+
+  public GenerateTemplatePreviewRequest type(String type) {
+    this.type = type;
+    return this;
+  }
+
+   /**
+   * Get type
+   * @return type
+  **/
+  @NotNull
+  @Schema(required = true, description = "")
+  public String getType() {
+    return type;
+  }
+
+  public void setType(String type) {
+    this.type = type;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -32,12 +169,18 @@ public class GenerateTemplatePreviewRequest {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    return true;
+    GenerateTemplatePreviewRequest generateTemplatePreviewRequest = (GenerateTemplatePreviewRequest) o;
+    return Objects.equals(this.baseImageURL, generateTemplatePreviewRequest.baseImageURL) &&
+        Objects.equals(this.materialID, generateTemplatePreviewRequest.materialID) &&
+        Objects.equals(this.model, generateTemplatePreviewRequest.model) &&
+        Objects.equals(this.prompt, generateTemplatePreviewRequest.prompt) &&
+        Objects.equals(this.refined, generateTemplatePreviewRequest.refined) &&
+        Objects.equals(this.type, generateTemplatePreviewRequest.type);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash();
+    return Objects.hash(baseImageURL, materialID, model, prompt, refined, type);
   }
 
 
@@ -46,6 +189,12 @@ public class GenerateTemplatePreviewRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class GenerateTemplatePreviewRequest {\n");
     
+    sb.append("    baseImageURL: ").append(toIndentedString(baseImageURL)).append("\n");
+    sb.append("    materialID: ").append(toIndentedString(materialID)).append("\n");
+    sb.append("    model: ").append(toIndentedString(model)).append("\n");
+    sb.append("    prompt: ").append(toIndentedString(prompt)).append("\n");
+    sb.append("    refined: ").append(toIndentedString(refined)).append("\n");
+    sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("}");
     return sb.toString();
   }

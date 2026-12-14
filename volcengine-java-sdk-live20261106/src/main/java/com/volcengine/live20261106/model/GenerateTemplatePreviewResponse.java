@@ -14,6 +14,13 @@ package com.volcengine.live20261106.model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import com.google.gson.TypeAdapter;
+import com.google.gson.annotations.JsonAdapter;
+import com.google.gson.annotations.SerializedName;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonWriter;
+import io.swagger.v3.oas.annotations.media.Schema;
+import java.io.IOException;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
@@ -23,6 +30,132 @@ import javax.validation.Valid;
 
 
 public class GenerateTemplatePreviewResponse extends com.volcengine.model.AbstractResponse {
+  @SerializedName("Model")
+  private String model = null;
+
+  @SerializedName("PreviewID")
+  private String previewID = null;
+
+  @SerializedName("PreviewImageExpiresAt")
+  private Long previewImageExpiresAt = null;
+
+  @SerializedName("PreviewImageURL")
+  private String previewImageURL = null;
+
+  @SerializedName("PreviewStatus")
+  private String previewStatus = null;
+
+  @SerializedName("Type")
+  private String type = null;
+
+  public GenerateTemplatePreviewResponse model(String model) {
+    this.model = model;
+    return this;
+  }
+
+   /**
+   * Get model
+   * @return model
+  **/
+  @Schema(description = "")
+  public String getModel() {
+    return model;
+  }
+
+  public void setModel(String model) {
+    this.model = model;
+  }
+
+  public GenerateTemplatePreviewResponse previewID(String previewID) {
+    this.previewID = previewID;
+    return this;
+  }
+
+   /**
+   * Get previewID
+   * @return previewID
+  **/
+  @Schema(description = "")
+  public String getPreviewID() {
+    return previewID;
+  }
+
+  public void setPreviewID(String previewID) {
+    this.previewID = previewID;
+  }
+
+  public GenerateTemplatePreviewResponse previewImageExpiresAt(Long previewImageExpiresAt) {
+    this.previewImageExpiresAt = previewImageExpiresAt;
+    return this;
+  }
+
+   /**
+   * Get previewImageExpiresAt
+   * @return previewImageExpiresAt
+  **/
+  @Schema(description = "")
+  public Long getPreviewImageExpiresAt() {
+    return previewImageExpiresAt;
+  }
+
+  public void setPreviewImageExpiresAt(Long previewImageExpiresAt) {
+    this.previewImageExpiresAt = previewImageExpiresAt;
+  }
+
+  public GenerateTemplatePreviewResponse previewImageURL(String previewImageURL) {
+    this.previewImageURL = previewImageURL;
+    return this;
+  }
+
+   /**
+   * Get previewImageURL
+   * @return previewImageURL
+  **/
+  @Schema(description = "")
+  public String getPreviewImageURL() {
+    return previewImageURL;
+  }
+
+  public void setPreviewImageURL(String previewImageURL) {
+    this.previewImageURL = previewImageURL;
+  }
+
+  public GenerateTemplatePreviewResponse previewStatus(String previewStatus) {
+    this.previewStatus = previewStatus;
+    return this;
+  }
+
+   /**
+   * Get previewStatus
+   * @return previewStatus
+  **/
+  @Schema(description = "")
+  public String getPreviewStatus() {
+    return previewStatus;
+  }
+
+  public void setPreviewStatus(String previewStatus) {
+    this.previewStatus = previewStatus;
+  }
+
+  public GenerateTemplatePreviewResponse type(String type) {
+    this.type = type;
+    return this;
+  }
+
+   /**
+   * Get type
+   * @return type
+  **/
+  @Schema(description = "")
+  public String getType() {
+    return type;
+  }
+
+  public void setType(String type) {
+    this.type = type;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -32,12 +165,18 @@ public class GenerateTemplatePreviewResponse extends com.volcengine.model.Abstra
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    return true;
+    GenerateTemplatePreviewResponse generateTemplatePreviewResponse = (GenerateTemplatePreviewResponse) o;
+    return Objects.equals(this.model, generateTemplatePreviewResponse.model) &&
+        Objects.equals(this.previewID, generateTemplatePreviewResponse.previewID) &&
+        Objects.equals(this.previewImageExpiresAt, generateTemplatePreviewResponse.previewImageExpiresAt) &&
+        Objects.equals(this.previewImageURL, generateTemplatePreviewResponse.previewImageURL) &&
+        Objects.equals(this.previewStatus, generateTemplatePreviewResponse.previewStatus) &&
+        Objects.equals(this.type, generateTemplatePreviewResponse.type);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash();
+    return Objects.hash(model, previewID, previewImageExpiresAt, previewImageURL, previewStatus, type);
   }
 
 
@@ -46,6 +185,12 @@ public class GenerateTemplatePreviewResponse extends com.volcengine.model.Abstra
     StringBuilder sb = new StringBuilder();
     sb.append("class GenerateTemplatePreviewResponse {\n");
     
+    sb.append("    model: ").append(toIndentedString(model)).append("\n");
+    sb.append("    previewID: ").append(toIndentedString(previewID)).append("\n");
+    sb.append("    previewImageExpiresAt: ").append(toIndentedString(previewImageExpiresAt)).append("\n");
+    sb.append("    previewImageURL: ").append(toIndentedString(previewImageURL)).append("\n");
+    sb.append("    previewStatus: ").append(toIndentedString(previewStatus)).append("\n");
+    sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("}");
     return sb.toString();
   }

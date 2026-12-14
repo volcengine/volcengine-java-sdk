@@ -14,6 +14,16 @@ package com.volcengine.live20261106.model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import com.google.gson.TypeAdapter;
+import com.google.gson.annotations.JsonAdapter;
+import com.google.gson.annotations.SerializedName;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonWriter;
+import com.volcengine.live20261106.model.ItemForListLiveStreamsOutput;
+import io.swagger.v3.oas.annotations.media.Schema;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
@@ -23,6 +33,99 @@ import javax.validation.Valid;
 
 
 public class ListLiveStreamsResponse extends com.volcengine.model.AbstractResponse {
+  @SerializedName("Items")
+  private List<ItemForListLiveStreamsOutput> items = null;
+
+  @SerializedName("PageNum")
+  private Integer pageNum = null;
+
+  @SerializedName("PageSize")
+  private Integer pageSize = null;
+
+  @SerializedName("Total")
+  private Long total = null;
+
+  public ListLiveStreamsResponse items(List<ItemForListLiveStreamsOutput> items) {
+    this.items = items;
+    return this;
+  }
+
+  public ListLiveStreamsResponse addItemsItem(ItemForListLiveStreamsOutput itemsItem) {
+    if (this.items == null) {
+      this.items = new ArrayList<ItemForListLiveStreamsOutput>();
+    }
+    this.items.add(itemsItem);
+    return this;
+  }
+
+   /**
+   * Get items
+   * @return items
+  **/
+  @Valid
+  @Schema(description = "")
+  public List<ItemForListLiveStreamsOutput> getItems() {
+    return items;
+  }
+
+  public void setItems(List<ItemForListLiveStreamsOutput> items) {
+    this.items = items;
+  }
+
+  public ListLiveStreamsResponse pageNum(Integer pageNum) {
+    this.pageNum = pageNum;
+    return this;
+  }
+
+   /**
+   * Get pageNum
+   * @return pageNum
+  **/
+  @Schema(description = "")
+  public Integer getPageNum() {
+    return pageNum;
+  }
+
+  public void setPageNum(Integer pageNum) {
+    this.pageNum = pageNum;
+  }
+
+  public ListLiveStreamsResponse pageSize(Integer pageSize) {
+    this.pageSize = pageSize;
+    return this;
+  }
+
+   /**
+   * Get pageSize
+   * @return pageSize
+  **/
+  @Schema(description = "")
+  public Integer getPageSize() {
+    return pageSize;
+  }
+
+  public void setPageSize(Integer pageSize) {
+    this.pageSize = pageSize;
+  }
+
+  public ListLiveStreamsResponse total(Long total) {
+    this.total = total;
+    return this;
+  }
+
+   /**
+   * Get total
+   * @return total
+  **/
+  @Schema(description = "")
+  public Long getTotal() {
+    return total;
+  }
+
+  public void setTotal(Long total) {
+    this.total = total;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -32,12 +135,16 @@ public class ListLiveStreamsResponse extends com.volcengine.model.AbstractRespon
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    return true;
+    ListLiveStreamsResponse listLiveStreamsResponse = (ListLiveStreamsResponse) o;
+    return Objects.equals(this.items, listLiveStreamsResponse.items) &&
+        Objects.equals(this.pageNum, listLiveStreamsResponse.pageNum) &&
+        Objects.equals(this.pageSize, listLiveStreamsResponse.pageSize) &&
+        Objects.equals(this.total, listLiveStreamsResponse.total);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash();
+    return Objects.hash(items, pageNum, pageSize, total);
   }
 
 
@@ -46,6 +153,10 @@ public class ListLiveStreamsResponse extends com.volcengine.model.AbstractRespon
     StringBuilder sb = new StringBuilder();
     sb.append("class ListLiveStreamsResponse {\n");
     
+    sb.append("    items: ").append(toIndentedString(items)).append("\n");
+    sb.append("    pageNum: ").append(toIndentedString(pageNum)).append("\n");
+    sb.append("    pageSize: ").append(toIndentedString(pageSize)).append("\n");
+    sb.append("    total: ").append(toIndentedString(total)).append("\n");
     sb.append("}");
     return sb.toString();
   }

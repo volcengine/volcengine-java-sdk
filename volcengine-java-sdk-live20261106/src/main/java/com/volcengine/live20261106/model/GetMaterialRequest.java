@@ -14,6 +14,13 @@ package com.volcengine.live20261106.model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import com.google.gson.TypeAdapter;
+import com.google.gson.annotations.JsonAdapter;
+import com.google.gson.annotations.SerializedName;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonWriter;
+import io.swagger.v3.oas.annotations.media.Schema;
+import java.io.IOException;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
@@ -23,6 +30,92 @@ import javax.validation.Valid;
 
 
 public class GetMaterialRequest {
+  @SerializedName("ImageVariant")
+  private String imageVariant = null;
+
+  @SerializedName("IncludeImage")
+  private Boolean includeImage = null;
+
+  @SerializedName("MaterialID")
+  private String materialID = null;
+
+  @SerializedName("Model")
+  private String model = null;
+
+  public GetMaterialRequest imageVariant(String imageVariant) {
+    this.imageVariant = imageVariant;
+    return this;
+  }
+
+   /**
+   * Get imageVariant
+   * @return imageVariant
+  **/
+  @Schema(description = "")
+  public String getImageVariant() {
+    return imageVariant;
+  }
+
+  public void setImageVariant(String imageVariant) {
+    this.imageVariant = imageVariant;
+  }
+
+  public GetMaterialRequest includeImage(Boolean includeImage) {
+    this.includeImage = includeImage;
+    return this;
+  }
+
+   /**
+   * Get includeImage
+   * @return includeImage
+  **/
+  @Schema(description = "")
+  public Boolean isIncludeImage() {
+    return includeImage;
+  }
+
+  public void setIncludeImage(Boolean includeImage) {
+    this.includeImage = includeImage;
+  }
+
+  public GetMaterialRequest materialID(String materialID) {
+    this.materialID = materialID;
+    return this;
+  }
+
+   /**
+   * Get materialID
+   * @return materialID
+  **/
+  @NotNull
+  @Schema(required = true, description = "")
+  public String getMaterialID() {
+    return materialID;
+  }
+
+  public void setMaterialID(String materialID) {
+    this.materialID = materialID;
+  }
+
+  public GetMaterialRequest model(String model) {
+    this.model = model;
+    return this;
+  }
+
+   /**
+   * Get model
+   * @return model
+  **/
+  @NotNull
+  @Schema(required = true, description = "")
+  public String getModel() {
+    return model;
+  }
+
+  public void setModel(String model) {
+    this.model = model;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -32,12 +125,16 @@ public class GetMaterialRequest {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    return true;
+    GetMaterialRequest getMaterialRequest = (GetMaterialRequest) o;
+    return Objects.equals(this.imageVariant, getMaterialRequest.imageVariant) &&
+        Objects.equals(this.includeImage, getMaterialRequest.includeImage) &&
+        Objects.equals(this.materialID, getMaterialRequest.materialID) &&
+        Objects.equals(this.model, getMaterialRequest.model);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash();
+    return Objects.hash(imageVariant, includeImage, materialID, model);
   }
 
 
@@ -46,6 +143,10 @@ public class GetMaterialRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class GetMaterialRequest {\n");
     
+    sb.append("    imageVariant: ").append(toIndentedString(imageVariant)).append("\n");
+    sb.append("    includeImage: ").append(toIndentedString(includeImage)).append("\n");
+    sb.append("    materialID: ").append(toIndentedString(materialID)).append("\n");
+    sb.append("    model: ").append(toIndentedString(model)).append("\n");
     sb.append("}");
     return sb.toString();
   }
