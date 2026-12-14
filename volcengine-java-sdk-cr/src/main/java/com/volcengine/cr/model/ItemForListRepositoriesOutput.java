@@ -129,7 +129,7 @@ public class ItemForListRepositoriesOutput {
    * Get namespace
    * @return namespace
   **/
- @Size(min=2,max=90)  @Schema(description = "")
+  @Schema(description = "")
   public String getNamespace() {
     return namespace;
   }
