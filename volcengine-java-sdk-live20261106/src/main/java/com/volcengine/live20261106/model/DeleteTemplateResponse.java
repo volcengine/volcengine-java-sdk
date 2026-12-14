@@ -14,6 +14,13 @@ package com.volcengine.live20261106.model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import com.google.gson.TypeAdapter;
+import com.google.gson.annotations.JsonAdapter;
+import com.google.gson.annotations.SerializedName;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonWriter;
+import io.swagger.v3.oas.annotations.media.Schema;
+import java.io.IOException;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
@@ -23,6 +30,111 @@ import javax.validation.Valid;
 
 
 public class DeleteTemplateResponse extends com.volcengine.model.AbstractResponse {
+  @SerializedName("Deleted")
+  private Boolean deleted = null;
+
+  @SerializedName("Model")
+  private String model = null;
+
+  @SerializedName("PresetName")
+  private String presetName = null;
+
+  @SerializedName("Scope")
+  private String scope = null;
+
+  @SerializedName("Type")
+  private String type = null;
+
+  public DeleteTemplateResponse deleted(Boolean deleted) {
+    this.deleted = deleted;
+    return this;
+  }
+
+   /**
+   * Get deleted
+   * @return deleted
+  **/
+  @Schema(description = "")
+  public Boolean isDeleted() {
+    return deleted;
+  }
+
+  public void setDeleted(Boolean deleted) {
+    this.deleted = deleted;
+  }
+
+  public DeleteTemplateResponse model(String model) {
+    this.model = model;
+    return this;
+  }
+
+   /**
+   * Get model
+   * @return model
+  **/
+  @Schema(description = "")
+  public String getModel() {
+    return model;
+  }
+
+  public void setModel(String model) {
+    this.model = model;
+  }
+
+  public DeleteTemplateResponse presetName(String presetName) {
+    this.presetName = presetName;
+    return this;
+  }
+
+   /**
+   * Get presetName
+   * @return presetName
+  **/
+  @Schema(description = "")
+  public String getPresetName() {
+    return presetName;
+  }
+
+  public void setPresetName(String presetName) {
+    this.presetName = presetName;
+  }
+
+  public DeleteTemplateResponse scope(String scope) {
+    this.scope = scope;
+    return this;
+  }
+
+   /**
+   * Get scope
+   * @return scope
+  **/
+  @Schema(description = "")
+  public String getScope() {
+    return scope;
+  }
+
+  public void setScope(String scope) {
+    this.scope = scope;
+  }
+
+  public DeleteTemplateResponse type(String type) {
+    this.type = type;
+    return this;
+  }
+
+   /**
+   * Get type
+   * @return type
+  **/
+  @Schema(description = "")
+  public String getType() {
+    return type;
+  }
+
+  public void setType(String type) {
+    this.type = type;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -32,12 +144,17 @@ public class DeleteTemplateResponse extends com.volcengine.model.AbstractRespons
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    return true;
+    DeleteTemplateResponse deleteTemplateResponse = (DeleteTemplateResponse) o;
+    return Objects.equals(this.deleted, deleteTemplateResponse.deleted) &&
+        Objects.equals(this.model, deleteTemplateResponse.model) &&
+        Objects.equals(this.presetName, deleteTemplateResponse.presetName) &&
+        Objects.equals(this.scope, deleteTemplateResponse.scope) &&
+        Objects.equals(this.type, deleteTemplateResponse.type);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash();
+    return Objects.hash(deleted, model, presetName, scope, type);
   }
 
 
@@ -46,6 +163,11 @@ public class DeleteTemplateResponse extends com.volcengine.model.AbstractRespons
     StringBuilder sb = new StringBuilder();
     sb.append("class DeleteTemplateResponse {\n");
     
+    sb.append("    deleted: ").append(toIndentedString(deleted)).append("\n");
+    sb.append("    model: ").append(toIndentedString(model)).append("\n");
+    sb.append("    presetName: ").append(toIndentedString(presetName)).append("\n");
+    sb.append("    scope: ").append(toIndentedString(scope)).append("\n");
+    sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("}");
     return sb.toString();
   }

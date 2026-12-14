@@ -14,6 +14,16 @@ package com.volcengine.live20261106.model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import com.google.gson.TypeAdapter;
+import com.google.gson.annotations.JsonAdapter;
+import com.google.gson.annotations.SerializedName;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonWriter;
+import com.volcengine.live20261106.model.RelayForUpdateLiveStreamRelaysInput;
+import io.swagger.v3.oas.annotations.media.Schema;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
@@ -23,6 +33,58 @@ import javax.validation.Valid;
 
 
 public class UpdateLiveStreamRelaysRequest {
+  @SerializedName("Relays")
+  private List<RelayForUpdateLiveStreamRelaysInput> relays = null;
+
+  @SerializedName("Stream")
+  private String stream = null;
+
+  public UpdateLiveStreamRelaysRequest relays(List<RelayForUpdateLiveStreamRelaysInput> relays) {
+    this.relays = relays;
+    return this;
+  }
+
+  public UpdateLiveStreamRelaysRequest addRelaysItem(RelayForUpdateLiveStreamRelaysInput relaysItem) {
+    if (this.relays == null) {
+      this.relays = new ArrayList<RelayForUpdateLiveStreamRelaysInput>();
+    }
+    this.relays.add(relaysItem);
+    return this;
+  }
+
+   /**
+   * Get relays
+   * @return relays
+  **/
+  @Valid
+  @Schema(description = "")
+  public List<RelayForUpdateLiveStreamRelaysInput> getRelays() {
+    return relays;
+  }
+
+  public void setRelays(List<RelayForUpdateLiveStreamRelaysInput> relays) {
+    this.relays = relays;
+  }
+
+  public UpdateLiveStreamRelaysRequest stream(String stream) {
+    this.stream = stream;
+    return this;
+  }
+
+   /**
+   * Get stream
+   * @return stream
+  **/
+  @NotNull
+  @Schema(required = true, description = "")
+  public String getStream() {
+    return stream;
+  }
+
+  public void setStream(String stream) {
+    this.stream = stream;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -32,12 +94,14 @@ public class UpdateLiveStreamRelaysRequest {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    return true;
+    UpdateLiveStreamRelaysRequest updateLiveStreamRelaysRequest = (UpdateLiveStreamRelaysRequest) o;
+    return Objects.equals(this.relays, updateLiveStreamRelaysRequest.relays) &&
+        Objects.equals(this.stream, updateLiveStreamRelaysRequest.stream);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash();
+    return Objects.hash(relays, stream);
   }
 
 
@@ -46,6 +110,8 @@ public class UpdateLiveStreamRelaysRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class UpdateLiveStreamRelaysRequest {\n");
     
+    sb.append("    relays: ").append(toIndentedString(relays)).append("\n");
+    sb.append("    stream: ").append(toIndentedString(stream)).append("\n");
     sb.append("}");
     return sb.toString();
   }

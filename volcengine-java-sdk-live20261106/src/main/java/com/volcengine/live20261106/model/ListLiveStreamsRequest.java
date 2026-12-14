@@ -14,6 +14,13 @@ package com.volcengine.live20261106.model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import com.google.gson.TypeAdapter;
+import com.google.gson.annotations.JsonAdapter;
+import com.google.gson.annotations.SerializedName;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonWriter;
+import io.swagger.v3.oas.annotations.media.Schema;
+import java.io.IOException;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
@@ -23,6 +30,132 @@ import javax.validation.Valid;
 
 
 public class ListLiveStreamsRequest {
+  @SerializedName("EndTime")
+  private Long endTime = null;
+
+  @SerializedName("PageNum")
+  private Integer pageNum = null;
+
+  @SerializedName("PageSize")
+  private Integer pageSize = null;
+
+  @SerializedName("StartTime")
+  private Long startTime = null;
+
+  @SerializedName("Status")
+  private String status = null;
+
+  @SerializedName("StreamName")
+  private String streamName = null;
+
+  public ListLiveStreamsRequest endTime(Long endTime) {
+    this.endTime = endTime;
+    return this;
+  }
+
+   /**
+   * Get endTime
+   * @return endTime
+  **/
+  @Schema(description = "")
+  public Long getEndTime() {
+    return endTime;
+  }
+
+  public void setEndTime(Long endTime) {
+    this.endTime = endTime;
+  }
+
+  public ListLiveStreamsRequest pageNum(Integer pageNum) {
+    this.pageNum = pageNum;
+    return this;
+  }
+
+   /**
+   * Get pageNum
+   * @return pageNum
+  **/
+  @Schema(description = "")
+  public Integer getPageNum() {
+    return pageNum;
+  }
+
+  public void setPageNum(Integer pageNum) {
+    this.pageNum = pageNum;
+  }
+
+  public ListLiveStreamsRequest pageSize(Integer pageSize) {
+    this.pageSize = pageSize;
+    return this;
+  }
+
+   /**
+   * Get pageSize
+   * @return pageSize
+  **/
+  @Schema(description = "")
+  public Integer getPageSize() {
+    return pageSize;
+  }
+
+  public void setPageSize(Integer pageSize) {
+    this.pageSize = pageSize;
+  }
+
+  public ListLiveStreamsRequest startTime(Long startTime) {
+    this.startTime = startTime;
+    return this;
+  }
+
+   /**
+   * Get startTime
+   * @return startTime
+  **/
+  @Schema(description = "")
+  public Long getStartTime() {
+    return startTime;
+  }
+
+  public void setStartTime(Long startTime) {
+    this.startTime = startTime;
+  }
+
+  public ListLiveStreamsRequest status(String status) {
+    this.status = status;
+    return this;
+  }
+
+   /**
+   * Get status
+   * @return status
+  **/
+  @Schema(description = "")
+  public String getStatus() {
+    return status;
+  }
+
+  public void setStatus(String status) {
+    this.status = status;
+  }
+
+  public ListLiveStreamsRequest streamName(String streamName) {
+    this.streamName = streamName;
+    return this;
+  }
+
+   /**
+   * Get streamName
+   * @return streamName
+  **/
+  @Schema(description = "")
+  public String getStreamName() {
+    return streamName;
+  }
+
+  public void setStreamName(String streamName) {
+    this.streamName = streamName;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -32,12 +165,18 @@ public class ListLiveStreamsRequest {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    return true;
+    ListLiveStreamsRequest listLiveStreamsRequest = (ListLiveStreamsRequest) o;
+    return Objects.equals(this.endTime, listLiveStreamsRequest.endTime) &&
+        Objects.equals(this.pageNum, listLiveStreamsRequest.pageNum) &&
+        Objects.equals(this.pageSize, listLiveStreamsRequest.pageSize) &&
+        Objects.equals(this.startTime, listLiveStreamsRequest.startTime) &&
+        Objects.equals(this.status, listLiveStreamsRequest.status) &&
+        Objects.equals(this.streamName, listLiveStreamsRequest.streamName);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash();
+    return Objects.hash(endTime, pageNum, pageSize, startTime, status, streamName);
   }
 
 
@@ -46,6 +185,12 @@ public class ListLiveStreamsRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class ListLiveStreamsRequest {\n");
     
+    sb.append("    endTime: ").append(toIndentedString(endTime)).append("\n");
+    sb.append("    pageNum: ").append(toIndentedString(pageNum)).append("\n");
+    sb.append("    pageSize: ").append(toIndentedString(pageSize)).append("\n");
+    sb.append("    startTime: ").append(toIndentedString(startTime)).append("\n");
+    sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append("    streamName: ").append(toIndentedString(streamName)).append("\n");
     sb.append("}");
     return sb.toString();
   }

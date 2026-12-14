@@ -14,6 +14,13 @@ package com.volcengine.live20261106.model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import com.google.gson.TypeAdapter;
+import com.google.gson.annotations.JsonAdapter;
+import com.google.gson.annotations.SerializedName;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonWriter;
+import io.swagger.v3.oas.annotations.media.Schema;
+import java.io.IOException;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
@@ -23,6 +30,49 @@ import javax.validation.Valid;
 
 
 public class StopGenTaskRequest {
+  @SerializedName("PromptID")
+  private String promptID = null;
+
+  @SerializedName("TaskID")
+  private String taskID = null;
+
+  public StopGenTaskRequest promptID(String promptID) {
+    this.promptID = promptID;
+    return this;
+  }
+
+   /**
+   * Get promptID
+   * @return promptID
+  **/
+  @Schema(description = "")
+  public String getPromptID() {
+    return promptID;
+  }
+
+  public void setPromptID(String promptID) {
+    this.promptID = promptID;
+  }
+
+  public StopGenTaskRequest taskID(String taskID) {
+    this.taskID = taskID;
+    return this;
+  }
+
+   /**
+   * Get taskID
+   * @return taskID
+  **/
+  @NotNull
+  @Schema(required = true, description = "")
+  public String getTaskID() {
+    return taskID;
+  }
+
+  public void setTaskID(String taskID) {
+    this.taskID = taskID;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -32,12 +82,14 @@ public class StopGenTaskRequest {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    return true;
+    StopGenTaskRequest stopGenTaskRequest = (StopGenTaskRequest) o;
+    return Objects.equals(this.promptID, stopGenTaskRequest.promptID) &&
+        Objects.equals(this.taskID, stopGenTaskRequest.taskID);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash();
+    return Objects.hash(promptID, taskID);
   }
 
 
@@ -46,6 +98,8 @@ public class StopGenTaskRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class StopGenTaskRequest {\n");
     
+    sb.append("    promptID: ").append(toIndentedString(promptID)).append("\n");
+    sb.append("    taskID: ").append(toIndentedString(taskID)).append("\n");
     sb.append("}");
     return sb.toString();
   }

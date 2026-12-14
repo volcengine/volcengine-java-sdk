@@ -14,6 +14,16 @@ package com.volcengine.live20261106.model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import com.google.gson.TypeAdapter;
+import com.google.gson.annotations.JsonAdapter;
+import com.google.gson.annotations.SerializedName;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonWriter;
+import com.volcengine.live20261106.model.ItemForListGenTasksOutput;
+import io.swagger.v3.oas.annotations.media.Schema;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
@@ -23,6 +33,141 @@ import javax.validation.Valid;
 
 
 public class ListGenTasksResponse extends com.volcengine.model.AbstractResponse {
+  @SerializedName("HasMore")
+  private Boolean hasMore = null;
+
+  @SerializedName("Items")
+  private List<ItemForListGenTasksOutput> items = null;
+
+  @SerializedName("PageNum")
+  private Integer pageNum = null;
+
+  @SerializedName("PageSize")
+  private Integer pageSize = null;
+
+  @SerializedName("Total")
+  private Long total = null;
+
+  @SerializedName("UnavailableTotal")
+  private Long unavailableTotal = null;
+
+  public ListGenTasksResponse hasMore(Boolean hasMore) {
+    this.hasMore = hasMore;
+    return this;
+  }
+
+   /**
+   * Get hasMore
+   * @return hasMore
+  **/
+  @Schema(description = "")
+  public Boolean isHasMore() {
+    return hasMore;
+  }
+
+  public void setHasMore(Boolean hasMore) {
+    this.hasMore = hasMore;
+  }
+
+  public ListGenTasksResponse items(List<ItemForListGenTasksOutput> items) {
+    this.items = items;
+    return this;
+  }
+
+  public ListGenTasksResponse addItemsItem(ItemForListGenTasksOutput itemsItem) {
+    if (this.items == null) {
+      this.items = new ArrayList<ItemForListGenTasksOutput>();
+    }
+    this.items.add(itemsItem);
+    return this;
+  }
+
+   /**
+   * Get items
+   * @return items
+  **/
+  @Valid
+  @Schema(description = "")
+  public List<ItemForListGenTasksOutput> getItems() {
+    return items;
+  }
+
+  public void setItems(List<ItemForListGenTasksOutput> items) {
+    this.items = items;
+  }
+
+  public ListGenTasksResponse pageNum(Integer pageNum) {
+    this.pageNum = pageNum;
+    return this;
+  }
+
+   /**
+   * Get pageNum
+   * @return pageNum
+  **/
+  @Schema(description = "")
+  public Integer getPageNum() {
+    return pageNum;
+  }
+
+  public void setPageNum(Integer pageNum) {
+    this.pageNum = pageNum;
+  }
+
+  public ListGenTasksResponse pageSize(Integer pageSize) {
+    this.pageSize = pageSize;
+    return this;
+  }
+
+   /**
+   * Get pageSize
+   * @return pageSize
+  **/
+  @Schema(description = "")
+  public Integer getPageSize() {
+    return pageSize;
+  }
+
+  public void setPageSize(Integer pageSize) {
+    this.pageSize = pageSize;
+  }
+
+  public ListGenTasksResponse total(Long total) {
+    this.total = total;
+    return this;
+  }
+
+   /**
+   * Get total
+   * @return total
+  **/
+  @Schema(description = "")
+  public Long getTotal() {
+    return total;
+  }
+
+  public void setTotal(Long total) {
+    this.total = total;
+  }
+
+  public ListGenTasksResponse unavailableTotal(Long unavailableTotal) {
+    this.unavailableTotal = unavailableTotal;
+    return this;
+  }
+
+   /**
+   * Get unavailableTotal
+   * @return unavailableTotal
+  **/
+  @Schema(description = "")
+  public Long getUnavailableTotal() {
+    return unavailableTotal;
+  }
+
+  public void setUnavailableTotal(Long unavailableTotal) {
+    this.unavailableTotal = unavailableTotal;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -32,12 +177,18 @@ public class ListGenTasksResponse extends com.volcengine.model.AbstractResponse 
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    return true;
+    ListGenTasksResponse listGenTasksResponse = (ListGenTasksResponse) o;
+    return Objects.equals(this.hasMore, listGenTasksResponse.hasMore) &&
+        Objects.equals(this.items, listGenTasksResponse.items) &&
+        Objects.equals(this.pageNum, listGenTasksResponse.pageNum) &&
+        Objects.equals(this.pageSize, listGenTasksResponse.pageSize) &&
+        Objects.equals(this.total, listGenTasksResponse.total) &&
+        Objects.equals(this.unavailableTotal, listGenTasksResponse.unavailableTotal);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash();
+    return Objects.hash(hasMore, items, pageNum, pageSize, total, unavailableTotal);
   }
 
 
@@ -46,6 +197,12 @@ public class ListGenTasksResponse extends com.volcengine.model.AbstractResponse 
     StringBuilder sb = new StringBuilder();
     sb.append("class ListGenTasksResponse {\n");
     
+    sb.append("    hasMore: ").append(toIndentedString(hasMore)).append("\n");
+    sb.append("    items: ").append(toIndentedString(items)).append("\n");
+    sb.append("    pageNum: ").append(toIndentedString(pageNum)).append("\n");
+    sb.append("    pageSize: ").append(toIndentedString(pageSize)).append("\n");
+    sb.append("    total: ").append(toIndentedString(total)).append("\n");
+    sb.append("    unavailableTotal: ").append(toIndentedString(unavailableTotal)).append("\n");
     sb.append("}");
     return sb.toString();
   }

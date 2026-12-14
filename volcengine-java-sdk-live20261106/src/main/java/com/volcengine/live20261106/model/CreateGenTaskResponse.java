@@ -14,6 +14,13 @@ package com.volcengine.live20261106.model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import com.google.gson.TypeAdapter;
+import com.google.gson.annotations.JsonAdapter;
+import com.google.gson.annotations.SerializedName;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonWriter;
+import io.swagger.v3.oas.annotations.media.Schema;
+import java.io.IOException;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
@@ -23,6 +30,216 @@ import javax.validation.Valid;
 
 
 public class CreateGenTaskResponse extends com.volcengine.model.AbstractResponse {
+  @SerializedName("Model")
+  private String model = null;
+
+  @SerializedName("Name")
+  private String name = null;
+
+  @SerializedName("PromptID")
+  private String promptID = null;
+
+  @SerializedName("SourceMode")
+  private String sourceMode = null;
+
+  @SerializedName("StartTime")
+  private Long startTime = null;
+
+  @SerializedName("Status")
+  private String status = null;
+
+  @SerializedName("Stream")
+  private String stream = null;
+
+  @SerializedName("TaskID")
+  private String taskID = null;
+
+  @SerializedName("Type")
+  private String type = null;
+
+  @SerializedName("Version")
+  private Long version = null;
+
+  public CreateGenTaskResponse model(String model) {
+    this.model = model;
+    return this;
+  }
+
+   /**
+   * Get model
+   * @return model
+  **/
+  @Schema(description = "")
+  public String getModel() {
+    return model;
+  }
+
+  public void setModel(String model) {
+    this.model = model;
+  }
+
+  public CreateGenTaskResponse name(String name) {
+    this.name = name;
+    return this;
+  }
+
+   /**
+   * Get name
+   * @return name
+  **/
+  @Schema(description = "")
+  public String getName() {
+    return name;
+  }
+
+  public void setName(String name) {
+    this.name = name;
+  }
+
+  public CreateGenTaskResponse promptID(String promptID) {
+    this.promptID = promptID;
+    return this;
+  }
+
+   /**
+   * Get promptID
+   * @return promptID
+  **/
+  @Schema(description = "")
+  public String getPromptID() {
+    return promptID;
+  }
+
+  public void setPromptID(String promptID) {
+    this.promptID = promptID;
+  }
+
+  public CreateGenTaskResponse sourceMode(String sourceMode) {
+    this.sourceMode = sourceMode;
+    return this;
+  }
+
+   /**
+   * Get sourceMode
+   * @return sourceMode
+  **/
+  @Schema(description = "")
+  public String getSourceMode() {
+    return sourceMode;
+  }
+
+  public void setSourceMode(String sourceMode) {
+    this.sourceMode = sourceMode;
+  }
+
+  public CreateGenTaskResponse startTime(Long startTime) {
+    this.startTime = startTime;
+    return this;
+  }
+
+   /**
+   * Get startTime
+   * @return startTime
+  **/
+  @Schema(description = "")
+  public Long getStartTime() {
+    return startTime;
+  }
+
+  public void setStartTime(Long startTime) {
+    this.startTime = startTime;
+  }
+
+  public CreateGenTaskResponse status(String status) {
+    this.status = status;
+    return this;
+  }
+
+   /**
+   * Get status
+   * @return status
+  **/
+  @Schema(description = "")
+  public String getStatus() {
+    return status;
+  }
+
+  public void setStatus(String status) {
+    this.status = status;
+  }
+
+  public CreateGenTaskResponse stream(String stream) {
+    this.stream = stream;
+    return this;
+  }
+
+   /**
+   * Get stream
+   * @return stream
+  **/
+  @Schema(description = "")
+  public String getStream() {
+    return stream;
+  }
+
+  public void setStream(String stream) {
+    this.stream = stream;
+  }
+
+  public CreateGenTaskResponse taskID(String taskID) {
+    this.taskID = taskID;
+    return this;
+  }
+
+   /**
+   * Get taskID
+   * @return taskID
+  **/
+  @Schema(description = "")
+  public String getTaskID() {
+    return taskID;
+  }
+
+  public void setTaskID(String taskID) {
+    this.taskID = taskID;
+  }
+
+  public CreateGenTaskResponse type(String type) {
+    this.type = type;
+    return this;
+  }
+
+   /**
+   * Get type
+   * @return type
+  **/
+  @Schema(description = "")
+  public String getType() {
+    return type;
+  }
+
+  public void setType(String type) {
+    this.type = type;
+  }
+
+  public CreateGenTaskResponse version(Long version) {
+    this.version = version;
+    return this;
+  }
+
+   /**
+   * Get version
+   * @return version
+  **/
+  @Schema(description = "")
+  public Long getVersion() {
+    return version;
+  }
+
+  public void setVersion(Long version) {
+    this.version = version;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -32,12 +249,22 @@ public class CreateGenTaskResponse extends com.volcengine.model.AbstractResponse
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    return true;
+    CreateGenTaskResponse createGenTaskResponse = (CreateGenTaskResponse) o;
+    return Objects.equals(this.model, createGenTaskResponse.model) &&
+        Objects.equals(this.name, createGenTaskResponse.name) &&
+        Objects.equals(this.promptID, createGenTaskResponse.promptID) &&
+        Objects.equals(this.sourceMode, createGenTaskResponse.sourceMode) &&
+        Objects.equals(this.startTime, createGenTaskResponse.startTime) &&
+        Objects.equals(this.status, createGenTaskResponse.status) &&
+        Objects.equals(this.stream, createGenTaskResponse.stream) &&
+        Objects.equals(this.taskID, createGenTaskResponse.taskID) &&
+        Objects.equals(this.type, createGenTaskResponse.type) &&
+        Objects.equals(this.version, createGenTaskResponse.version);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash();
+    return Objects.hash(model, name, promptID, sourceMode, startTime, status, stream, taskID, type, version);
   }
 
 
@@ -46,6 +273,16 @@ public class CreateGenTaskResponse extends com.volcengine.model.AbstractResponse
     StringBuilder sb = new StringBuilder();
     sb.append("class CreateGenTaskResponse {\n");
     
+    sb.append("    model: ").append(toIndentedString(model)).append("\n");
+    sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append("    promptID: ").append(toIndentedString(promptID)).append("\n");
+    sb.append("    sourceMode: ").append(toIndentedString(sourceMode)).append("\n");
+    sb.append("    startTime: ").append(toIndentedString(startTime)).append("\n");
+    sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append("    stream: ").append(toIndentedString(stream)).append("\n");
+    sb.append("    taskID: ").append(toIndentedString(taskID)).append("\n");
+    sb.append("    type: ").append(toIndentedString(type)).append("\n");
+    sb.append("    version: ").append(toIndentedString(version)).append("\n");
     sb.append("}");
     return sb.toString();
   }

@@ -14,6 +14,13 @@ package com.volcengine.live20261106.model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import com.google.gson.TypeAdapter;
+import com.google.gson.annotations.JsonAdapter;
+import com.google.gson.annotations.SerializedName;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonWriter;
+import io.swagger.v3.oas.annotations.media.Schema;
+import java.io.IOException;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
@@ -23,6 +30,48 @@ import javax.validation.Valid;
 
 
 public class DeleteLiveStreamResponse extends com.volcengine.model.AbstractResponse {
+  @SerializedName("Deleted")
+  private Boolean deleted = null;
+
+  @SerializedName("Stream")
+  private String stream = null;
+
+  public DeleteLiveStreamResponse deleted(Boolean deleted) {
+    this.deleted = deleted;
+    return this;
+  }
+
+   /**
+   * Get deleted
+   * @return deleted
+  **/
+  @Schema(description = "")
+  public Boolean isDeleted() {
+    return deleted;
+  }
+
+  public void setDeleted(Boolean deleted) {
+    this.deleted = deleted;
+  }
+
+  public DeleteLiveStreamResponse stream(String stream) {
+    this.stream = stream;
+    return this;
+  }
+
+   /**
+   * Get stream
+   * @return stream
+  **/
+  @Schema(description = "")
+  public String getStream() {
+    return stream;
+  }
+
+  public void setStream(String stream) {
+    this.stream = stream;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -32,12 +81,14 @@ public class DeleteLiveStreamResponse extends com.volcengine.model.AbstractRespo
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    return true;
+    DeleteLiveStreamResponse deleteLiveStreamResponse = (DeleteLiveStreamResponse) o;
+    return Objects.equals(this.deleted, deleteLiveStreamResponse.deleted) &&
+        Objects.equals(this.stream, deleteLiveStreamResponse.stream);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash();
+    return Objects.hash(deleted, stream);
   }
 
 
@@ -46,6 +97,8 @@ public class DeleteLiveStreamResponse extends com.volcengine.model.AbstractRespo
     StringBuilder sb = new StringBuilder();
     sb.append("class DeleteLiveStreamResponse {\n");
     
+    sb.append("    deleted: ").append(toIndentedString(deleted)).append("\n");
+    sb.append("    stream: ").append(toIndentedString(stream)).append("\n");
     sb.append("}");
     return sb.toString();
   }

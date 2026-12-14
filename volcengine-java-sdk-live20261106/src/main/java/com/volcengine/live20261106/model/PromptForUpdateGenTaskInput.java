@@ -38,6 +38,9 @@ public class PromptForUpdateGenTaskInput {
   @SerializedName("Image")
   private List<String> image = null;
 
+  @SerializedName("Refined")
+  private Boolean refined = null;
+
   @SerializedName("Template")
   private String template = null;
 
@@ -49,6 +52,9 @@ public class PromptForUpdateGenTaskInput {
 
   @SerializedName("Type")
   private String type = null;
+
+  @SerializedName("V2VText")
+  private String v2VText = null;
 
   public PromptForUpdateGenTaskInput duration(Long duration) {
     this.duration = duration;
@@ -92,6 +98,24 @@ public class PromptForUpdateGenTaskInput {
 
   public void setImage(List<String> image) {
     this.image = image;
+  }
+
+  public PromptForUpdateGenTaskInput refined(Boolean refined) {
+    this.refined = refined;
+    return this;
+  }
+
+   /**
+   * Get refined
+   * @return refined
+  **/
+  @Schema(description = "")
+  public Boolean isRefined() {
+    return refined;
+  }
+
+  public void setRefined(Boolean refined) {
+    this.refined = refined;
   }
 
   public PromptForUpdateGenTaskInput template(String template) {
@@ -166,6 +190,24 @@ public class PromptForUpdateGenTaskInput {
     this.type = type;
   }
 
+  public PromptForUpdateGenTaskInput v2VText(String v2VText) {
+    this.v2VText = v2VText;
+    return this;
+  }
+
+   /**
+   * Get v2VText
+   * @return v2VText
+  **/
+ @Size(max=500)  @Schema(description = "")
+  public String getV2VText() {
+    return v2VText;
+  }
+
+  public void setV2VText(String v2VText) {
+    this.v2VText = v2VText;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -178,15 +220,17 @@ public class PromptForUpdateGenTaskInput {
     PromptForUpdateGenTaskInput promptForUpdateGenTaskInput = (PromptForUpdateGenTaskInput) o;
     return Objects.equals(this.duration, promptForUpdateGenTaskInput.duration) &&
         Objects.equals(this.image, promptForUpdateGenTaskInput.image) &&
+        Objects.equals(this.refined, promptForUpdateGenTaskInput.refined) &&
         Objects.equals(this.template, promptForUpdateGenTaskInput.template) &&
         Objects.equals(this.templateScope, promptForUpdateGenTaskInput.templateScope) &&
         Objects.equals(this.text, promptForUpdateGenTaskInput.text) &&
-        Objects.equals(this.type, promptForUpdateGenTaskInput.type);
+        Objects.equals(this.type, promptForUpdateGenTaskInput.type) &&
+        Objects.equals(this.v2VText, promptForUpdateGenTaskInput.v2VText);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(duration, image, template, templateScope, text, type);
+    return Objects.hash(duration, image, refined, template, templateScope, text, type, v2VText);
   }
 
 
@@ -197,10 +241,12 @@ public class PromptForUpdateGenTaskInput {
     
     sb.append("    duration: ").append(toIndentedString(duration)).append("\n");
     sb.append("    image: ").append(toIndentedString(image)).append("\n");
+    sb.append("    refined: ").append(toIndentedString(refined)).append("\n");
     sb.append("    template: ").append(toIndentedString(template)).append("\n");
     sb.append("    templateScope: ").append(toIndentedString(templateScope)).append("\n");
     sb.append("    text: ").append(toIndentedString(text)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
+    sb.append("    v2VText: ").append(toIndentedString(v2VText)).append("\n");
     sb.append("}");
     return sb.toString();
   }

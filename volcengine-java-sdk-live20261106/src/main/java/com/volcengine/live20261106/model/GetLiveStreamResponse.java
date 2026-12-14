@@ -14,6 +14,19 @@ package com.volcengine.live20261106.model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import com.google.gson.TypeAdapter;
+import com.google.gson.annotations.JsonAdapter;
+import com.google.gson.annotations.SerializedName;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonWriter;
+import com.volcengine.live20261106.model.PullForGetLiveStreamOutput;
+import com.volcengine.live20261106.model.PushForGetLiveStreamOutput;
+import com.volcengine.live20261106.model.RelayForGetLiveStreamOutput;
+import com.volcengine.live20261106.model.TaskInfoForGetLiveStreamOutput;
+import io.swagger.v3.oas.annotations.media.Schema;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
@@ -23,6 +36,252 @@ import javax.validation.Valid;
 
 
 public class GetLiveStreamResponse extends com.volcengine.model.AbstractResponse {
+  @SerializedName("App")
+  private String app = null;
+
+  @SerializedName("CreatedAt")
+  private Long createdAt = null;
+
+  @SerializedName("CreationStatus")
+  private String creationStatus = null;
+
+  @SerializedName("Pull")
+  private List<PullForGetLiveStreamOutput> pull = null;
+
+  @SerializedName("Push")
+  private List<PushForGetLiveStreamOutput> push = null;
+
+  @SerializedName("Relays")
+  private List<RelayForGetLiveStreamOutput> relays = null;
+
+  @SerializedName("RoomID")
+  private String roomID = null;
+
+  @SerializedName("Status")
+  private String status = null;
+
+  @SerializedName("Stream")
+  private String stream = null;
+
+  @SerializedName("TaskInfo")
+  private List<TaskInfoForGetLiveStreamOutput> taskInfo = null;
+
+  public GetLiveStreamResponse app(String app) {
+    this.app = app;
+    return this;
+  }
+
+   /**
+   * Get app
+   * @return app
+  **/
+  @Schema(description = "")
+  public String getApp() {
+    return app;
+  }
+
+  public void setApp(String app) {
+    this.app = app;
+  }
+
+  public GetLiveStreamResponse createdAt(Long createdAt) {
+    this.createdAt = createdAt;
+    return this;
+  }
+
+   /**
+   * Get createdAt
+   * @return createdAt
+  **/
+  @Schema(description = "")
+  public Long getCreatedAt() {
+    return createdAt;
+  }
+
+  public void setCreatedAt(Long createdAt) {
+    this.createdAt = createdAt;
+  }
+
+  public GetLiveStreamResponse creationStatus(String creationStatus) {
+    this.creationStatus = creationStatus;
+    return this;
+  }
+
+   /**
+   * Get creationStatus
+   * @return creationStatus
+  **/
+  @Schema(description = "")
+  public String getCreationStatus() {
+    return creationStatus;
+  }
+
+  public void setCreationStatus(String creationStatus) {
+    this.creationStatus = creationStatus;
+  }
+
+  public GetLiveStreamResponse pull(List<PullForGetLiveStreamOutput> pull) {
+    this.pull = pull;
+    return this;
+  }
+
+  public GetLiveStreamResponse addPullItem(PullForGetLiveStreamOutput pullItem) {
+    if (this.pull == null) {
+      this.pull = new ArrayList<PullForGetLiveStreamOutput>();
+    }
+    this.pull.add(pullItem);
+    return this;
+  }
+
+   /**
+   * Get pull
+   * @return pull
+  **/
+  @Valid
+  @Schema(description = "")
+  public List<PullForGetLiveStreamOutput> getPull() {
+    return pull;
+  }
+
+  public void setPull(List<PullForGetLiveStreamOutput> pull) {
+    this.pull = pull;
+  }
+
+  public GetLiveStreamResponse push(List<PushForGetLiveStreamOutput> push) {
+    this.push = push;
+    return this;
+  }
+
+  public GetLiveStreamResponse addPushItem(PushForGetLiveStreamOutput pushItem) {
+    if (this.push == null) {
+      this.push = new ArrayList<PushForGetLiveStreamOutput>();
+    }
+    this.push.add(pushItem);
+    return this;
+  }
+
+   /**
+   * Get push
+   * @return push
+  **/
+  @Valid
+  @Schema(description = "")
+  public List<PushForGetLiveStreamOutput> getPush() {
+    return push;
+  }
+
+  public void setPush(List<PushForGetLiveStreamOutput> push) {
+    this.push = push;
+  }
+
+  public GetLiveStreamResponse relays(List<RelayForGetLiveStreamOutput> relays) {
+    this.relays = relays;
+    return this;
+  }
+
+  public GetLiveStreamResponse addRelaysItem(RelayForGetLiveStreamOutput relaysItem) {
+    if (this.relays == null) {
+      this.relays = new ArrayList<RelayForGetLiveStreamOutput>();
+    }
+    this.relays.add(relaysItem);
+    return this;
+  }
+
+   /**
+   * Get relays
+   * @return relays
+  **/
+  @Valid
+  @Schema(description = "")
+  public List<RelayForGetLiveStreamOutput> getRelays() {
+    return relays;
+  }
+
+  public void setRelays(List<RelayForGetLiveStreamOutput> relays) {
+    this.relays = relays;
+  }
+
+  public GetLiveStreamResponse roomID(String roomID) {
+    this.roomID = roomID;
+    return this;
+  }
+
+   /**
+   * Get roomID
+   * @return roomID
+  **/
+  @Schema(description = "")
+  public String getRoomID() {
+    return roomID;
+  }
+
+  public void setRoomID(String roomID) {
+    this.roomID = roomID;
+  }
+
+  public GetLiveStreamResponse status(String status) {
+    this.status = status;
+    return this;
+  }
+
+   /**
+   * Get status
+   * @return status
+  **/
+  @Schema(description = "")
+  public String getStatus() {
+    return status;
+  }
+
+  public void setStatus(String status) {
+    this.status = status;
+  }
+
+  public GetLiveStreamResponse stream(String stream) {
+    this.stream = stream;
+    return this;
+  }
+
+   /**
+   * Get stream
+   * @return stream
+  **/
+  @Schema(description = "")
+  public String getStream() {
+    return stream;
+  }
+
+  public void setStream(String stream) {
+    this.stream = stream;
+  }
+
+  public GetLiveStreamResponse taskInfo(List<TaskInfoForGetLiveStreamOutput> taskInfo) {
+    this.taskInfo = taskInfo;
+    return this;
+  }
+
+  public GetLiveStreamResponse addTaskInfoItem(TaskInfoForGetLiveStreamOutput taskInfoItem) {
+    if (this.taskInfo == null) {
+      this.taskInfo = new ArrayList<TaskInfoForGetLiveStreamOutput>();
+    }
+    this.taskInfo.add(taskInfoItem);
+    return this;
+  }
+
+   /**
+   * Get taskInfo
+   * @return taskInfo
+  **/
+  @Valid
+  @Schema(description = "")
+  public List<TaskInfoForGetLiveStreamOutput> getTaskInfo() {
+    return taskInfo;
+  }
+
+  public void setTaskInfo(List<TaskInfoForGetLiveStreamOutput> taskInfo) {
+    this.taskInfo = taskInfo;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -32,12 +291,22 @@ public class GetLiveStreamResponse extends com.volcengine.model.AbstractResponse
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    return true;
+    GetLiveStreamResponse getLiveStreamResponse = (GetLiveStreamResponse) o;
+    return Objects.equals(this.app, getLiveStreamResponse.app) &&
+        Objects.equals(this.createdAt, getLiveStreamResponse.createdAt) &&
+        Objects.equals(this.creationStatus, getLiveStreamResponse.creationStatus) &&
+        Objects.equals(this.pull, getLiveStreamResponse.pull) &&
+        Objects.equals(this.push, getLiveStreamResponse.push) &&
+        Objects.equals(this.relays, getLiveStreamResponse.relays) &&
+        Objects.equals(this.roomID, getLiveStreamResponse.roomID) &&
+        Objects.equals(this.status, getLiveStreamResponse.status) &&
+        Objects.equals(this.stream, getLiveStreamResponse.stream) &&
+        Objects.equals(this.taskInfo, getLiveStreamResponse.taskInfo);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash();
+    return Objects.hash(app, createdAt, creationStatus, pull, push, relays, roomID, status, stream, taskInfo);
   }
 
 
@@ -46,6 +315,16 @@ public class GetLiveStreamResponse extends com.volcengine.model.AbstractResponse
     StringBuilder sb = new StringBuilder();
     sb.append("class GetLiveStreamResponse {\n");
     
+    sb.append("    app: ").append(toIndentedString(app)).append("\n");
+    sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
+    sb.append("    creationStatus: ").append(toIndentedString(creationStatus)).append("\n");
+    sb.append("    pull: ").append(toIndentedString(pull)).append("\n");
+    sb.append("    push: ").append(toIndentedString(push)).append("\n");
+    sb.append("    relays: ").append(toIndentedString(relays)).append("\n");
+    sb.append("    roomID: ").append(toIndentedString(roomID)).append("\n");
+    sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append("    stream: ").append(toIndentedString(stream)).append("\n");
+    sb.append("    taskInfo: ").append(toIndentedString(taskInfo)).append("\n");
     sb.append("}");
     return sb.toString();
   }

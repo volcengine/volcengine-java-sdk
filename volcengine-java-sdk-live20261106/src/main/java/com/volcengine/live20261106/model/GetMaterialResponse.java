@@ -14,6 +14,13 @@ package com.volcengine.live20261106.model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import com.google.gson.TypeAdapter;
+import com.google.gson.annotations.JsonAdapter;
+import com.google.gson.annotations.SerializedName;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonWriter;
+import io.swagger.v3.oas.annotations.media.Schema;
+import java.io.IOException;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
@@ -23,6 +30,174 @@ import javax.validation.Valid;
 
 
 public class GetMaterialResponse extends com.volcengine.model.AbstractResponse {
+  @SerializedName("Height")
+  private Integer height = null;
+
+  @SerializedName("ImageExpiresAt")
+  private Long imageExpiresAt = null;
+
+  @SerializedName("ImageURL")
+  private String imageURL = null;
+
+  @SerializedName("MaterialID")
+  private String materialID = null;
+
+  @SerializedName("Model")
+  private String model = null;
+
+  @SerializedName("ProcessStatus")
+  private String processStatus = null;
+
+  @SerializedName("ReviewStatus")
+  private String reviewStatus = null;
+
+  @SerializedName("Width")
+  private Integer width = null;
+
+  public GetMaterialResponse height(Integer height) {
+    this.height = height;
+    return this;
+  }
+
+   /**
+   * Get height
+   * @return height
+  **/
+  @Schema(description = "")
+  public Integer getHeight() {
+    return height;
+  }
+
+  public void setHeight(Integer height) {
+    this.height = height;
+  }
+
+  public GetMaterialResponse imageExpiresAt(Long imageExpiresAt) {
+    this.imageExpiresAt = imageExpiresAt;
+    return this;
+  }
+
+   /**
+   * Get imageExpiresAt
+   * @return imageExpiresAt
+  **/
+  @Schema(description = "")
+  public Long getImageExpiresAt() {
+    return imageExpiresAt;
+  }
+
+  public void setImageExpiresAt(Long imageExpiresAt) {
+    this.imageExpiresAt = imageExpiresAt;
+  }
+
+  public GetMaterialResponse imageURL(String imageURL) {
+    this.imageURL = imageURL;
+    return this;
+  }
+
+   /**
+   * Get imageURL
+   * @return imageURL
+  **/
+  @Schema(description = "")
+  public String getImageURL() {
+    return imageURL;
+  }
+
+  public void setImageURL(String imageURL) {
+    this.imageURL = imageURL;
+  }
+
+  public GetMaterialResponse materialID(String materialID) {
+    this.materialID = materialID;
+    return this;
+  }
+
+   /**
+   * Get materialID
+   * @return materialID
+  **/
+  @Schema(description = "")
+  public String getMaterialID() {
+    return materialID;
+  }
+
+  public void setMaterialID(String materialID) {
+    this.materialID = materialID;
+  }
+
+  public GetMaterialResponse model(String model) {
+    this.model = model;
+    return this;
+  }
+
+   /**
+   * Get model
+   * @return model
+  **/
+  @Schema(description = "")
+  public String getModel() {
+    return model;
+  }
+
+  public void setModel(String model) {
+    this.model = model;
+  }
+
+  public GetMaterialResponse processStatus(String processStatus) {
+    this.processStatus = processStatus;
+    return this;
+  }
+
+   /**
+   * Get processStatus
+   * @return processStatus
+  **/
+  @Schema(description = "")
+  public String getProcessStatus() {
+    return processStatus;
+  }
+
+  public void setProcessStatus(String processStatus) {
+    this.processStatus = processStatus;
+  }
+
+  public GetMaterialResponse reviewStatus(String reviewStatus) {
+    this.reviewStatus = reviewStatus;
+    return this;
+  }
+
+   /**
+   * Get reviewStatus
+   * @return reviewStatus
+  **/
+  @Schema(description = "")
+  public String getReviewStatus() {
+    return reviewStatus;
+  }
+
+  public void setReviewStatus(String reviewStatus) {
+    this.reviewStatus = reviewStatus;
+  }
+
+  public GetMaterialResponse width(Integer width) {
+    this.width = width;
+    return this;
+  }
+
+   /**
+   * Get width
+   * @return width
+  **/
+  @Schema(description = "")
+  public Integer getWidth() {
+    return width;
+  }
+
+  public void setWidth(Integer width) {
+    this.width = width;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -32,12 +207,20 @@ public class GetMaterialResponse extends com.volcengine.model.AbstractResponse {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    return true;
+    GetMaterialResponse getMaterialResponse = (GetMaterialResponse) o;
+    return Objects.equals(this.height, getMaterialResponse.height) &&
+        Objects.equals(this.imageExpiresAt, getMaterialResponse.imageExpiresAt) &&
+        Objects.equals(this.imageURL, getMaterialResponse.imageURL) &&
+        Objects.equals(this.materialID, getMaterialResponse.materialID) &&
+        Objects.equals(this.model, getMaterialResponse.model) &&
+        Objects.equals(this.processStatus, getMaterialResponse.processStatus) &&
+        Objects.equals(this.reviewStatus, getMaterialResponse.reviewStatus) &&
+        Objects.equals(this.width, getMaterialResponse.width);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash();
+    return Objects.hash(height, imageExpiresAt, imageURL, materialID, model, processStatus, reviewStatus, width);
   }
 
 
@@ -46,6 +229,14 @@ public class GetMaterialResponse extends com.volcengine.model.AbstractResponse {
     StringBuilder sb = new StringBuilder();
     sb.append("class GetMaterialResponse {\n");
     
+    sb.append("    height: ").append(toIndentedString(height)).append("\n");
+    sb.append("    imageExpiresAt: ").append(toIndentedString(imageExpiresAt)).append("\n");
+    sb.append("    imageURL: ").append(toIndentedString(imageURL)).append("\n");
+    sb.append("    materialID: ").append(toIndentedString(materialID)).append("\n");
+    sb.append("    model: ").append(toIndentedString(model)).append("\n");
+    sb.append("    processStatus: ").append(toIndentedString(processStatus)).append("\n");
+    sb.append("    reviewStatus: ").append(toIndentedString(reviewStatus)).append("\n");
+    sb.append("    width: ").append(toIndentedString(width)).append("\n");
     sb.append("}");
     return sb.toString();
   }

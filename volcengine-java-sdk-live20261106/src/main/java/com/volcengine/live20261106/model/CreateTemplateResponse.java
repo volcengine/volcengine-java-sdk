@@ -14,6 +14,13 @@ package com.volcengine.live20261106.model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import com.google.gson.TypeAdapter;
+import com.google.gson.annotations.JsonAdapter;
+import com.google.gson.annotations.SerializedName;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonWriter;
+import io.swagger.v3.oas.annotations.media.Schema;
+import java.io.IOException;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
@@ -23,6 +30,195 @@ import javax.validation.Valid;
 
 
 public class CreateTemplateResponse extends com.volcengine.model.AbstractResponse {
+  @SerializedName("Duration")
+  private Long duration = null;
+
+  @SerializedName("MaterialID")
+  private String materialID = null;
+
+  @SerializedName("Model")
+  private String model = null;
+
+  @SerializedName("Name")
+  private String name = null;
+
+  @SerializedName("PresetName")
+  private String presetName = null;
+
+  @SerializedName("ProcessStatus")
+  private String processStatus = null;
+
+  @SerializedName("Prompt")
+  private String prompt = null;
+
+  @SerializedName("Scope")
+  private String scope = null;
+
+  @SerializedName("Type")
+  private String type = null;
+
+  public CreateTemplateResponse duration(Long duration) {
+    this.duration = duration;
+    return this;
+  }
+
+   /**
+   * Get duration
+   * @return duration
+  **/
+  @Schema(description = "")
+  public Long getDuration() {
+    return duration;
+  }
+
+  public void setDuration(Long duration) {
+    this.duration = duration;
+  }
+
+  public CreateTemplateResponse materialID(String materialID) {
+    this.materialID = materialID;
+    return this;
+  }
+
+   /**
+   * Get materialID
+   * @return materialID
+  **/
+  @Schema(description = "")
+  public String getMaterialID() {
+    return materialID;
+  }
+
+  public void setMaterialID(String materialID) {
+    this.materialID = materialID;
+  }
+
+  public CreateTemplateResponse model(String model) {
+    this.model = model;
+    return this;
+  }
+
+   /**
+   * Get model
+   * @return model
+  **/
+  @Schema(description = "")
+  public String getModel() {
+    return model;
+  }
+
+  public void setModel(String model) {
+    this.model = model;
+  }
+
+  public CreateTemplateResponse name(String name) {
+    this.name = name;
+    return this;
+  }
+
+   /**
+   * Get name
+   * @return name
+  **/
+  @Schema(description = "")
+  public String getName() {
+    return name;
+  }
+
+  public void setName(String name) {
+    this.name = name;
+  }
+
+  public CreateTemplateResponse presetName(String presetName) {
+    this.presetName = presetName;
+    return this;
+  }
+
+   /**
+   * Get presetName
+   * @return presetName
+  **/
+  @Schema(description = "")
+  public String getPresetName() {
+    return presetName;
+  }
+
+  public void setPresetName(String presetName) {
+    this.presetName = presetName;
+  }
+
+  public CreateTemplateResponse processStatus(String processStatus) {
+    this.processStatus = processStatus;
+    return this;
+  }
+
+   /**
+   * Get processStatus
+   * @return processStatus
+  **/
+  @Schema(description = "")
+  public String getProcessStatus() {
+    return processStatus;
+  }
+
+  public void setProcessStatus(String processStatus) {
+    this.processStatus = processStatus;
+  }
+
+  public CreateTemplateResponse prompt(String prompt) {
+    this.prompt = prompt;
+    return this;
+  }
+
+   /**
+   * Get prompt
+   * @return prompt
+  **/
+  @Schema(description = "")
+  public String getPrompt() {
+    return prompt;
+  }
+
+  public void setPrompt(String prompt) {
+    this.prompt = prompt;
+  }
+
+  public CreateTemplateResponse scope(String scope) {
+    this.scope = scope;
+    return this;
+  }
+
+   /**
+   * Get scope
+   * @return scope
+  **/
+  @Schema(description = "")
+  public String getScope() {
+    return scope;
+  }
+
+  public void setScope(String scope) {
+    this.scope = scope;
+  }
+
+  public CreateTemplateResponse type(String type) {
+    this.type = type;
+    return this;
+  }
+
+   /**
+   * Get type
+   * @return type
+  **/
+  @Schema(description = "")
+  public String getType() {
+    return type;
+  }
+
+  public void setType(String type) {
+    this.type = type;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -32,12 +228,21 @@ public class CreateTemplateResponse extends com.volcengine.model.AbstractRespons
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    return true;
+    CreateTemplateResponse createTemplateResponse = (CreateTemplateResponse) o;
+    return Objects.equals(this.duration, createTemplateResponse.duration) &&
+        Objects.equals(this.materialID, createTemplateResponse.materialID) &&
+        Objects.equals(this.model, createTemplateResponse.model) &&
+        Objects.equals(this.name, createTemplateResponse.name) &&
+        Objects.equals(this.presetName, createTemplateResponse.presetName) &&
+        Objects.equals(this.processStatus, createTemplateResponse.processStatus) &&
+        Objects.equals(this.prompt, createTemplateResponse.prompt) &&
+        Objects.equals(this.scope, createTemplateResponse.scope) &&
+        Objects.equals(this.type, createTemplateResponse.type);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash();
+    return Objects.hash(duration, materialID, model, name, presetName, processStatus, prompt, scope, type);
   }
 
 
@@ -46,6 +251,15 @@ public class CreateTemplateResponse extends com.volcengine.model.AbstractRespons
     StringBuilder sb = new StringBuilder();
     sb.append("class CreateTemplateResponse {\n");
     
+    sb.append("    duration: ").append(toIndentedString(duration)).append("\n");
+    sb.append("    materialID: ").append(toIndentedString(materialID)).append("\n");
+    sb.append("    model: ").append(toIndentedString(model)).append("\n");
+    sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append("    presetName: ").append(toIndentedString(presetName)).append("\n");
+    sb.append("    processStatus: ").append(toIndentedString(processStatus)).append("\n");
+    sb.append("    prompt: ").append(toIndentedString(prompt)).append("\n");
+    sb.append("    scope: ").append(toIndentedString(scope)).append("\n");
+    sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("}");
     return sb.toString();
   }

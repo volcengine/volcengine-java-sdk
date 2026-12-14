@@ -32,12 +32,6 @@ import javax.validation.Valid;
 
 
 public class UpdateGenTaskRequest {
-  @SerializedName("GenLabel")
-  private String genLabel = null;
-
-  @SerializedName("Model")
-  private String model = null;
-
   @SerializedName("Prompt")
   private PromptForUpdateGenTaskInput prompt = null;
 
@@ -46,43 +40,6 @@ public class UpdateGenTaskRequest {
 
   @SerializedName("TaskID")
   private String taskID = null;
-
-  public UpdateGenTaskRequest genLabel(String genLabel) {
-    this.genLabel = genLabel;
-    return this;
-  }
-
-   /**
-   * Get genLabel
-   * @return genLabel
-  **/
-  @Schema(description = "")
-  public String getGenLabel() {
-    return genLabel;
-  }
-
-  public void setGenLabel(String genLabel) {
-    this.genLabel = genLabel;
-  }
-
-  public UpdateGenTaskRequest model(String model) {
-    this.model = model;
-    return this;
-  }
-
-   /**
-   * Get model
-   * @return model
-  **/
-  @NotNull
-  @Schema(required = true, description = "")
-  public String getModel() {
-    return model;
-  }
-
-  public void setModel(String model) {
-    this.model = model;
-  }
 
   public UpdateGenTaskRequest prompt(PromptForUpdateGenTaskInput prompt) {
     this.prompt = prompt;
@@ -151,16 +108,14 @@ public class UpdateGenTaskRequest {
       return false;
     }
     UpdateGenTaskRequest updateGenTaskRequest = (UpdateGenTaskRequest) o;
-    return Objects.equals(this.genLabel, updateGenTaskRequest.genLabel) &&
-        Objects.equals(this.model, updateGenTaskRequest.model) &&
-        Objects.equals(this.prompt, updateGenTaskRequest.prompt) &&
+    return Objects.equals(this.prompt, updateGenTaskRequest.prompt) &&
         Objects.equals(this.system, updateGenTaskRequest.system) &&
         Objects.equals(this.taskID, updateGenTaskRequest.taskID);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(genLabel, model, prompt, system, taskID);
+    return Objects.hash(prompt, system, taskID);
   }
 
 
@@ -169,8 +124,6 @@ public class UpdateGenTaskRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class UpdateGenTaskRequest {\n");
     
-    sb.append("    genLabel: ").append(toIndentedString(genLabel)).append("\n");
-    sb.append("    model: ").append(toIndentedString(model)).append("\n");
     sb.append("    prompt: ").append(toIndentedString(prompt)).append("\n");
     sb.append("    system: ").append(toIndentedString(system)).append("\n");
     sb.append("    taskID: ").append(toIndentedString(taskID)).append("\n");
