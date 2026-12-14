@@ -14,6 +14,13 @@ package com.volcengine.live20261106.model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import com.google.gson.TypeAdapter;
+import com.google.gson.annotations.JsonAdapter;
+import com.google.gson.annotations.SerializedName;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonWriter;
+import io.swagger.v3.oas.annotations.media.Schema;
+import java.io.IOException;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
@@ -23,6 +30,116 @@ import javax.validation.Valid;
 
 
 public class ApplyMaterialUploadRequest {
+  @SerializedName("ClientToken")
+  private String clientToken = null;
+
+  @SerializedName("ContentType")
+  private String contentType = null;
+
+  @SerializedName("FileName")
+  private String fileName = null;
+
+  @SerializedName("FileSize")
+  private Long fileSize = null;
+
+  @SerializedName("Model")
+  private String model = null;
+
+  public ApplyMaterialUploadRequest clientToken(String clientToken) {
+    this.clientToken = clientToken;
+    return this;
+  }
+
+   /**
+   * Get clientToken
+   * @return clientToken
+  **/
+  @NotNull
+  @Schema(required = true, description = "")
+  public String getClientToken() {
+    return clientToken;
+  }
+
+  public void setClientToken(String clientToken) {
+    this.clientToken = clientToken;
+  }
+
+  public ApplyMaterialUploadRequest contentType(String contentType) {
+    this.contentType = contentType;
+    return this;
+  }
+
+   /**
+   * Get contentType
+   * @return contentType
+  **/
+  @NotNull
+  @Schema(required = true, description = "")
+  public String getContentType() {
+    return contentType;
+  }
+
+  public void setContentType(String contentType) {
+    this.contentType = contentType;
+  }
+
+  public ApplyMaterialUploadRequest fileName(String fileName) {
+    this.fileName = fileName;
+    return this;
+  }
+
+   /**
+   * Get fileName
+   * @return fileName
+  **/
+  @NotNull
+  @Schema(required = true, description = "")
+  public String getFileName() {
+    return fileName;
+  }
+
+  public void setFileName(String fileName) {
+    this.fileName = fileName;
+  }
+
+  public ApplyMaterialUploadRequest fileSize(Long fileSize) {
+    this.fileSize = fileSize;
+    return this;
+  }
+
+   /**
+   * Get fileSize
+   * @return fileSize
+  **/
+  @NotNull
+  @Schema(required = true, description = "")
+  public Long getFileSize() {
+    return fileSize;
+  }
+
+  public void setFileSize(Long fileSize) {
+    this.fileSize = fileSize;
+  }
+
+  public ApplyMaterialUploadRequest model(String model) {
+    this.model = model;
+    return this;
+  }
+
+   /**
+   * Get model
+   * @return model
+  **/
+  @NotNull
+  @Schema(required = true, description = "")
+  public String getModel() {
+    return model;
+  }
+
+  public void setModel(String model) {
+    this.model = model;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -32,12 +149,17 @@ public class ApplyMaterialUploadRequest {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    return true;
+    ApplyMaterialUploadRequest applyMaterialUploadRequest = (ApplyMaterialUploadRequest) o;
+    return Objects.equals(this.clientToken, applyMaterialUploadRequest.clientToken) &&
+        Objects.equals(this.contentType, applyMaterialUploadRequest.contentType) &&
+        Objects.equals(this.fileName, applyMaterialUploadRequest.fileName) &&
+        Objects.equals(this.fileSize, applyMaterialUploadRequest.fileSize) &&
+        Objects.equals(this.model, applyMaterialUploadRequest.model);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash();
+    return Objects.hash(clientToken, contentType, fileName, fileSize, model);
   }
 
 
@@ -46,6 +168,11 @@ public class ApplyMaterialUploadRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class ApplyMaterialUploadRequest {\n");
     
+    sb.append("    clientToken: ").append(toIndentedString(clientToken)).append("\n");
+    sb.append("    contentType: ").append(toIndentedString(contentType)).append("\n");
+    sb.append("    fileName: ").append(toIndentedString(fileName)).append("\n");
+    sb.append("    fileSize: ").append(toIndentedString(fileSize)).append("\n");
+    sb.append("    model: ").append(toIndentedString(model)).append("\n");
     sb.append("}");
     return sb.toString();
   }

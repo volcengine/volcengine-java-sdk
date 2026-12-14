@@ -14,6 +14,18 @@ package com.volcengine.live20261106.model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import com.google.gson.TypeAdapter;
+import com.google.gson.annotations.JsonAdapter;
+import com.google.gson.annotations.SerializedName;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonWriter;
+import com.volcengine.live20261106.model.CallbackForCreateGenTaskInput;
+import com.volcengine.live20261106.model.OutputForCreateGenTaskInput;
+import com.volcengine.live20261106.model.PromptForCreateGenTaskInput;
+import com.volcengine.live20261106.model.SourceForCreateGenTaskInput;
+import com.volcengine.live20261106.model.SystemForCreateGenTaskInput;
+import io.swagger.v3.oas.annotations.media.Schema;
+import java.io.IOException;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
@@ -23,6 +35,222 @@ import javax.validation.Valid;
 
 
 public class CreateGenTaskRequest {
+  @SerializedName("BindStream")
+  private String bindStream = null;
+
+  @SerializedName("Callback")
+  private CallbackForCreateGenTaskInput callback = null;
+
+  @SerializedName("GenLabel")
+  private String genLabel = null;
+
+  @SerializedName("Mode")
+  private String mode = null;
+
+  @SerializedName("Model")
+  private String model = null;
+
+  @SerializedName("Name")
+  private String name = null;
+
+  @SerializedName("Output")
+  private OutputForCreateGenTaskInput output = null;
+
+  @SerializedName("Prompt")
+  private PromptForCreateGenTaskInput prompt = null;
+
+  @SerializedName("Source")
+  private SourceForCreateGenTaskInput source = null;
+
+  @SerializedName("System")
+  private SystemForCreateGenTaskInput system = null;
+
+  public CreateGenTaskRequest bindStream(String bindStream) {
+    this.bindStream = bindStream;
+    return this;
+  }
+
+   /**
+   * Get bindStream
+   * @return bindStream
+  **/
+  @Schema(description = "")
+  public String getBindStream() {
+    return bindStream;
+  }
+
+  public void setBindStream(String bindStream) {
+    this.bindStream = bindStream;
+  }
+
+  public CreateGenTaskRequest callback(CallbackForCreateGenTaskInput callback) {
+    this.callback = callback;
+    return this;
+  }
+
+   /**
+   * Get callback
+   * @return callback
+  **/
+  @Valid
+  @Schema(description = "")
+  public CallbackForCreateGenTaskInput getCallback() {
+    return callback;
+  }
+
+  public void setCallback(CallbackForCreateGenTaskInput callback) {
+    this.callback = callback;
+  }
+
+  public CreateGenTaskRequest genLabel(String genLabel) {
+    this.genLabel = genLabel;
+    return this;
+  }
+
+   /**
+   * Get genLabel
+   * @return genLabel
+  **/
+  @Schema(description = "")
+  public String getGenLabel() {
+    return genLabel;
+  }
+
+  public void setGenLabel(String genLabel) {
+    this.genLabel = genLabel;
+  }
+
+  public CreateGenTaskRequest mode(String mode) {
+    this.mode = mode;
+    return this;
+  }
+
+   /**
+   * Get mode
+   * @return mode
+  **/
+  @Schema(description = "")
+  public String getMode() {
+    return mode;
+  }
+
+  public void setMode(String mode) {
+    this.mode = mode;
+  }
+
+  public CreateGenTaskRequest model(String model) {
+    this.model = model;
+    return this;
+  }
+
+   /**
+   * Get model
+   * @return model
+  **/
+  @NotNull
+  @Schema(required = true, description = "")
+  public String getModel() {
+    return model;
+  }
+
+  public void setModel(String model) {
+    this.model = model;
+  }
+
+  public CreateGenTaskRequest name(String name) {
+    this.name = name;
+    return this;
+  }
+
+   /**
+   * Get name
+   * @return name
+  **/
+  @Schema(description = "")
+  public String getName() {
+    return name;
+  }
+
+  public void setName(String name) {
+    this.name = name;
+  }
+
+  public CreateGenTaskRequest output(OutputForCreateGenTaskInput output) {
+    this.output = output;
+    return this;
+  }
+
+   /**
+   * Get output
+   * @return output
+  **/
+  @Valid
+  @Schema(description = "")
+  public OutputForCreateGenTaskInput getOutput() {
+    return output;
+  }
+
+  public void setOutput(OutputForCreateGenTaskInput output) {
+    this.output = output;
+  }
+
+  public CreateGenTaskRequest prompt(PromptForCreateGenTaskInput prompt) {
+    this.prompt = prompt;
+    return this;
+  }
+
+   /**
+   * Get prompt
+   * @return prompt
+  **/
+  @Valid
+  @Schema(description = "")
+  public PromptForCreateGenTaskInput getPrompt() {
+    return prompt;
+  }
+
+  public void setPrompt(PromptForCreateGenTaskInput prompt) {
+    this.prompt = prompt;
+  }
+
+  public CreateGenTaskRequest source(SourceForCreateGenTaskInput source) {
+    this.source = source;
+    return this;
+  }
+
+   /**
+   * Get source
+   * @return source
+  **/
+  @Valid
+  @Schema(description = "")
+  public SourceForCreateGenTaskInput getSource() {
+    return source;
+  }
+
+  public void setSource(SourceForCreateGenTaskInput source) {
+    this.source = source;
+  }
+
+  public CreateGenTaskRequest system(SystemForCreateGenTaskInput system) {
+    this.system = system;
+    return this;
+  }
+
+   /**
+   * Get system
+   * @return system
+  **/
+  @Valid
+  @Schema(description = "")
+  public SystemForCreateGenTaskInput getSystem() {
+    return system;
+  }
+
+  public void setSystem(SystemForCreateGenTaskInput system) {
+    this.system = system;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -32,12 +260,22 @@ public class CreateGenTaskRequest {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    return true;
+    CreateGenTaskRequest createGenTaskRequest = (CreateGenTaskRequest) o;
+    return Objects.equals(this.bindStream, createGenTaskRequest.bindStream) &&
+        Objects.equals(this.callback, createGenTaskRequest.callback) &&
+        Objects.equals(this.genLabel, createGenTaskRequest.genLabel) &&
+        Objects.equals(this.mode, createGenTaskRequest.mode) &&
+        Objects.equals(this.model, createGenTaskRequest.model) &&
+        Objects.equals(this.name, createGenTaskRequest.name) &&
+        Objects.equals(this.output, createGenTaskRequest.output) &&
+        Objects.equals(this.prompt, createGenTaskRequest.prompt) &&
+        Objects.equals(this.source, createGenTaskRequest.source) &&
+        Objects.equals(this.system, createGenTaskRequest.system);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash();
+    return Objects.hash(bindStream, callback, genLabel, mode, model, name, output, prompt, source, system);
   }
 
 
@@ -46,6 +284,16 @@ public class CreateGenTaskRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class CreateGenTaskRequest {\n");
     
+    sb.append("    bindStream: ").append(toIndentedString(bindStream)).append("\n");
+    sb.append("    callback: ").append(toIndentedString(callback)).append("\n");
+    sb.append("    genLabel: ").append(toIndentedString(genLabel)).append("\n");
+    sb.append("    mode: ").append(toIndentedString(mode)).append("\n");
+    sb.append("    model: ").append(toIndentedString(model)).append("\n");
+    sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append("    output: ").append(toIndentedString(output)).append("\n");
+    sb.append("    prompt: ").append(toIndentedString(prompt)).append("\n");
+    sb.append("    source: ").append(toIndentedString(source)).append("\n");
+    sb.append("    system: ").append(toIndentedString(system)).append("\n");
     sb.append("}");
     return sb.toString();
   }

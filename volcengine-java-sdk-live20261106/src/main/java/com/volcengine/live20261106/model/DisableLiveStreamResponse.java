@@ -14,6 +14,13 @@ package com.volcengine.live20261106.model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import com.google.gson.TypeAdapter;
+import com.google.gson.annotations.JsonAdapter;
+import com.google.gson.annotations.SerializedName;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonWriter;
+import io.swagger.v3.oas.annotations.media.Schema;
+import java.io.IOException;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
@@ -23,6 +30,48 @@ import javax.validation.Valid;
 
 
 public class DisableLiveStreamResponse extends com.volcengine.model.AbstractResponse {
+  @SerializedName("Status")
+  private String status = null;
+
+  @SerializedName("Stream")
+  private String stream = null;
+
+  public DisableLiveStreamResponse status(String status) {
+    this.status = status;
+    return this;
+  }
+
+   /**
+   * Get status
+   * @return status
+  **/
+  @Schema(description = "")
+  public String getStatus() {
+    return status;
+  }
+
+  public void setStatus(String status) {
+    this.status = status;
+  }
+
+  public DisableLiveStreamResponse stream(String stream) {
+    this.stream = stream;
+    return this;
+  }
+
+   /**
+   * Get stream
+   * @return stream
+  **/
+  @Schema(description = "")
+  public String getStream() {
+    return stream;
+  }
+
+  public void setStream(String stream) {
+    this.stream = stream;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -32,12 +81,14 @@ public class DisableLiveStreamResponse extends com.volcengine.model.AbstractResp
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    return true;
+    DisableLiveStreamResponse disableLiveStreamResponse = (DisableLiveStreamResponse) o;
+    return Objects.equals(this.status, disableLiveStreamResponse.status) &&
+        Objects.equals(this.stream, disableLiveStreamResponse.stream);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash();
+    return Objects.hash(status, stream);
   }
 
 
@@ -46,6 +97,8 @@ public class DisableLiveStreamResponse extends com.volcengine.model.AbstractResp
     StringBuilder sb = new StringBuilder();
     sb.append("class DisableLiveStreamResponse {\n");
     
+    sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append("    stream: ").append(toIndentedString(stream)).append("\n");
     sb.append("}");
     return sb.toString();
   }

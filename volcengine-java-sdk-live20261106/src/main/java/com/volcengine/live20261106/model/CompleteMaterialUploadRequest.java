@@ -14,6 +14,13 @@ package com.volcengine.live20261106.model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import com.google.gson.TypeAdapter;
+import com.google.gson.annotations.JsonAdapter;
+import com.google.gson.annotations.SerializedName;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonWriter;
+import io.swagger.v3.oas.annotations.media.Schema;
+import java.io.IOException;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
@@ -23,6 +30,49 @@ import javax.validation.Valid;
 
 
 public class CompleteMaterialUploadRequest {
+  @SerializedName("IncludeImage")
+  private Boolean includeImage = null;
+
+  @SerializedName("MaterialID")
+  private String materialID = null;
+
+  public CompleteMaterialUploadRequest includeImage(Boolean includeImage) {
+    this.includeImage = includeImage;
+    return this;
+  }
+
+   /**
+   * Get includeImage
+   * @return includeImage
+  **/
+  @Schema(description = "")
+  public Boolean isIncludeImage() {
+    return includeImage;
+  }
+
+  public void setIncludeImage(Boolean includeImage) {
+    this.includeImage = includeImage;
+  }
+
+  public CompleteMaterialUploadRequest materialID(String materialID) {
+    this.materialID = materialID;
+    return this;
+  }
+
+   /**
+   * Get materialID
+   * @return materialID
+  **/
+  @NotNull
+  @Schema(required = true, description = "")
+  public String getMaterialID() {
+    return materialID;
+  }
+
+  public void setMaterialID(String materialID) {
+    this.materialID = materialID;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -32,12 +82,14 @@ public class CompleteMaterialUploadRequest {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    return true;
+    CompleteMaterialUploadRequest completeMaterialUploadRequest = (CompleteMaterialUploadRequest) o;
+    return Objects.equals(this.includeImage, completeMaterialUploadRequest.includeImage) &&
+        Objects.equals(this.materialID, completeMaterialUploadRequest.materialID);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash();
+    return Objects.hash(includeImage, materialID);
   }
 
 
@@ -46,6 +98,8 @@ public class CompleteMaterialUploadRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class CompleteMaterialUploadRequest {\n");
     
+    sb.append("    includeImage: ").append(toIndentedString(includeImage)).append("\n");
+    sb.append("    materialID: ").append(toIndentedString(materialID)).append("\n");
     sb.append("}");
     return sb.toString();
   }

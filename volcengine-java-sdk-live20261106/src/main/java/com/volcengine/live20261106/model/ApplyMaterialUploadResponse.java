@@ -14,6 +14,13 @@ package com.volcengine.live20261106.model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import com.google.gson.TypeAdapter;
+import com.google.gson.annotations.JsonAdapter;
+import com.google.gson.annotations.SerializedName;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonWriter;
+import io.swagger.v3.oas.annotations.media.Schema;
+import java.io.IOException;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
@@ -23,6 +30,90 @@ import javax.validation.Valid;
 
 
 public class ApplyMaterialUploadResponse extends com.volcengine.model.AbstractResponse {
+  @SerializedName("ExpiresAt")
+  private Long expiresAt = null;
+
+  @SerializedName("MaterialID")
+  private String materialID = null;
+
+  @SerializedName("MaxFileSize")
+  private Long maxFileSize = null;
+
+  @SerializedName("UploadURL")
+  private String uploadURL = null;
+
+  public ApplyMaterialUploadResponse expiresAt(Long expiresAt) {
+    this.expiresAt = expiresAt;
+    return this;
+  }
+
+   /**
+   * Get expiresAt
+   * @return expiresAt
+  **/
+  @Schema(description = "")
+  public Long getExpiresAt() {
+    return expiresAt;
+  }
+
+  public void setExpiresAt(Long expiresAt) {
+    this.expiresAt = expiresAt;
+  }
+
+  public ApplyMaterialUploadResponse materialID(String materialID) {
+    this.materialID = materialID;
+    return this;
+  }
+
+   /**
+   * Get materialID
+   * @return materialID
+  **/
+  @Schema(description = "")
+  public String getMaterialID() {
+    return materialID;
+  }
+
+  public void setMaterialID(String materialID) {
+    this.materialID = materialID;
+  }
+
+  public ApplyMaterialUploadResponse maxFileSize(Long maxFileSize) {
+    this.maxFileSize = maxFileSize;
+    return this;
+  }
+
+   /**
+   * Get maxFileSize
+   * @return maxFileSize
+  **/
+  @Schema(description = "")
+  public Long getMaxFileSize() {
+    return maxFileSize;
+  }
+
+  public void setMaxFileSize(Long maxFileSize) {
+    this.maxFileSize = maxFileSize;
+  }
+
+  public ApplyMaterialUploadResponse uploadURL(String uploadURL) {
+    this.uploadURL = uploadURL;
+    return this;
+  }
+
+   /**
+   * Get uploadURL
+   * @return uploadURL
+  **/
+  @Schema(description = "")
+  public String getUploadURL() {
+    return uploadURL;
+  }
+
+  public void setUploadURL(String uploadURL) {
+    this.uploadURL = uploadURL;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -32,12 +123,16 @@ public class ApplyMaterialUploadResponse extends com.volcengine.model.AbstractRe
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    return true;
+    ApplyMaterialUploadResponse applyMaterialUploadResponse = (ApplyMaterialUploadResponse) o;
+    return Objects.equals(this.expiresAt, applyMaterialUploadResponse.expiresAt) &&
+        Objects.equals(this.materialID, applyMaterialUploadResponse.materialID) &&
+        Objects.equals(this.maxFileSize, applyMaterialUploadResponse.maxFileSize) &&
+        Objects.equals(this.uploadURL, applyMaterialUploadResponse.uploadURL);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash();
+    return Objects.hash(expiresAt, materialID, maxFileSize, uploadURL);
   }
 
 
@@ -46,6 +141,10 @@ public class ApplyMaterialUploadResponse extends com.volcengine.model.AbstractRe
     StringBuilder sb = new StringBuilder();
     sb.append("class ApplyMaterialUploadResponse {\n");
     
+    sb.append("    expiresAt: ").append(toIndentedString(expiresAt)).append("\n");
+    sb.append("    materialID: ").append(toIndentedString(materialID)).append("\n");
+    sb.append("    maxFileSize: ").append(toIndentedString(maxFileSize)).append("\n");
+    sb.append("    uploadURL: ").append(toIndentedString(uploadURL)).append("\n");
     sb.append("}");
     return sb.toString();
   }

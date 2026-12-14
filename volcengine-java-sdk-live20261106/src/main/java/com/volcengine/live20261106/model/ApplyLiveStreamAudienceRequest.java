@@ -14,6 +14,13 @@ package com.volcengine.live20261106.model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import com.google.gson.TypeAdapter;
+import com.google.gson.annotations.JsonAdapter;
+import com.google.gson.annotations.SerializedName;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonWriter;
+import io.swagger.v3.oas.annotations.media.Schema;
+import java.io.IOException;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
@@ -23,6 +30,49 @@ import javax.validation.Valid;
 
 
 public class ApplyLiveStreamAudienceRequest {
+  @SerializedName("Stream")
+  private String stream = null;
+
+  @SerializedName("UserID")
+  private String userID = null;
+
+  public ApplyLiveStreamAudienceRequest stream(String stream) {
+    this.stream = stream;
+    return this;
+  }
+
+   /**
+   * Get stream
+   * @return stream
+  **/
+  @NotNull
+  @Schema(required = true, description = "")
+  public String getStream() {
+    return stream;
+  }
+
+  public void setStream(String stream) {
+    this.stream = stream;
+  }
+
+  public ApplyLiveStreamAudienceRequest userID(String userID) {
+    this.userID = userID;
+    return this;
+  }
+
+   /**
+   * Get userID
+   * @return userID
+  **/
+  @Schema(description = "")
+  public String getUserID() {
+    return userID;
+  }
+
+  public void setUserID(String userID) {
+    this.userID = userID;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -32,12 +82,14 @@ public class ApplyLiveStreamAudienceRequest {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    return true;
+    ApplyLiveStreamAudienceRequest applyLiveStreamAudienceRequest = (ApplyLiveStreamAudienceRequest) o;
+    return Objects.equals(this.stream, applyLiveStreamAudienceRequest.stream) &&
+        Objects.equals(this.userID, applyLiveStreamAudienceRequest.userID);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash();
+    return Objects.hash(stream, userID);
   }
 
 
@@ -46,6 +98,8 @@ public class ApplyLiveStreamAudienceRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class ApplyLiveStreamAudienceRequest {\n");
     
+    sb.append("    stream: ").append(toIndentedString(stream)).append("\n");
+    sb.append("    userID: ").append(toIndentedString(userID)).append("\n");
     sb.append("}");
     return sb.toString();
   }

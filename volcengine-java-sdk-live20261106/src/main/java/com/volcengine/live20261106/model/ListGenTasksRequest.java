@@ -14,6 +14,13 @@ package com.volcengine.live20261106.model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import com.google.gson.TypeAdapter;
+import com.google.gson.annotations.JsonAdapter;
+import com.google.gson.annotations.SerializedName;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonWriter;
+import io.swagger.v3.oas.annotations.media.Schema;
+import java.io.IOException;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
@@ -23,6 +30,238 @@ import javax.validation.Valid;
 
 
 public class ListGenTasksRequest {
+  @SerializedName("EffectType")
+  private String effectType = null;
+
+  @SerializedName("EndTime")
+  private Long endTime = null;
+
+  @SerializedName("Keyword")
+  private String keyword = null;
+
+  @SerializedName("Model")
+  private String model = null;
+
+  @SerializedName("PageNum")
+  private Integer pageNum = null;
+
+  @SerializedName("PageSize")
+  private Integer pageSize = null;
+
+  @SerializedName("SourceMode")
+  private String sourceMode = null;
+
+  @SerializedName("StartTime")
+  private Long startTime = null;
+
+  @SerializedName("Status")
+  private String status = null;
+
+  @SerializedName("Stream")
+  private String stream = null;
+
+  @SerializedName("TaskID")
+  private String taskID = null;
+
+  public ListGenTasksRequest effectType(String effectType) {
+    this.effectType = effectType;
+    return this;
+  }
+
+   /**
+   * Get effectType
+   * @return effectType
+  **/
+  @Schema(description = "")
+  public String getEffectType() {
+    return effectType;
+  }
+
+  public void setEffectType(String effectType) {
+    this.effectType = effectType;
+  }
+
+  public ListGenTasksRequest endTime(Long endTime) {
+    this.endTime = endTime;
+    return this;
+  }
+
+   /**
+   * Get endTime
+   * @return endTime
+  **/
+  @Schema(description = "")
+  public Long getEndTime() {
+    return endTime;
+  }
+
+  public void setEndTime(Long endTime) {
+    this.endTime = endTime;
+  }
+
+  public ListGenTasksRequest keyword(String keyword) {
+    this.keyword = keyword;
+    return this;
+  }
+
+   /**
+   * Get keyword
+   * @return keyword
+  **/
+  @Schema(description = "")
+  public String getKeyword() {
+    return keyword;
+  }
+
+  public void setKeyword(String keyword) {
+    this.keyword = keyword;
+  }
+
+  public ListGenTasksRequest model(String model) {
+    this.model = model;
+    return this;
+  }
+
+   /**
+   * Get model
+   * @return model
+  **/
+  @NotNull
+  @Schema(required = true, description = "")
+  public String getModel() {
+    return model;
+  }
+
+  public void setModel(String model) {
+    this.model = model;
+  }
+
+  public ListGenTasksRequest pageNum(Integer pageNum) {
+    this.pageNum = pageNum;
+    return this;
+  }
+
+   /**
+   * Get pageNum
+   * @return pageNum
+  **/
+  @Schema(description = "")
+  public Integer getPageNum() {
+    return pageNum;
+  }
+
+  public void setPageNum(Integer pageNum) {
+    this.pageNum = pageNum;
+  }
+
+  public ListGenTasksRequest pageSize(Integer pageSize) {
+    this.pageSize = pageSize;
+    return this;
+  }
+
+   /**
+   * Get pageSize
+   * @return pageSize
+  **/
+  @Schema(description = "")
+  public Integer getPageSize() {
+    return pageSize;
+  }
+
+  public void setPageSize(Integer pageSize) {
+    this.pageSize = pageSize;
+  }
+
+  public ListGenTasksRequest sourceMode(String sourceMode) {
+    this.sourceMode = sourceMode;
+    return this;
+  }
+
+   /**
+   * Get sourceMode
+   * @return sourceMode
+  **/
+  @Schema(description = "")
+  public String getSourceMode() {
+    return sourceMode;
+  }
+
+  public void setSourceMode(String sourceMode) {
+    this.sourceMode = sourceMode;
+  }
+
+  public ListGenTasksRequest startTime(Long startTime) {
+    this.startTime = startTime;
+    return this;
+  }
+
+   /**
+   * Get startTime
+   * @return startTime
+  **/
+  @Schema(description = "")
+  public Long getStartTime() {
+    return startTime;
+  }
+
+  public void setStartTime(Long startTime) {
+    this.startTime = startTime;
+  }
+
+  public ListGenTasksRequest status(String status) {
+    this.status = status;
+    return this;
+  }
+
+   /**
+   * Get status
+   * @return status
+  **/
+  @Schema(description = "")
+  public String getStatus() {
+    return status;
+  }
+
+  public void setStatus(String status) {
+    this.status = status;
+  }
+
+  public ListGenTasksRequest stream(String stream) {
+    this.stream = stream;
+    return this;
+  }
+
+   /**
+   * Get stream
+   * @return stream
+  **/
+  @Schema(description = "")
+  public String getStream() {
+    return stream;
+  }
+
+  public void setStream(String stream) {
+    this.stream = stream;
+  }
+
+  public ListGenTasksRequest taskID(String taskID) {
+    this.taskID = taskID;
+    return this;
+  }
+
+   /**
+   * Get taskID
+   * @return taskID
+  **/
+  @Schema(description = "")
+  public String getTaskID() {
+    return taskID;
+  }
+
+  public void setTaskID(String taskID) {
+    this.taskID = taskID;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -32,12 +271,23 @@ public class ListGenTasksRequest {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    return true;
+    ListGenTasksRequest listGenTasksRequest = (ListGenTasksRequest) o;
+    return Objects.equals(this.effectType, listGenTasksRequest.effectType) &&
+        Objects.equals(this.endTime, listGenTasksRequest.endTime) &&
+        Objects.equals(this.keyword, listGenTasksRequest.keyword) &&
+        Objects.equals(this.model, listGenTasksRequest.model) &&
+        Objects.equals(this.pageNum, listGenTasksRequest.pageNum) &&
+        Objects.equals(this.pageSize, listGenTasksRequest.pageSize) &&
+        Objects.equals(this.sourceMode, listGenTasksRequest.sourceMode) &&
+        Objects.equals(this.startTime, listGenTasksRequest.startTime) &&
+        Objects.equals(this.status, listGenTasksRequest.status) &&
+        Objects.equals(this.stream, listGenTasksRequest.stream) &&
+        Objects.equals(this.taskID, listGenTasksRequest.taskID);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash();
+    return Objects.hash(effectType, endTime, keyword, model, pageNum, pageSize, sourceMode, startTime, status, stream, taskID);
   }
 
 
@@ -46,6 +296,17 @@ public class ListGenTasksRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class ListGenTasksRequest {\n");
     
+    sb.append("    effectType: ").append(toIndentedString(effectType)).append("\n");
+    sb.append("    endTime: ").append(toIndentedString(endTime)).append("\n");
+    sb.append("    keyword: ").append(toIndentedString(keyword)).append("\n");
+    sb.append("    model: ").append(toIndentedString(model)).append("\n");
+    sb.append("    pageNum: ").append(toIndentedString(pageNum)).append("\n");
+    sb.append("    pageSize: ").append(toIndentedString(pageSize)).append("\n");
+    sb.append("    sourceMode: ").append(toIndentedString(sourceMode)).append("\n");
+    sb.append("    startTime: ").append(toIndentedString(startTime)).append("\n");
+    sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append("    stream: ").append(toIndentedString(stream)).append("\n");
+    sb.append("    taskID: ").append(toIndentedString(taskID)).append("\n");
     sb.append("}");
     return sb.toString();
   }

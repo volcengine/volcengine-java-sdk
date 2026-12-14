@@ -14,6 +14,13 @@ package com.volcengine.live20261106.model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import com.google.gson.TypeAdapter;
+import com.google.gson.annotations.JsonAdapter;
+import com.google.gson.annotations.SerializedName;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonWriter;
+import io.swagger.v3.oas.annotations.media.Schema;
+import java.io.IOException;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
@@ -23,6 +30,28 @@ import javax.validation.Valid;
 
 
 public class GetLiveStreamRequest {
+  @SerializedName("Stream")
+  private String stream = null;
+
+  public GetLiveStreamRequest stream(String stream) {
+    this.stream = stream;
+    return this;
+  }
+
+   /**
+   * Get stream
+   * @return stream
+  **/
+  @NotNull
+  @Schema(required = true, description = "")
+  public String getStream() {
+    return stream;
+  }
+
+  public void setStream(String stream) {
+    this.stream = stream;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -32,12 +61,13 @@ public class GetLiveStreamRequest {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    return true;
+    GetLiveStreamRequest getLiveStreamRequest = (GetLiveStreamRequest) o;
+    return Objects.equals(this.stream, getLiveStreamRequest.stream);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash();
+    return Objects.hash(stream);
   }
 
 
@@ -46,6 +76,7 @@ public class GetLiveStreamRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class GetLiveStreamRequest {\n");
     
+    sb.append("    stream: ").append(toIndentedString(stream)).append("\n");
     sb.append("}");
     return sb.toString();
   }

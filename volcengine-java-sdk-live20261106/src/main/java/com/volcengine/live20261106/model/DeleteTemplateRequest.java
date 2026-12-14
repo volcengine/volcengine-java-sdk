@@ -14,6 +14,13 @@ package com.volcengine.live20261106.model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import com.google.gson.TypeAdapter;
+import com.google.gson.annotations.JsonAdapter;
+import com.google.gson.annotations.SerializedName;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonWriter;
+import io.swagger.v3.oas.annotations.media.Schema;
+import java.io.IOException;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
@@ -23,6 +30,72 @@ import javax.validation.Valid;
 
 
 public class DeleteTemplateRequest {
+  @SerializedName("Model")
+  private String model = null;
+
+  @SerializedName("PresetName")
+  private String presetName = null;
+
+  @SerializedName("Type")
+  private String type = null;
+
+  public DeleteTemplateRequest model(String model) {
+    this.model = model;
+    return this;
+  }
+
+   /**
+   * Get model
+   * @return model
+  **/
+  @NotNull
+  @Schema(required = true, description = "")
+  public String getModel() {
+    return model;
+  }
+
+  public void setModel(String model) {
+    this.model = model;
+  }
+
+  public DeleteTemplateRequest presetName(String presetName) {
+    this.presetName = presetName;
+    return this;
+  }
+
+   /**
+   * Get presetName
+   * @return presetName
+  **/
+  @NotNull
+  @Schema(required = true, description = "")
+  public String getPresetName() {
+    return presetName;
+  }
+
+  public void setPresetName(String presetName) {
+    this.presetName = presetName;
+  }
+
+  public DeleteTemplateRequest type(String type) {
+    this.type = type;
+    return this;
+  }
+
+   /**
+   * Get type
+   * @return type
+  **/
+  @NotNull
+  @Schema(required = true, description = "")
+  public String getType() {
+    return type;
+  }
+
+  public void setType(String type) {
+    this.type = type;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -32,12 +105,15 @@ public class DeleteTemplateRequest {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    return true;
+    DeleteTemplateRequest deleteTemplateRequest = (DeleteTemplateRequest) o;
+    return Objects.equals(this.model, deleteTemplateRequest.model) &&
+        Objects.equals(this.presetName, deleteTemplateRequest.presetName) &&
+        Objects.equals(this.type, deleteTemplateRequest.type);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash();
+    return Objects.hash(model, presetName, type);
   }
 
 
@@ -46,6 +122,9 @@ public class DeleteTemplateRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class DeleteTemplateRequest {\n");
     
+    sb.append("    model: ").append(toIndentedString(model)).append("\n");
+    sb.append("    presetName: ").append(toIndentedString(presetName)).append("\n");
+    sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("}");
     return sb.toString();
   }

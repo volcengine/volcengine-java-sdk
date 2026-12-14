@@ -14,6 +14,13 @@ package com.volcengine.live20261106.model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import com.google.gson.TypeAdapter;
+import com.google.gson.annotations.JsonAdapter;
+import com.google.gson.annotations.SerializedName;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonWriter;
+import io.swagger.v3.oas.annotations.media.Schema;
+import java.io.IOException;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
@@ -23,6 +30,48 @@ import javax.validation.Valid;
 
 
 public class StopGenTaskResponse extends com.volcengine.model.AbstractResponse {
+  @SerializedName("Submitted")
+  private Boolean submitted = null;
+
+  @SerializedName("TaskID")
+  private String taskID = null;
+
+  public StopGenTaskResponse submitted(Boolean submitted) {
+    this.submitted = submitted;
+    return this;
+  }
+
+   /**
+   * Get submitted
+   * @return submitted
+  **/
+  @Schema(description = "")
+  public Boolean isSubmitted() {
+    return submitted;
+  }
+
+  public void setSubmitted(Boolean submitted) {
+    this.submitted = submitted;
+  }
+
+  public StopGenTaskResponse taskID(String taskID) {
+    this.taskID = taskID;
+    return this;
+  }
+
+   /**
+   * Get taskID
+   * @return taskID
+  **/
+  @Schema(description = "")
+  public String getTaskID() {
+    return taskID;
+  }
+
+  public void setTaskID(String taskID) {
+    this.taskID = taskID;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -32,12 +81,14 @@ public class StopGenTaskResponse extends com.volcengine.model.AbstractResponse {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    return true;
+    StopGenTaskResponse stopGenTaskResponse = (StopGenTaskResponse) o;
+    return Objects.equals(this.submitted, stopGenTaskResponse.submitted) &&
+        Objects.equals(this.taskID, stopGenTaskResponse.taskID);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash();
+    return Objects.hash(submitted, taskID);
   }
 
 
@@ -46,6 +97,8 @@ public class StopGenTaskResponse extends com.volcengine.model.AbstractResponse {
     StringBuilder sb = new StringBuilder();
     sb.append("class StopGenTaskResponse {\n");
     
+    sb.append("    submitted: ").append(toIndentedString(submitted)).append("\n");
+    sb.append("    taskID: ").append(toIndentedString(taskID)).append("\n");
     sb.append("}");
     return sb.toString();
   }

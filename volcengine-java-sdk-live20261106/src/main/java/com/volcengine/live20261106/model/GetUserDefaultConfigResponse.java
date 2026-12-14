@@ -14,6 +14,13 @@ package com.volcengine.live20261106.model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import com.google.gson.TypeAdapter;
+import com.google.gson.annotations.JsonAdapter;
+import com.google.gson.annotations.SerializedName;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonWriter;
+import io.swagger.v3.oas.annotations.media.Schema;
+import java.io.IOException;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
@@ -23,6 +30,90 @@ import javax.validation.Valid;
 
 
 public class GetUserDefaultConfigResponse extends com.volcengine.model.AbstractResponse {
+  @SerializedName("InitializationStatus")
+  private String initializationStatus = null;
+
+  @SerializedName("PullDomain")
+  private String pullDomain = null;
+
+  @SerializedName("PushDomain")
+  private String pushDomain = null;
+
+  @SerializedName("Whitelisted")
+  private Boolean whitelisted = null;
+
+  public GetUserDefaultConfigResponse initializationStatus(String initializationStatus) {
+    this.initializationStatus = initializationStatus;
+    return this;
+  }
+
+   /**
+   * Get initializationStatus
+   * @return initializationStatus
+  **/
+  @Schema(description = "")
+  public String getInitializationStatus() {
+    return initializationStatus;
+  }
+
+  public void setInitializationStatus(String initializationStatus) {
+    this.initializationStatus = initializationStatus;
+  }
+
+  public GetUserDefaultConfigResponse pullDomain(String pullDomain) {
+    this.pullDomain = pullDomain;
+    return this;
+  }
+
+   /**
+   * Get pullDomain
+   * @return pullDomain
+  **/
+  @Schema(description = "")
+  public String getPullDomain() {
+    return pullDomain;
+  }
+
+  public void setPullDomain(String pullDomain) {
+    this.pullDomain = pullDomain;
+  }
+
+  public GetUserDefaultConfigResponse pushDomain(String pushDomain) {
+    this.pushDomain = pushDomain;
+    return this;
+  }
+
+   /**
+   * Get pushDomain
+   * @return pushDomain
+  **/
+  @Schema(description = "")
+  public String getPushDomain() {
+    return pushDomain;
+  }
+
+  public void setPushDomain(String pushDomain) {
+    this.pushDomain = pushDomain;
+  }
+
+  public GetUserDefaultConfigResponse whitelisted(Boolean whitelisted) {
+    this.whitelisted = whitelisted;
+    return this;
+  }
+
+   /**
+   * Get whitelisted
+   * @return whitelisted
+  **/
+  @Schema(description = "")
+  public Boolean isWhitelisted() {
+    return whitelisted;
+  }
+
+  public void setWhitelisted(Boolean whitelisted) {
+    this.whitelisted = whitelisted;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -32,12 +123,16 @@ public class GetUserDefaultConfigResponse extends com.volcengine.model.AbstractR
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    return true;
+    GetUserDefaultConfigResponse getUserDefaultConfigResponse = (GetUserDefaultConfigResponse) o;
+    return Objects.equals(this.initializationStatus, getUserDefaultConfigResponse.initializationStatus) &&
+        Objects.equals(this.pullDomain, getUserDefaultConfigResponse.pullDomain) &&
+        Objects.equals(this.pushDomain, getUserDefaultConfigResponse.pushDomain) &&
+        Objects.equals(this.whitelisted, getUserDefaultConfigResponse.whitelisted);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash();
+    return Objects.hash(initializationStatus, pullDomain, pushDomain, whitelisted);
   }
 
 
@@ -46,6 +141,10 @@ public class GetUserDefaultConfigResponse extends com.volcengine.model.AbstractR
     StringBuilder sb = new StringBuilder();
     sb.append("class GetUserDefaultConfigResponse {\n");
     
+    sb.append("    initializationStatus: ").append(toIndentedString(initializationStatus)).append("\n");
+    sb.append("    pullDomain: ").append(toIndentedString(pullDomain)).append("\n");
+    sb.append("    pushDomain: ").append(toIndentedString(pushDomain)).append("\n");
+    sb.append("    whitelisted: ").append(toIndentedString(whitelisted)).append("\n");
     sb.append("}");
     return sb.toString();
   }

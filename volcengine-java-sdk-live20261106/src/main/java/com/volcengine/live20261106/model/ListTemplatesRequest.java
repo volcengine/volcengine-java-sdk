@@ -14,6 +14,13 @@ package com.volcengine.live20261106.model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import com.google.gson.TypeAdapter;
+import com.google.gson.annotations.JsonAdapter;
+import com.google.gson.annotations.SerializedName;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonWriter;
+import io.swagger.v3.oas.annotations.media.Schema;
+import java.io.IOException;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
@@ -23,6 +30,176 @@ import javax.validation.Valid;
 
 
 public class ListTemplatesRequest {
+  @SerializedName("IncludeImage")
+  private Boolean includeImage = null;
+
+  @SerializedName("Keyword")
+  private String keyword = null;
+
+  @SerializedName("Model")
+  private String model = null;
+
+  @SerializedName("Name")
+  private String name = null;
+
+  @SerializedName("PageNumber")
+  private Integer pageNumber = null;
+
+  @SerializedName("PageSize")
+  private Integer pageSize = null;
+
+  @SerializedName("Scope")
+  private String scope = null;
+
+  @SerializedName("Type")
+  private String type = null;
+
+  public ListTemplatesRequest includeImage(Boolean includeImage) {
+    this.includeImage = includeImage;
+    return this;
+  }
+
+   /**
+   * Get includeImage
+   * @return includeImage
+  **/
+  @Schema(description = "")
+  public Boolean isIncludeImage() {
+    return includeImage;
+  }
+
+  public void setIncludeImage(Boolean includeImage) {
+    this.includeImage = includeImage;
+  }
+
+  public ListTemplatesRequest keyword(String keyword) {
+    this.keyword = keyword;
+    return this;
+  }
+
+   /**
+   * Get keyword
+   * @return keyword
+  **/
+  @Schema(description = "")
+  public String getKeyword() {
+    return keyword;
+  }
+
+  public void setKeyword(String keyword) {
+    this.keyword = keyword;
+  }
+
+  public ListTemplatesRequest model(String model) {
+    this.model = model;
+    return this;
+  }
+
+   /**
+   * Get model
+   * @return model
+  **/
+  @NotNull
+  @Schema(required = true, description = "")
+  public String getModel() {
+    return model;
+  }
+
+  public void setModel(String model) {
+    this.model = model;
+  }
+
+  public ListTemplatesRequest name(String name) {
+    this.name = name;
+    return this;
+  }
+
+   /**
+   * Get name
+   * @return name
+  **/
+  @Schema(description = "")
+  public String getName() {
+    return name;
+  }
+
+  public void setName(String name) {
+    this.name = name;
+  }
+
+  public ListTemplatesRequest pageNumber(Integer pageNumber) {
+    this.pageNumber = pageNumber;
+    return this;
+  }
+
+   /**
+   * Get pageNumber
+   * @return pageNumber
+  **/
+  @Schema(description = "")
+  public Integer getPageNumber() {
+    return pageNumber;
+  }
+
+  public void setPageNumber(Integer pageNumber) {
+    this.pageNumber = pageNumber;
+  }
+
+  public ListTemplatesRequest pageSize(Integer pageSize) {
+    this.pageSize = pageSize;
+    return this;
+  }
+
+   /**
+   * Get pageSize
+   * @return pageSize
+  **/
+  @Schema(description = "")
+  public Integer getPageSize() {
+    return pageSize;
+  }
+
+  public void setPageSize(Integer pageSize) {
+    this.pageSize = pageSize;
+  }
+
+  public ListTemplatesRequest scope(String scope) {
+    this.scope = scope;
+    return this;
+  }
+
+   /**
+   * Get scope
+   * @return scope
+  **/
+  @Schema(description = "")
+  public String getScope() {
+    return scope;
+  }
+
+  public void setScope(String scope) {
+    this.scope = scope;
+  }
+
+  public ListTemplatesRequest type(String type) {
+    this.type = type;
+    return this;
+  }
+
+   /**
+   * Get type
+   * @return type
+  **/
+  @NotNull
+  @Schema(required = true, description = "")
+  public String getType() {
+    return type;
+  }
+
+  public void setType(String type) {
+    this.type = type;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -32,12 +209,20 @@ public class ListTemplatesRequest {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    return true;
+    ListTemplatesRequest listTemplatesRequest = (ListTemplatesRequest) o;
+    return Objects.equals(this.includeImage, listTemplatesRequest.includeImage) &&
+        Objects.equals(this.keyword, listTemplatesRequest.keyword) &&
+        Objects.equals(this.model, listTemplatesRequest.model) &&
+        Objects.equals(this.name, listTemplatesRequest.name) &&
+        Objects.equals(this.pageNumber, listTemplatesRequest.pageNumber) &&
+        Objects.equals(this.pageSize, listTemplatesRequest.pageSize) &&
+        Objects.equals(this.scope, listTemplatesRequest.scope) &&
+        Objects.equals(this.type, listTemplatesRequest.type);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash();
+    return Objects.hash(includeImage, keyword, model, name, pageNumber, pageSize, scope, type);
   }
 
 
@@ -46,6 +231,14 @@ public class ListTemplatesRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class ListTemplatesRequest {\n");
     
+    sb.append("    includeImage: ").append(toIndentedString(includeImage)).append("\n");
+    sb.append("    keyword: ").append(toIndentedString(keyword)).append("\n");
+    sb.append("    model: ").append(toIndentedString(model)).append("\n");
+    sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append("    pageNumber: ").append(toIndentedString(pageNumber)).append("\n");
+    sb.append("    pageSize: ").append(toIndentedString(pageSize)).append("\n");
+    sb.append("    scope: ").append(toIndentedString(scope)).append("\n");
+    sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("}");
     return sb.toString();
   }

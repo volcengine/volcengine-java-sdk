@@ -14,6 +14,16 @@ package com.volcengine.live20261106.model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import com.google.gson.TypeAdapter;
+import com.google.gson.annotations.JsonAdapter;
+import com.google.gson.annotations.SerializedName;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonWriter;
+import com.volcengine.live20261106.model.ItemForListTemplatesOutput;
+import io.swagger.v3.oas.annotations.media.Schema;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
@@ -23,6 +33,99 @@ import javax.validation.Valid;
 
 
 public class ListTemplatesResponse extends com.volcengine.model.AbstractResponse {
+  @SerializedName("Items")
+  private List<ItemForListTemplatesOutput> items = null;
+
+  @SerializedName("PageNumber")
+  private Integer pageNumber = null;
+
+  @SerializedName("PageSize")
+  private Integer pageSize = null;
+
+  @SerializedName("Total")
+  private Long total = null;
+
+  public ListTemplatesResponse items(List<ItemForListTemplatesOutput> items) {
+    this.items = items;
+    return this;
+  }
+
+  public ListTemplatesResponse addItemsItem(ItemForListTemplatesOutput itemsItem) {
+    if (this.items == null) {
+      this.items = new ArrayList<ItemForListTemplatesOutput>();
+    }
+    this.items.add(itemsItem);
+    return this;
+  }
+
+   /**
+   * Get items
+   * @return items
+  **/
+  @Valid
+  @Schema(description = "")
+  public List<ItemForListTemplatesOutput> getItems() {
+    return items;
+  }
+
+  public void setItems(List<ItemForListTemplatesOutput> items) {
+    this.items = items;
+  }
+
+  public ListTemplatesResponse pageNumber(Integer pageNumber) {
+    this.pageNumber = pageNumber;
+    return this;
+  }
+
+   /**
+   * Get pageNumber
+   * @return pageNumber
+  **/
+  @Schema(description = "")
+  public Integer getPageNumber() {
+    return pageNumber;
+  }
+
+  public void setPageNumber(Integer pageNumber) {
+    this.pageNumber = pageNumber;
+  }
+
+  public ListTemplatesResponse pageSize(Integer pageSize) {
+    this.pageSize = pageSize;
+    return this;
+  }
+
+   /**
+   * Get pageSize
+   * @return pageSize
+  **/
+  @Schema(description = "")
+  public Integer getPageSize() {
+    return pageSize;
+  }
+
+  public void setPageSize(Integer pageSize) {
+    this.pageSize = pageSize;
+  }
+
+  public ListTemplatesResponse total(Long total) {
+    this.total = total;
+    return this;
+  }
+
+   /**
+   * Get total
+   * @return total
+  **/
+  @Schema(description = "")
+  public Long getTotal() {
+    return total;
+  }
+
+  public void setTotal(Long total) {
+    this.total = total;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -32,12 +135,16 @@ public class ListTemplatesResponse extends com.volcengine.model.AbstractResponse
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    return true;
+    ListTemplatesResponse listTemplatesResponse = (ListTemplatesResponse) o;
+    return Objects.equals(this.items, listTemplatesResponse.items) &&
+        Objects.equals(this.pageNumber, listTemplatesResponse.pageNumber) &&
+        Objects.equals(this.pageSize, listTemplatesResponse.pageSize) &&
+        Objects.equals(this.total, listTemplatesResponse.total);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash();
+    return Objects.hash(items, pageNumber, pageSize, total);
   }
 
 
@@ -46,6 +153,10 @@ public class ListTemplatesResponse extends com.volcengine.model.AbstractResponse
     StringBuilder sb = new StringBuilder();
     sb.append("class ListTemplatesResponse {\n");
     
+    sb.append("    items: ").append(toIndentedString(items)).append("\n");
+    sb.append("    pageNumber: ").append(toIndentedString(pageNumber)).append("\n");
+    sb.append("    pageSize: ").append(toIndentedString(pageSize)).append("\n");
+    sb.append("    total: ").append(toIndentedString(total)).append("\n");
     sb.append("}");
     return sb.toString();
   }

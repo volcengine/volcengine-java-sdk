@@ -14,6 +14,13 @@ package com.volcengine.live20261106.model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import com.google.gson.TypeAdapter;
+import com.google.gson.annotations.JsonAdapter;
+import com.google.gson.annotations.SerializedName;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonWriter;
+import io.swagger.v3.oas.annotations.media.Schema;
+import java.io.IOException;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
@@ -23,6 +30,28 @@ import javax.validation.Valid;
 
 
 public class GetUserDefaultConfigRequest {
+  @SerializedName("Region")
+  private String region = null;
+
+  public GetUserDefaultConfigRequest region(String region) {
+    this.region = region;
+    return this;
+  }
+
+   /**
+   * Get region
+   * @return region
+  **/
+  @NotNull
+  @Schema(required = true, description = "")
+  public String getRegion() {
+    return region;
+  }
+
+  public void setRegion(String region) {
+    this.region = region;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -32,12 +61,13 @@ public class GetUserDefaultConfigRequest {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    return true;
+    GetUserDefaultConfigRequest getUserDefaultConfigRequest = (GetUserDefaultConfigRequest) o;
+    return Objects.equals(this.region, getUserDefaultConfigRequest.region);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash();
+    return Objects.hash(region);
   }
 
 
@@ -46,6 +76,7 @@ public class GetUserDefaultConfigRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class GetUserDefaultConfigRequest {\n");
     
+    sb.append("    region: ").append(toIndentedString(region)).append("\n");
     sb.append("}");
     return sb.toString();
   }
