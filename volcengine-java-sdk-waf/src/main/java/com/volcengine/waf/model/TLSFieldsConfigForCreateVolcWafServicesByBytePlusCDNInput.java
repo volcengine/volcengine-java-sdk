@@ -25,16 +25,16 @@ import java.io.IOException;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
- * TLSFieldConfigForCreateVolcWafServicesByBytePlusCDNInput
+ * TLSFieldsConfigForCreateVolcWafServicesByBytePlusCDNInput
  */
 
 
 
-public class TLSFieldConfigForCreateVolcWafServicesByBytePlusCDNInput {
+public class TLSFieldsConfigForCreateVolcWafServicesByBytePlusCDNInput {
   @SerializedName("HeadersConfig")
   private HeadersConfigForCreateVolcWafServicesByBytePlusCDNInput headersConfig = null;
 
-  public TLSFieldConfigForCreateVolcWafServicesByBytePlusCDNInput headersConfig(HeadersConfigForCreateVolcWafServicesByBytePlusCDNInput headersConfig) {
+  public TLSFieldsConfigForCreateVolcWafServicesByBytePlusCDNInput headersConfig(HeadersConfigForCreateVolcWafServicesByBytePlusCDNInput headersConfig) {
     this.headersConfig = headersConfig;
     return this;
   }
@@ -62,8 +62,8 @@ public class TLSFieldConfigForCreateVolcWafServicesByBytePlusCDNInput {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    TLSFieldConfigForCreateVolcWafServicesByBytePlusCDNInput tlSFieldConfigForCreateVolcWafServicesByBytePlusCDNInput = (TLSFieldConfigForCreateVolcWafServicesByBytePlusCDNInput) o;
-    return Objects.equals(this.headersConfig, tlSFieldConfigForCreateVolcWafServicesByBytePlusCDNInput.headersConfig);
+    TLSFieldsConfigForCreateVolcWafServicesByBytePlusCDNInput tlSFieldsConfigForCreateVolcWafServicesByBytePlusCDNInput = (TLSFieldsConfigForCreateVolcWafServicesByBytePlusCDNInput) o;
+    return Objects.equals(this.headersConfig, tlSFieldsConfigForCreateVolcWafServicesByBytePlusCDNInput.headersConfig);
   }
 
   @Override
@@ -75,7 +75,7 @@ public class TLSFieldConfigForCreateVolcWafServicesByBytePlusCDNInput {
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class TLSFieldConfigForCreateVolcWafServicesByBytePlusCDNInput {\n");
+    sb.append("class TLSFieldsConfigForCreateVolcWafServicesByBytePlusCDNInput {\n");
     
     sb.append("    headersConfig: ").append(toIndentedString(headersConfig)).append("\n");
     sb.append("}");

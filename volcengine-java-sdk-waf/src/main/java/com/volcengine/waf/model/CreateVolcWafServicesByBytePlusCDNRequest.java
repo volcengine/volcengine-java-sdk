@@ -19,7 +19,7 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
-import com.volcengine.waf.model.TLSFieldConfigForCreateVolcWafServicesByBytePlusCDNInput;
+import com.volcengine.waf.model.TLSFieldsConfigForCreateVolcWafServicesByBytePlusCDNInput;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -45,8 +45,8 @@ public class CreateVolcWafServicesByBytePlusCDNRequest {
   @SerializedName("TLSEnable")
   private Integer tlSEnable = null;
 
-  @SerializedName("TLSFieldConfig")
-  private TLSFieldConfigForCreateVolcWafServicesByBytePlusCDNInput tlSFieldConfig = null;
+  @SerializedName("TLSFieldsConfig")
+  private TLSFieldsConfigForCreateVolcWafServicesByBytePlusCDNInput tlSFieldsConfig = null;
 
   @SerializedName("WAFInstanceID")
   private String waFInstanceID = null;
@@ -131,23 +131,23 @@ public class CreateVolcWafServicesByBytePlusCDNRequest {
     this.tlSEnable = tlSEnable;
   }
 
-  public CreateVolcWafServicesByBytePlusCDNRequest tlSFieldConfig(TLSFieldConfigForCreateVolcWafServicesByBytePlusCDNInput tlSFieldConfig) {
-    this.tlSFieldConfig = tlSFieldConfig;
+  public CreateVolcWafServicesByBytePlusCDNRequest tlSFieldsConfig(TLSFieldsConfigForCreateVolcWafServicesByBytePlusCDNInput tlSFieldsConfig) {
+    this.tlSFieldsConfig = tlSFieldsConfig;
     return this;
   }
 
    /**
-   * Get tlSFieldConfig
-   * @return tlSFieldConfig
+   * Get tlSFieldsConfig
+   * @return tlSFieldsConfig
   **/
   @Valid
   @Schema(description = "")
-  public TLSFieldConfigForCreateVolcWafServicesByBytePlusCDNInput getTlSFieldConfig() {
-    return tlSFieldConfig;
+  public TLSFieldsConfigForCreateVolcWafServicesByBytePlusCDNInput getTlSFieldsConfig() {
+    return tlSFieldsConfig;
   }
 
-  public void setTlSFieldConfig(TLSFieldConfigForCreateVolcWafServicesByBytePlusCDNInput tlSFieldConfig) {
-    this.tlSFieldConfig = tlSFieldConfig;
+  public void setTlSFieldsConfig(TLSFieldsConfigForCreateVolcWafServicesByBytePlusCDNInput tlSFieldsConfig) {
+    this.tlSFieldsConfig = tlSFieldsConfig;
   }
 
   public CreateVolcWafServicesByBytePlusCDNRequest waFInstanceID(String waFInstanceID) {
@@ -182,13 +182,13 @@ public class CreateVolcWafServicesByBytePlusCDNRequest {
         Objects.equals(this.projectFollow, createVolcWafServicesByBytePlusCDNRequest.projectFollow) &&
         Objects.equals(this.projectName, createVolcWafServicesByBytePlusCDNRequest.projectName) &&
         Objects.equals(this.tlSEnable, createVolcWafServicesByBytePlusCDNRequest.tlSEnable) &&
-        Objects.equals(this.tlSFieldConfig, createVolcWafServicesByBytePlusCDNRequest.tlSFieldConfig) &&
+        Objects.equals(this.tlSFieldsConfig, createVolcWafServicesByBytePlusCDNRequest.tlSFieldsConfig) &&
         Objects.equals(this.waFInstanceID, createVolcWafServicesByBytePlusCDNRequest.waFInstanceID);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(domains, projectFollow, projectName, tlSEnable, tlSFieldConfig, waFInstanceID);
+    return Objects.hash(domains, projectFollow, projectName, tlSEnable, tlSFieldsConfig, waFInstanceID);
   }
 
 
@@ -201,7 +201,7 @@ public class CreateVolcWafServicesByBytePlusCDNRequest {
     sb.append("    projectFollow: ").append(toIndentedString(projectFollow)).append("\n");
     sb.append("    projectName: ").append(toIndentedString(projectName)).append("\n");
     sb.append("    tlSEnable: ").append(toIndentedString(tlSEnable)).append("\n");
-    sb.append("    tlSFieldConfig: ").append(toIndentedString(tlSFieldConfig)).append("\n");
+    sb.append("    tlSFieldsConfig: ").append(toIndentedString(tlSFieldsConfig)).append("\n");
     sb.append("    waFInstanceID: ").append(toIndentedString(waFInstanceID)).append("\n");
     sb.append("}");
     return sb.toString();
