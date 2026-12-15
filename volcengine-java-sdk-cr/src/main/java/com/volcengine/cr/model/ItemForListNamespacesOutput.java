@@ -39,6 +39,9 @@ public class ItemForListNamespacesOutput {
   @SerializedName("Project")
   private String project = null;
 
+  @SerializedName("RepositoryDefaultAccessLevel")
+  private String repositoryDefaultAccessLevel = null;
+
   public ItemForListNamespacesOutput createTime(String createTime) {
     this.createTime = createTime;
     return this;
@@ -93,6 +96,24 @@ public class ItemForListNamespacesOutput {
     this.project = project;
   }
 
+  public ItemForListNamespacesOutput repositoryDefaultAccessLevel(String repositoryDefaultAccessLevel) {
+    this.repositoryDefaultAccessLevel = repositoryDefaultAccessLevel;
+    return this;
+  }
+
+   /**
+   * Get repositoryDefaultAccessLevel
+   * @return repositoryDefaultAccessLevel
+  **/
+  @Schema(description = "")
+  public String getRepositoryDefaultAccessLevel() {
+    return repositoryDefaultAccessLevel;
+  }
+
+  public void setRepositoryDefaultAccessLevel(String repositoryDefaultAccessLevel) {
+    this.repositoryDefaultAccessLevel = repositoryDefaultAccessLevel;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -105,12 +126,13 @@ public class ItemForListNamespacesOutput {
     ItemForListNamespacesOutput itemForListNamespacesOutput = (ItemForListNamespacesOutput) o;
     return Objects.equals(this.createTime, itemForListNamespacesOutput.createTime) &&
         Objects.equals(this.name, itemForListNamespacesOutput.name) &&
-        Objects.equals(this.project, itemForListNamespacesOutput.project);
+        Objects.equals(this.project, itemForListNamespacesOutput.project) &&
+        Objects.equals(this.repositoryDefaultAccessLevel, itemForListNamespacesOutput.repositoryDefaultAccessLevel);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(createTime, name, project);
+    return Objects.hash(createTime, name, project, repositoryDefaultAccessLevel);
   }
 
 
@@ -122,6 +144,7 @@ public class ItemForListNamespacesOutput {
     sb.append("    createTime: ").append(toIndentedString(createTime)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    project: ").append(toIndentedString(project)).append("\n");
+    sb.append("    repositoryDefaultAccessLevel: ").append(toIndentedString(repositoryDefaultAccessLevel)).append("\n");
     sb.append("}");
     return sb.toString();
   }
