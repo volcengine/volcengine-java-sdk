@@ -370,5 +370,6 @@
         <module>volcengine-java-sdk-vod20250303</module>
         <module>volcengine-java-sdk-live20261106</module>
         <module>volcengine-java-sdk-sandbox</module>
+        <module>volcengine-java-sdk-audiodrama</module>
     </modules>
 </project>
