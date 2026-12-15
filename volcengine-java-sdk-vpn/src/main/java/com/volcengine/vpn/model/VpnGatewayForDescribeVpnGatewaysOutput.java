@@ -37,7 +37,7 @@ public class VpnGatewayForDescribeVpnGatewaysOutput {
   private String accountId = null;
 
   @SerializedName("Asn")
-  private Integer asn = null;
+  private Long asn = null;
 
   @SerializedName("Bandwidth")
   private Integer bandwidth = null;
@@ -47,6 +47,9 @@ public class VpnGatewayForDescribeVpnGatewaysOutput {
 
   @SerializedName("BusinessStatus")
   private String businessStatus = null;
+
+  @SerializedName("CdtEnabled")
+  private Boolean cdtEnabled = null;
 
   @SerializedName("ConnectionCount")
   private Integer connectionCount = null;
@@ -144,7 +147,7 @@ public class VpnGatewayForDescribeVpnGatewaysOutput {
     this.accountId = accountId;
   }
 
-  public VpnGatewayForDescribeVpnGatewaysOutput asn(Integer asn) {
+  public VpnGatewayForDescribeVpnGatewaysOutput asn(Long asn) {
     this.asn = asn;
     return this;
   }
@@ -154,11 +157,11 @@ public class VpnGatewayForDescribeVpnGatewaysOutput {
    * @return asn
   **/
   @Schema(description = "")
-  public Integer getAsn() {
+  public Long getAsn() {
     return asn;
   }
 
-  public void setAsn(Integer asn) {
+  public void setAsn(Long asn) {
     this.asn = asn;
   }
 
@@ -214,6 +217,24 @@ public class VpnGatewayForDescribeVpnGatewaysOutput {
 
   public void setBusinessStatus(String businessStatus) {
     this.businessStatus = businessStatus;
+  }
+
+  public VpnGatewayForDescribeVpnGatewaysOutput cdtEnabled(Boolean cdtEnabled) {
+    this.cdtEnabled = cdtEnabled;
+    return this;
+  }
+
+   /**
+   * Get cdtEnabled
+   * @return cdtEnabled
+  **/
+  @Schema(description = "")
+  public Boolean isCdtEnabled() {
+    return cdtEnabled;
+  }
+
+  public void setCdtEnabled(Boolean cdtEnabled) {
+    this.cdtEnabled = cdtEnabled;
   }
 
   public VpnGatewayForDescribeVpnGatewaysOutput connectionCount(Integer connectionCount) {
@@ -708,6 +729,7 @@ public class VpnGatewayForDescribeVpnGatewaysOutput {
         Objects.equals(this.bandwidth, vpnGatewayForDescribeVpnGatewaysOutput.bandwidth) &&
         Objects.equals(this.billingType, vpnGatewayForDescribeVpnGatewaysOutput.billingType) &&
         Objects.equals(this.businessStatus, vpnGatewayForDescribeVpnGatewaysOutput.businessStatus) &&
+        Objects.equals(this.cdtEnabled, vpnGatewayForDescribeVpnGatewaysOutput.cdtEnabled) &&
         Objects.equals(this.connectionCount, vpnGatewayForDescribeVpnGatewaysOutput.connectionCount) &&
         Objects.equals(this.creationTime, vpnGatewayForDescribeVpnGatewaysOutput.creationTime) &&
         Objects.equals(this.deletedTime, vpnGatewayForDescribeVpnGatewaysOutput.deletedTime) &&
@@ -738,7 +760,7 @@ public class VpnGatewayForDescribeVpnGatewaysOutput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(accountId, asn, bandwidth, billingType, businessStatus, connectionCount, creationTime, deletedTime, description, dualTunnelEnabled, expiredTime, ipAddress, ipStackType, ipVersion, ipsecEnabled, isBlocked, lockReason, overdueTime, projectName, routeCount, secondaryIpAddress, secondarySubnetId, sslEnabled, sslMaxConnections, status, subnetId, tags, updateTime, vpcId, vpnGatewayId, vpnGatewayName);
+    return Objects.hash(accountId, asn, bandwidth, billingType, businessStatus, cdtEnabled, connectionCount, creationTime, deletedTime, description, dualTunnelEnabled, expiredTime, ipAddress, ipStackType, ipVersion, ipsecEnabled, isBlocked, lockReason, overdueTime, projectName, routeCount, secondaryIpAddress, secondarySubnetId, sslEnabled, sslMaxConnections, status, subnetId, tags, updateTime, vpcId, vpnGatewayId, vpnGatewayName);
   }
 
 
@@ -752,6 +774,7 @@ public class VpnGatewayForDescribeVpnGatewaysOutput {
     sb.append("    bandwidth: ").append(toIndentedString(bandwidth)).append("\n");
     sb.append("    billingType: ").append(toIndentedString(billingType)).append("\n");
     sb.append("    businessStatus: ").append(toIndentedString(businessStatus)).append("\n");
+    sb.append("    cdtEnabled: ").append(toIndentedString(cdtEnabled)).append("\n");
     sb.append("    connectionCount: ").append(toIndentedString(connectionCount)).append("\n");
     sb.append("    creationTime: ").append(toIndentedString(creationTime)).append("\n");
     sb.append("    deletedTime: ").append(toIndentedString(deletedTime)).append("\n");

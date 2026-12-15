@@ -24,40 +24,19 @@ import java.io.IOException;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
- * BgpConfigForModifyVpnConnectionAttributesInput
+ * BGPConfigForModifyVpnConnectionAttributesInput
  */
 
 
 
-public class BgpConfigForModifyVpnConnectionAttributesInput {
-  @SerializedName("EnableBgp")
-  private Boolean enableBgp = null;
-
+public class BGPConfigForModifyVpnConnectionAttributesInput {
   @SerializedName("LocalBgpIp")
   private String localBgpIp = null;
 
   @SerializedName("TunnelCidr")
   private String tunnelCidr = null;
 
-  public BgpConfigForModifyVpnConnectionAttributesInput enableBgp(Boolean enableBgp) {
-    this.enableBgp = enableBgp;
-    return this;
-  }
-
-   /**
-   * Get enableBgp
-   * @return enableBgp
-  **/
-  @Schema(description = "")
-  public Boolean isEnableBgp() {
-    return enableBgp;
-  }
-
-  public void setEnableBgp(Boolean enableBgp) {
-    this.enableBgp = enableBgp;
-  }
-
-  public BgpConfigForModifyVpnConnectionAttributesInput localBgpIp(String localBgpIp) {
+  public BGPConfigForModifyVpnConnectionAttributesInput localBgpIp(String localBgpIp) {
     this.localBgpIp = localBgpIp;
     return this;
   }
@@ -75,7 +54,7 @@ public class BgpConfigForModifyVpnConnectionAttributesInput {
     this.localBgpIp = localBgpIp;
   }
 
-  public BgpConfigForModifyVpnConnectionAttributesInput tunnelCidr(String tunnelCidr) {
+  public BGPConfigForModifyVpnConnectionAttributesInput tunnelCidr(String tunnelCidr) {
     this.tunnelCidr = tunnelCidr;
     return this;
   }
@@ -102,24 +81,22 @@ public class BgpConfigForModifyVpnConnectionAttributesInput {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    BgpConfigForModifyVpnConnectionAttributesInput bgpConfigForModifyVpnConnectionAttributesInput = (BgpConfigForModifyVpnConnectionAttributesInput) o;
-    return Objects.equals(this.enableBgp, bgpConfigForModifyVpnConnectionAttributesInput.enableBgp) &&
-        Objects.equals(this.localBgpIp, bgpConfigForModifyVpnConnectionAttributesInput.localBgpIp) &&
-        Objects.equals(this.tunnelCidr, bgpConfigForModifyVpnConnectionAttributesInput.tunnelCidr);
+    BGPConfigForModifyVpnConnectionAttributesInput bgPConfigForModifyVpnConnectionAttributesInput = (BGPConfigForModifyVpnConnectionAttributesInput) o;
+    return Objects.equals(this.localBgpIp, bgPConfigForModifyVpnConnectionAttributesInput.localBgpIp) &&
+        Objects.equals(this.tunnelCidr, bgPConfigForModifyVpnConnectionAttributesInput.tunnelCidr);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(enableBgp, localBgpIp, tunnelCidr);
+    return Objects.hash(localBgpIp, tunnelCidr);
   }
 
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class BgpConfigForModifyVpnConnectionAttributesInput {\n");
+    sb.append("class BGPConfigForModifyVpnConnectionAttributesInput {\n");
     
-    sb.append("    enableBgp: ").append(toIndentedString(enableBgp)).append("\n");
     sb.append("    localBgpIp: ").append(toIndentedString(localBgpIp)).append("\n");
     sb.append("    tunnelCidr: ").append(toIndentedString(tunnelCidr)).append("\n");
     sb.append("}");
