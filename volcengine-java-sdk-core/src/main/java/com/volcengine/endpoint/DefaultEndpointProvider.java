@@ -980,6 +980,14 @@ public class DefaultEndpointProvider implements EndpointResolver {
                 ENDPOINT,
                 createRegionEndpointMap()
         ));
+        // --------------------------- sandbox ---------------------------
+        DEFAULT_ENDPOINT_MAP.put("sandbox", new ServiceEndpointInfo(
+                "sandbox",
+                false,
+                "",
+                ENDPOINT,
+                createRegionEndpointMap()
+        ));
     }
 
     // 创建区域端点映射的辅助方法
