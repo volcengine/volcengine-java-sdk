@@ -980,6 +980,14 @@ public class DefaultEndpointProvider implements EndpointResolver {
                 ENDPOINT,
                 createRegionEndpointMap()
         ));
+        // --------------------------- audio_drama ---------------------------
+        DEFAULT_ENDPOINT_MAP.put("audio_drama", new ServiceEndpointInfo(
+                "audio_drama",
+                false,
+                "",
+                ENDPOINT,
+                createRegionEndpointMap()
+        ));
     }
 
     // 创建区域端点映射的辅助方法
