@@ -44,7 +44,7 @@ public class DedicatedHostForDescribeDedicatedHostsOutput {
   private String chargeType = null;
 
   @SerializedName("CpuOvercommitRatio")
-  private Float cpuOvercommitRatio = null;
+  private Double cpuOvercommitRatio = null;
 
   @SerializedName("CreatedAt")
   private String createdAt = null;
@@ -137,7 +137,7 @@ public class DedicatedHostForDescribeDedicatedHostsOutput {
     this.chargeType = chargeType;
   }
 
-  public DedicatedHostForDescribeDedicatedHostsOutput cpuOvercommitRatio(Float cpuOvercommitRatio) {
+  public DedicatedHostForDescribeDedicatedHostsOutput cpuOvercommitRatio(Double cpuOvercommitRatio) {
     this.cpuOvercommitRatio = cpuOvercommitRatio;
     return this;
   }
@@ -147,11 +147,11 @@ public class DedicatedHostForDescribeDedicatedHostsOutput {
    * @return cpuOvercommitRatio
   **/
   @Schema(description = "")
-  public Float getCpuOvercommitRatio() {
+  public Double getCpuOvercommitRatio() {
     return cpuOvercommitRatio;
   }
 
-  public void setCpuOvercommitRatio(Float cpuOvercommitRatio) {
+  public void setCpuOvercommitRatio(Double cpuOvercommitRatio) {
     this.cpuOvercommitRatio = cpuOvercommitRatio;
   }
 
