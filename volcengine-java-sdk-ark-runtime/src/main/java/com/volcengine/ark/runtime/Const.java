@@ -13,7 +13,7 @@ public class Const {
     public static final String REQUEST_BOT_ID = "botId";
     public static final Integer DEFAULT_MANDATORY_REFRESH_TIMEOUT = 10 * 60;  // 10 min
     public static final Integer DEFAULT_ADVISORY_REFRESH_TIMEOUT = 30 * 60;  // 30 min
-    public static final Integer DEFAULT_STS_TIMEOUT = 7 * 24 * 60 * 60;  // 7 days
+    public static final Integer DEFAULT_STS_TIMEOUT = 60 * 60;  // 1 hour; aligned with GetApiKey default max DurationSeconds
 
     public static final String RESOURCE_TYPE_BOT = "bot";
     public static final String RESOURCE_TYPE_ENDPOINT = "endpoint";
