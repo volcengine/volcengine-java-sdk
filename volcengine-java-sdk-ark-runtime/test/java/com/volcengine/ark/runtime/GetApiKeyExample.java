@@ -22,7 +22,7 @@ public class GetApiKeyExample {
                 .setRegion(region);
         ArkApi arkApi = new ArkApi(apiClient);
         GetApiKeyRequest r = new GetApiKeyRequest();
-        r.durationSeconds(30*24*3600);
+        r.durationSeconds(3600);
         r.resourceType("endpoint");
         List<String> list = new ArrayList<>();
         list.add("${YOUR_ENDPOINT_ID}");
