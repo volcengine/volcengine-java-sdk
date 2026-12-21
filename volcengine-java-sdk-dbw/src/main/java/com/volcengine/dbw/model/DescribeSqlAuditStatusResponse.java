@@ -14,6 +14,14 @@ package com.volcengine.dbw.model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import com.google.gson.TypeAdapter;
+import com.google.gson.annotations.JsonAdapter;
+import com.google.gson.annotations.SerializedName;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonWriter;
+import com.volcengine.dbw.model.CapabilitiesFlagsForDescribeSqlAuditStatusOutput;
+import io.swagger.v3.oas.annotations.media.Schema;
+import java.io.IOException;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
@@ -23,6 +31,133 @@ import javax.validation.Valid;
 
 
 public class DescribeSqlAuditStatusResponse extends com.volcengine.model.AbstractResponse {
+  @SerializedName("BusinessStatus")
+  private String businessStatus = null;
+
+  @SerializedName("CapabilitiesFlags")
+  private CapabilitiesFlagsForDescribeSqlAuditStatusOutput capabilitiesFlags = null;
+
+  @SerializedName("InstanceID")
+  private String instanceID = null;
+
+  @SerializedName("InstanceStatus")
+  private String instanceStatus = null;
+
+  @SerializedName("SqlAnalysisFunStatus")
+  private String sqlAnalysisFunStatus = null;
+
+  @SerializedName("funcStatus")
+  private String funcStatus = null;
+
+  public DescribeSqlAuditStatusResponse businessStatus(String businessStatus) {
+    this.businessStatus = businessStatus;
+    return this;
+  }
+
+   /**
+   * Get businessStatus
+   * @return businessStatus
+  **/
+  @Schema(description = "")
+  public String getBusinessStatus() {
+    return businessStatus;
+  }
+
+  public void setBusinessStatus(String businessStatus) {
+    this.businessStatus = businessStatus;
+  }
+
+  public DescribeSqlAuditStatusResponse capabilitiesFlags(CapabilitiesFlagsForDescribeSqlAuditStatusOutput capabilitiesFlags) {
+    this.capabilitiesFlags = capabilitiesFlags;
+    return this;
+  }
+
+   /**
+   * Get capabilitiesFlags
+   * @return capabilitiesFlags
+  **/
+  @Valid
+  @Schema(description = "")
+  public CapabilitiesFlagsForDescribeSqlAuditStatusOutput getCapabilitiesFlags() {
+    return capabilitiesFlags;
+  }
+
+  public void setCapabilitiesFlags(CapabilitiesFlagsForDescribeSqlAuditStatusOutput capabilitiesFlags) {
+    this.capabilitiesFlags = capabilitiesFlags;
+  }
+
+  public DescribeSqlAuditStatusResponse instanceID(String instanceID) {
+    this.instanceID = instanceID;
+    return this;
+  }
+
+   /**
+   * Get instanceID
+   * @return instanceID
+  **/
+  @Schema(description = "")
+  public String getInstanceID() {
+    return instanceID;
+  }
+
+  public void setInstanceID(String instanceID) {
+    this.instanceID = instanceID;
+  }
+
+  public DescribeSqlAuditStatusResponse instanceStatus(String instanceStatus) {
+    this.instanceStatus = instanceStatus;
+    return this;
+  }
+
+   /**
+   * Get instanceStatus
+   * @return instanceStatus
+  **/
+  @Schema(description = "")
+  public String getInstanceStatus() {
+    return instanceStatus;
+  }
+
+  public void setInstanceStatus(String instanceStatus) {
+    this.instanceStatus = instanceStatus;
+  }
+
+  public DescribeSqlAuditStatusResponse sqlAnalysisFunStatus(String sqlAnalysisFunStatus) {
+    this.sqlAnalysisFunStatus = sqlAnalysisFunStatus;
+    return this;
+  }
+
+   /**
+   * Get sqlAnalysisFunStatus
+   * @return sqlAnalysisFunStatus
+  **/
+  @Schema(description = "")
+  public String getSqlAnalysisFunStatus() {
+    return sqlAnalysisFunStatus;
+  }
+
+  public void setSqlAnalysisFunStatus(String sqlAnalysisFunStatus) {
+    this.sqlAnalysisFunStatus = sqlAnalysisFunStatus;
+  }
+
+  public DescribeSqlAuditStatusResponse funcStatus(String funcStatus) {
+    this.funcStatus = funcStatus;
+    return this;
+  }
+
+   /**
+   * Get funcStatus
+   * @return funcStatus
+  **/
+  @Schema(description = "")
+  public String getFuncStatus() {
+    return funcStatus;
+  }
+
+  public void setFuncStatus(String funcStatus) {
+    this.funcStatus = funcStatus;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -32,12 +167,18 @@ public class DescribeSqlAuditStatusResponse extends com.volcengine.model.Abstrac
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    return true;
+    DescribeSqlAuditStatusResponse describeSqlAuditStatusResponse = (DescribeSqlAuditStatusResponse) o;
+    return Objects.equals(this.businessStatus, describeSqlAuditStatusResponse.businessStatus) &&
+        Objects.equals(this.capabilitiesFlags, describeSqlAuditStatusResponse.capabilitiesFlags) &&
+        Objects.equals(this.instanceID, describeSqlAuditStatusResponse.instanceID) &&
+        Objects.equals(this.instanceStatus, describeSqlAuditStatusResponse.instanceStatus) &&
+        Objects.equals(this.sqlAnalysisFunStatus, describeSqlAuditStatusResponse.sqlAnalysisFunStatus) &&
+        Objects.equals(this.funcStatus, describeSqlAuditStatusResponse.funcStatus);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash();
+    return Objects.hash(businessStatus, capabilitiesFlags, instanceID, instanceStatus, sqlAnalysisFunStatus, funcStatus);
   }
 
 
@@ -46,6 +187,12 @@ public class DescribeSqlAuditStatusResponse extends com.volcengine.model.Abstrac
     StringBuilder sb = new StringBuilder();
     sb.append("class DescribeSqlAuditStatusResponse {\n");
     
+    sb.append("    businessStatus: ").append(toIndentedString(businessStatus)).append("\n");
+    sb.append("    capabilitiesFlags: ").append(toIndentedString(capabilitiesFlags)).append("\n");
+    sb.append("    instanceID: ").append(toIndentedString(instanceID)).append("\n");
+    sb.append("    instanceStatus: ").append(toIndentedString(instanceStatus)).append("\n");
+    sb.append("    sqlAnalysisFunStatus: ").append(toIndentedString(sqlAnalysisFunStatus)).append("\n");
+    sb.append("    funcStatus: ").append(toIndentedString(funcStatus)).append("\n");
     sb.append("}");
     return sb.toString();
   }
