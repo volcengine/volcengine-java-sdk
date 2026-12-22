@@ -1,0 +1,12 @@
+{
+  "actions": [
+    "UpdateNacosRegistry",
+    "GetNacosRegistry",
+    "ListNacosRegistries",
+    "CreateNacosRegistry",
+    "ListRegistryChangelog"
+  ],
+  "description": "MSE: 新增 ListRegistryChangelog；修改 UpdateNacosRegistry, GetNacosRegistry, ListNacosRegistries, CreateNacosRegistry",
+  "modules": "service/mse",
+  "type": "breaking-change"
+}

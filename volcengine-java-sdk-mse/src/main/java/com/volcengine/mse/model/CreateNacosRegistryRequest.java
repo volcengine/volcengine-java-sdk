@@ -40,6 +40,9 @@ public class CreateNacosRegistryRequest {
   @SerializedName("ChargeSpec")
   private ChargeSpecForCreateNacosRegistryInput chargeSpec = null;
 
+  @SerializedName("DeletionProtectionEnabled")
+  private Boolean deletionProtectionEnabled = null;
+
   @SerializedName("Env")
   private List<EnvForCreateNacosRegistryInput> env = null;
 
@@ -84,6 +87,24 @@ public class CreateNacosRegistryRequest {
 
   public void setChargeSpec(ChargeSpecForCreateNacosRegistryInput chargeSpec) {
     this.chargeSpec = chargeSpec;
+  }
+
+  public CreateNacosRegistryRequest deletionProtectionEnabled(Boolean deletionProtectionEnabled) {
+    this.deletionProtectionEnabled = deletionProtectionEnabled;
+    return this;
+  }
+
+   /**
+   * Get deletionProtectionEnabled
+   * @return deletionProtectionEnabled
+  **/
+  @Schema(description = "")
+  public Boolean isDeletionProtectionEnabled() {
+    return deletionProtectionEnabled;
+  }
+
+  public void setDeletionProtectionEnabled(Boolean deletionProtectionEnabled) {
+    this.deletionProtectionEnabled = deletionProtectionEnabled;
   }
 
   public CreateNacosRegistryRequest env(List<EnvForCreateNacosRegistryInput> env) {
@@ -283,6 +304,7 @@ public class CreateNacosRegistryRequest {
     }
     CreateNacosRegistryRequest createNacosRegistryRequest = (CreateNacosRegistryRequest) o;
     return Objects.equals(this.chargeSpec, createNacosRegistryRequest.chargeSpec) &&
+        Objects.equals(this.deletionProtectionEnabled, createNacosRegistryRequest.deletionProtectionEnabled) &&
         Objects.equals(this.env, createNacosRegistryRequest.env) &&
         Objects.equals(this.instanceSpec, createNacosRegistryRequest.instanceSpec) &&
         Objects.equals(this.monitorSpec, createNacosRegistryRequest.monitorSpec) &&
@@ -296,7 +318,7 @@ public class CreateNacosRegistryRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(chargeSpec, env, instanceSpec, monitorSpec, name, networkSpec, projectName, registryVersion, replicas, tags);
+    return Objects.hash(chargeSpec, deletionProtectionEnabled, env, instanceSpec, monitorSpec, name, networkSpec, projectName, registryVersion, replicas, tags);
   }
 
 
@@ -306,6 +328,7 @@ public class CreateNacosRegistryRequest {
     sb.append("class CreateNacosRegistryRequest {\n");
     
     sb.append("    chargeSpec: ").append(toIndentedString(chargeSpec)).append("\n");
+    sb.append("    deletionProtectionEnabled: ").append(toIndentedString(deletionProtectionEnabled)).append("\n");
     sb.append("    env: ").append(toIndentedString(env)).append("\n");
     sb.append("    instanceSpec: ").append(toIndentedString(instanceSpec)).append("\n");
     sb.append("    monitorSpec: ").append(toIndentedString(monitorSpec)).append("\n");

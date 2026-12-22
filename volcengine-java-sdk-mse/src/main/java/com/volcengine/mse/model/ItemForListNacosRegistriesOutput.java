@@ -48,8 +48,8 @@ public class ItemForListNacosRegistriesOutput {
   @SerializedName("CreateTime")
   private String createTime = null;
 
-  @SerializedName("Description")
-  private String description = null;
+  @SerializedName("DeletionProtectionEnabled")
+  private Boolean deletionProtectionEnabled = null;
 
   @SerializedName("Env")
   private List<EnvForListNacosRegistriesOutput> env = null;
@@ -165,22 +165,22 @@ public class ItemForListNacosRegistriesOutput {
     this.createTime = createTime;
   }
 
-  public ItemForListNacosRegistriesOutput description(String description) {
-    this.description = description;
+  public ItemForListNacosRegistriesOutput deletionProtectionEnabled(Boolean deletionProtectionEnabled) {
+    this.deletionProtectionEnabled = deletionProtectionEnabled;
     return this;
   }
 
    /**
-   * Get description
-   * @return description
+   * Get deletionProtectionEnabled
+   * @return deletionProtectionEnabled
   **/
   @Schema(description = "")
-  public String getDescription() {
-    return description;
+  public Boolean isDeletionProtectionEnabled() {
+    return deletionProtectionEnabled;
   }
 
-  public void setDescription(String description) {
-    this.description = description;
+  public void setDeletionProtectionEnabled(Boolean deletionProtectionEnabled) {
+    this.deletionProtectionEnabled = deletionProtectionEnabled;
   }
 
   public ItemForListNacosRegistriesOutput env(List<EnvForListNacosRegistriesOutput> env) {
@@ -524,7 +524,7 @@ public class ItemForListNacosRegistriesOutput {
     return Objects.equals(this.account, itemForListNacosRegistriesOutput.account) &&
         Objects.equals(this.componentStatus, itemForListNacosRegistriesOutput.componentStatus) &&
         Objects.equals(this.createTime, itemForListNacosRegistriesOutput.createTime) &&
-        Objects.equals(this.description, itemForListNacosRegistriesOutput.description) &&
+        Objects.equals(this.deletionProtectionEnabled, itemForListNacosRegistriesOutput.deletionProtectionEnabled) &&
         Objects.equals(this.env, itemForListNacosRegistriesOutput.env) &&
         Objects.equals(this.id, itemForListNacosRegistriesOutput.id) &&
         Objects.equals(this.instanceSpec, itemForListNacosRegistriesOutput.instanceSpec) &&
@@ -546,7 +546,7 @@ public class ItemForListNacosRegistriesOutput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(account, componentStatus, createTime, description, env, id, instanceSpec, monitorSpec, name, networkSpec, orderInfo, privateAddress, projectName, publicAddress, region, releaseVersion, replicas, rsaInfo, status, tags, version);
+    return Objects.hash(account, componentStatus, createTime, deletionProtectionEnabled, env, id, instanceSpec, monitorSpec, name, networkSpec, orderInfo, privateAddress, projectName, publicAddress, region, releaseVersion, replicas, rsaInfo, status, tags, version);
   }
 
 
@@ -558,7 +558,7 @@ public class ItemForListNacosRegistriesOutput {
     sb.append("    account: ").append(toIndentedString(account)).append("\n");
     sb.append("    componentStatus: ").append(toIndentedString(componentStatus)).append("\n");
     sb.append("    createTime: ").append(toIndentedString(createTime)).append("\n");
-    sb.append("    description: ").append(toIndentedString(description)).append("\n");
+    sb.append("    deletionProtectionEnabled: ").append(toIndentedString(deletionProtectionEnabled)).append("\n");
     sb.append("    env: ").append(toIndentedString(env)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    instanceSpec: ").append(toIndentedString(instanceSpec)).append("\n");

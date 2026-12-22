@@ -19,8 +19,11 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import com.volcengine.mse.model.TagForUpdateNacosRegistryOutput;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
@@ -32,6 +35,9 @@ import javax.validation.Valid;
 public class UpdateNacosRegistryResponse extends com.volcengine.model.AbstractResponse {
   @SerializedName("Id")
   private String id = null;
+
+  @SerializedName("Tags")
+  private List<TagForUpdateNacosRegistryOutput> tags = null;
 
   public UpdateNacosRegistryResponse id(String id) {
     this.id = id;
@@ -51,6 +57,33 @@ public class UpdateNacosRegistryResponse extends com.volcengine.model.AbstractRe
     this.id = id;
   }
 
+  public UpdateNacosRegistryResponse tags(List<TagForUpdateNacosRegistryOutput> tags) {
+    this.tags = tags;
+    return this;
+  }
+
+  public UpdateNacosRegistryResponse addTagsItem(TagForUpdateNacosRegistryOutput tagsItem) {
+    if (this.tags == null) {
+      this.tags = new ArrayList<TagForUpdateNacosRegistryOutput>();
+    }
+    this.tags.add(tagsItem);
+    return this;
+  }
+
+   /**
+   * Get tags
+   * @return tags
+  **/
+  @Valid
+  @Schema(description = "")
+  public List<TagForUpdateNacosRegistryOutput> getTags() {
+    return tags;
+  }
+
+  public void setTags(List<TagForUpdateNacosRegistryOutput> tags) {
+    this.tags = tags;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -61,12 +94,13 @@ public class UpdateNacosRegistryResponse extends com.volcengine.model.AbstractRe
       return false;
     }
     UpdateNacosRegistryResponse updateNacosRegistryResponse = (UpdateNacosRegistryResponse) o;
-    return Objects.equals(this.id, updateNacosRegistryResponse.id);
+    return Objects.equals(this.id, updateNacosRegistryResponse.id) &&
+        Objects.equals(this.tags, updateNacosRegistryResponse.tags);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id);
+    return Objects.hash(id, tags);
   }
 
 
@@ -76,6 +110,7 @@ public class UpdateNacosRegistryResponse extends com.volcengine.model.AbstractRe
     sb.append("class UpdateNacosRegistryResponse {\n");
     
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
+    sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     sb.append("}");
     return sb.toString();
   }

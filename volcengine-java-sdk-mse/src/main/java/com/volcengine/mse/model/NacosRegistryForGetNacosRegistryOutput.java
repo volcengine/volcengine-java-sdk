@@ -48,8 +48,8 @@ public class NacosRegistryForGetNacosRegistryOutput {
   @SerializedName("CreateTime")
   private String createTime = null;
 
-  @SerializedName("Description")
-  private String description = null;
+  @SerializedName("DeletionProtectionEnabled")
+  private Boolean deletionProtectionEnabled = null;
 
   @SerializedName("Env")
   private List<EnvForGetNacosRegistryOutput> env = null;
@@ -165,22 +165,22 @@ public class NacosRegistryForGetNacosRegistryOutput {
     this.createTime = createTime;
   }
 
-  public NacosRegistryForGetNacosRegistryOutput description(String description) {
-    this.description = description;
+  public NacosRegistryForGetNacosRegistryOutput deletionProtectionEnabled(Boolean deletionProtectionEnabled) {
+    this.deletionProtectionEnabled = deletionProtectionEnabled;
     return this;
   }
 
    /**
-   * Get description
-   * @return description
+   * Get deletionProtectionEnabled
+   * @return deletionProtectionEnabled
   **/
   @Schema(description = "")
-  public String getDescription() {
-    return description;
+  public Boolean isDeletionProtectionEnabled() {
+    return deletionProtectionEnabled;
   }
 
-  public void setDescription(String description) {
-    this.description = description;
+  public void setDeletionProtectionEnabled(Boolean deletionProtectionEnabled) {
+    this.deletionProtectionEnabled = deletionProtectionEnabled;
   }
 
   public NacosRegistryForGetNacosRegistryOutput env(List<EnvForGetNacosRegistryOutput> env) {
@@ -524,7 +524,7 @@ public class NacosRegistryForGetNacosRegistryOutput {
     return Objects.equals(this.account, nacosRegistryForGetNacosRegistryOutput.account) &&
         Objects.equals(this.componentStatus, nacosRegistryForGetNacosRegistryOutput.componentStatus) &&
         Objects.equals(this.createTime, nacosRegistryForGetNacosRegistryOutput.createTime) &&
-        Objects.equals(this.description, nacosRegistryForGetNacosRegistryOutput.description) &&
+        Objects.equals(this.deletionProtectionEnabled, nacosRegistryForGetNacosRegistryOutput.deletionProtectionEnabled) &&
         Objects.equals(this.env, nacosRegistryForGetNacosRegistryOutput.env) &&
         Objects.equals(this.id, nacosRegistryForGetNacosRegistryOutput.id) &&
         Objects.equals(this.instanceSpec, nacosRegistryForGetNacosRegistryOutput.instanceSpec) &&
@@ -546,7 +546,7 @@ public class NacosRegistryForGetNacosRegistryOutput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(account, componentStatus, createTime, description, env, id, instanceSpec, monitorSpec, name, networkSpec, orderInfo, privateAddress, projectName, publicAddress, region, releaseVersion, replicas, rsaInfo, status, tags, version);
+    return Objects.hash(account, componentStatus, createTime, deletionProtectionEnabled, env, id, instanceSpec, monitorSpec, name, networkSpec, orderInfo, privateAddress, projectName, publicAddress, region, releaseVersion, replicas, rsaInfo, status, tags, version);
   }
 
 
@@ -558,7 +558,7 @@ public class NacosRegistryForGetNacosRegistryOutput {
     sb.append("    account: ").append(toIndentedString(account)).append("\n");
     sb.append("    componentStatus: ").append(toIndentedString(componentStatus)).append("\n");
     sb.append("    createTime: ").append(toIndentedString(createTime)).append("\n");
-    sb.append("    description: ").append(toIndentedString(description)).append("\n");
+    sb.append("    deletionProtectionEnabled: ").append(toIndentedString(deletionProtectionEnabled)).append("\n");
     sb.append("    env: ").append(toIndentedString(env)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    instanceSpec: ").append(toIndentedString(instanceSpec)).append("\n");

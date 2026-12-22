@@ -30,28 +30,28 @@ import javax.validation.Valid;
 
 
 public class EnvForCreateNacosRegistryInput {
-  @SerializedName("Key")
-  private String key = null;
+  @SerializedName("Name")
+  private String name = null;
 
   @SerializedName("Value")
   private String value = null;
 
-  public EnvForCreateNacosRegistryInput key(String key) {
-    this.key = key;
+  public EnvForCreateNacosRegistryInput name(String name) {
+    this.name = name;
     return this;
   }
 
    /**
-   * Get key
-   * @return key
+   * Get name
+   * @return name
   **/
   @Schema(description = "")
-  public String getKey() {
-    return key;
+  public String getName() {
+    return name;
   }
 
-  public void setKey(String key) {
-    this.key = key;
+  public void setName(String name) {
+    this.name = name;
   }
 
   public EnvForCreateNacosRegistryInput value(String value) {
@@ -82,13 +82,13 @@ public class EnvForCreateNacosRegistryInput {
       return false;
     }
     EnvForCreateNacosRegistryInput envForCreateNacosRegistryInput = (EnvForCreateNacosRegistryInput) o;
-    return Objects.equals(this.key, envForCreateNacosRegistryInput.key) &&
+    return Objects.equals(this.name, envForCreateNacosRegistryInput.name) &&
         Objects.equals(this.value, envForCreateNacosRegistryInput.value);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(key, value);
+    return Objects.hash(name, value);
   }
 
 
@@ -97,7 +97,7 @@ public class EnvForCreateNacosRegistryInput {
     StringBuilder sb = new StringBuilder();
     sb.append("class EnvForCreateNacosRegistryInput {\n");
     
-    sb.append("    key: ").append(toIndentedString(key)).append("\n");
+    sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    value: ").append(toIndentedString(value)).append("\n");
     sb.append("}");
     return sb.toString();
