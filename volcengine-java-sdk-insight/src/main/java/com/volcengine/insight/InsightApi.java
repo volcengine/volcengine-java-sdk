@@ -73,6 +73,10 @@ import com.volcengine.insight.model.QueryClueInfoRequest;
 import com.volcengine.insight.model.QueryClueInfoResponse;
 import com.volcengine.insight.model.RefreshPostEngagementRequest;
 import com.volcengine.insight.model.RefreshPostEngagementResponse;
+import com.volcengine.insight.model.SubmitDiagnosisInstanceBySeedWordsRequest;
+import com.volcengine.insight.model.SubmitDiagnosisInstanceBySeedWordsResponse;
+import com.volcengine.insight.model.SubmitDiagnosisInstanceBySeedWordsWithTopQueryRequest;
+import com.volcengine.insight.model.SubmitDiagnosisInstanceBySeedWordsWithTopQueryResponse;
 import com.volcengine.insight.model.SubmitDiagnosisInstanceWithTopQueryRequest;
 import com.volcengine.insight.model.SubmitDiagnosisInstanceWithTopQueryResponse;
 import com.volcengine.insight.model.UpdateBrandRequest;
@@ -2956,6 +2960,254 @@ public class InsightApi {
 
         com.squareup.okhttp.Call call = refreshPostEngagementValidateBeforeCall(body, progressListener, progressRequestListener);
         Type localVarReturnType = new TypeToken<RefreshPostEngagementResponse>(){}.getType();
+        apiClient.executeAsync(call, localVarReturnType, callback);
+        return call;
+    }
+    /**
+     * Build call for submitDiagnosisInstanceBySeedWords
+     * @param body  (required)
+     * @param progressListener Progress listener
+     * @param progressRequestListener Progress request listener
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     */
+    public com.squareup.okhttp.Call submitDiagnosisInstanceBySeedWordsCall(SubmitDiagnosisInstanceBySeedWordsRequest body, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+        Object localVarPostBody = body;
+        
+        // create path and map variables
+        String localVarPath = "/SubmitDiagnosisInstanceBySeedWords/2025-09-05/insight/post/application_json/";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) localVarHeaderParams.put("Accept", localVarAccept);
+
+        final String[] localVarContentTypes = {
+            "text/plain"
+        };
+        final String localVarContentType = apiClient.selectHeaderContentType(localVarContentTypes);
+        localVarHeaderParams.put("Content-Type", localVarContentType);
+
+        if(progressListener != null) {
+            apiClient.getHttpClient().networkInterceptors().add(new com.squareup.okhttp.Interceptor() {
+                @Override
+                public com.squareup.okhttp.Response intercept(com.squareup.okhttp.Interceptor.Chain chain) throws IOException {
+                    com.squareup.okhttp.Response originalResponse = chain.proceed(chain.request());
+                    return originalResponse.newBuilder()
+                    .body(new ProgressResponseBody(originalResponse.body(), progressListener))
+                    .build();
+                }
+            });
+        }
+
+        String[] localVarAuthNames = new String[] { "volcengineSign" };
+        return apiClient.buildCall(localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarAuthNames, progressRequestListener);
+    }
+    
+    @SuppressWarnings("rawtypes")
+    private com.squareup.okhttp.Call submitDiagnosisInstanceBySeedWordsValidateBeforeCall(SubmitDiagnosisInstanceBySeedWordsRequest body, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+        // verify the required parameter 'body' is set
+        if (body == null) {
+            throw new ApiException("Missing the required parameter 'body' when calling submitDiagnosisInstanceBySeedWords(Async)");
+        }
+        
+        com.squareup.okhttp.Call call = submitDiagnosisInstanceBySeedWordsCall(body, progressListener, progressRequestListener);
+        return call;
+
+        
+        
+        
+        
+    }
+
+    /**
+     * 
+     * 
+     * @param body  (required)
+     * @return SubmitDiagnosisInstanceBySeedWordsResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     */
+    public SubmitDiagnosisInstanceBySeedWordsResponse submitDiagnosisInstanceBySeedWords(SubmitDiagnosisInstanceBySeedWordsRequest body) throws ApiException {
+        ApiResponse<SubmitDiagnosisInstanceBySeedWordsResponse> resp = submitDiagnosisInstanceBySeedWordsWithHttpInfo(body);
+        return resp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param body  (required)
+     * @return ApiResponse&lt;SubmitDiagnosisInstanceBySeedWordsResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     */
+    public ApiResponse<SubmitDiagnosisInstanceBySeedWordsResponse> submitDiagnosisInstanceBySeedWordsWithHttpInfo( @NotNull SubmitDiagnosisInstanceBySeedWordsRequest body) throws ApiException {
+        com.squareup.okhttp.Call call = submitDiagnosisInstanceBySeedWordsValidateBeforeCall(body, null, null);
+        Type localVarReturnType = new TypeToken<SubmitDiagnosisInstanceBySeedWordsResponse>(){}.getType();
+        return apiClient.execute(call, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param body  (required)
+     * @param callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     */
+    public com.squareup.okhttp.Call submitDiagnosisInstanceBySeedWordsAsync(SubmitDiagnosisInstanceBySeedWordsRequest body, final ApiCallback<SubmitDiagnosisInstanceBySeedWordsResponse> callback) throws ApiException {
+
+        ProgressResponseBody.ProgressListener progressListener = null;
+        ProgressRequestBody.ProgressRequestListener progressRequestListener = null;
+
+        if (callback != null) {
+            progressListener = new ProgressResponseBody.ProgressListener() {
+                @Override
+                public void update(long bytesRead, long contentLength, boolean done) {
+                    callback.onDownloadProgress(bytesRead, contentLength, done);
+                }
+            };
+
+            progressRequestListener = new ProgressRequestBody.ProgressRequestListener() {
+                @Override
+                public void onRequestProgress(long bytesWritten, long contentLength, boolean done) {
+                    callback.onUploadProgress(bytesWritten, contentLength, done);
+                }
+            };
+        }
+
+        com.squareup.okhttp.Call call = submitDiagnosisInstanceBySeedWordsValidateBeforeCall(body, progressListener, progressRequestListener);
+        Type localVarReturnType = new TypeToken<SubmitDiagnosisInstanceBySeedWordsResponse>(){}.getType();
+        apiClient.executeAsync(call, localVarReturnType, callback);
+        return call;
+    }
+    /**
+     * Build call for submitDiagnosisInstanceBySeedWordsWithTopQuery
+     * @param body  (required)
+     * @param progressListener Progress listener
+     * @param progressRequestListener Progress request listener
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     */
+    public com.squareup.okhttp.Call submitDiagnosisInstanceBySeedWordsWithTopQueryCall(SubmitDiagnosisInstanceBySeedWordsWithTopQueryRequest body, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+        Object localVarPostBody = body;
+        
+        // create path and map variables
+        String localVarPath = "/SubmitDiagnosisInstanceBySeedWordsWithTopQuery/2025-09-05/insight/post/application_json/";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = apiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) localVarHeaderParams.put("Accept", localVarAccept);
+
+        final String[] localVarContentTypes = {
+            "text/plain"
+        };
+        final String localVarContentType = apiClient.selectHeaderContentType(localVarContentTypes);
+        localVarHeaderParams.put("Content-Type", localVarContentType);
+
+        if(progressListener != null) {
+            apiClient.getHttpClient().networkInterceptors().add(new com.squareup.okhttp.Interceptor() {
+                @Override
+                public com.squareup.okhttp.Response intercept(com.squareup.okhttp.Interceptor.Chain chain) throws IOException {
+                    com.squareup.okhttp.Response originalResponse = chain.proceed(chain.request());
+                    return originalResponse.newBuilder()
+                    .body(new ProgressResponseBody(originalResponse.body(), progressListener))
+                    .build();
+                }
+            });
+        }
+
+        String[] localVarAuthNames = new String[] { "volcengineSign" };
+        return apiClient.buildCall(localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarAuthNames, progressRequestListener);
+    }
+    
+    @SuppressWarnings("rawtypes")
+    private com.squareup.okhttp.Call submitDiagnosisInstanceBySeedWordsWithTopQueryValidateBeforeCall(SubmitDiagnosisInstanceBySeedWordsWithTopQueryRequest body, final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
+        // verify the required parameter 'body' is set
+        if (body == null) {
+            throw new ApiException("Missing the required parameter 'body' when calling submitDiagnosisInstanceBySeedWordsWithTopQuery(Async)");
+        }
+        
+        com.squareup.okhttp.Call call = submitDiagnosisInstanceBySeedWordsWithTopQueryCall(body, progressListener, progressRequestListener);
+        return call;
+
+        
+        
+        
+        
+    }
+
+    /**
+     * 
+     * 
+     * @param body  (required)
+     * @return SubmitDiagnosisInstanceBySeedWordsWithTopQueryResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     */
+    public SubmitDiagnosisInstanceBySeedWordsWithTopQueryResponse submitDiagnosisInstanceBySeedWordsWithTopQuery(SubmitDiagnosisInstanceBySeedWordsWithTopQueryRequest body) throws ApiException {
+        ApiResponse<SubmitDiagnosisInstanceBySeedWordsWithTopQueryResponse> resp = submitDiagnosisInstanceBySeedWordsWithTopQueryWithHttpInfo(body);
+        return resp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param body  (required)
+     * @return ApiResponse&lt;SubmitDiagnosisInstanceBySeedWordsWithTopQueryResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     */
+    public ApiResponse<SubmitDiagnosisInstanceBySeedWordsWithTopQueryResponse> submitDiagnosisInstanceBySeedWordsWithTopQueryWithHttpInfo( @NotNull SubmitDiagnosisInstanceBySeedWordsWithTopQueryRequest body) throws ApiException {
+        com.squareup.okhttp.Call call = submitDiagnosisInstanceBySeedWordsWithTopQueryValidateBeforeCall(body, null, null);
+        Type localVarReturnType = new TypeToken<SubmitDiagnosisInstanceBySeedWordsWithTopQueryResponse>(){}.getType();
+        return apiClient.execute(call, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param body  (required)
+     * @param callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     */
+    public com.squareup.okhttp.Call submitDiagnosisInstanceBySeedWordsWithTopQueryAsync(SubmitDiagnosisInstanceBySeedWordsWithTopQueryRequest body, final ApiCallback<SubmitDiagnosisInstanceBySeedWordsWithTopQueryResponse> callback) throws ApiException {
+
+        ProgressResponseBody.ProgressListener progressListener = null;
+        ProgressRequestBody.ProgressRequestListener progressRequestListener = null;
+
+        if (callback != null) {
+            progressListener = new ProgressResponseBody.ProgressListener() {
+                @Override
+                public void update(long bytesRead, long contentLength, boolean done) {
+                    callback.onDownloadProgress(bytesRead, contentLength, done);
+                }
+            };
+
+            progressRequestListener = new ProgressRequestBody.ProgressRequestListener() {
+                @Override
+                public void onRequestProgress(long bytesWritten, long contentLength, boolean done) {
+                    callback.onUploadProgress(bytesWritten, contentLength, done);
+                }
+            };
+        }
+
+        com.squareup.okhttp.Call call = submitDiagnosisInstanceBySeedWordsWithTopQueryValidateBeforeCall(body, progressListener, progressRequestListener);
+        Type localVarReturnType = new TypeToken<SubmitDiagnosisInstanceBySeedWordsWithTopQueryResponse>(){}.getType();
         apiClient.executeAsync(call, localVarReturnType, callback);
         return call;
     }

@@ -21,44 +21,34 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
- * KeywordForGetMonitorTaskOutput
+ * SubmitDiagnosisInstanceBySeedWordsResponse
  */
 
 
 
-public class KeywordForGetMonitorTaskOutput {
-  @SerializedName("Keywords")
-  private List<String> keywords = null;
+public class SubmitDiagnosisInstanceBySeedWordsResponse extends com.volcengine.model.AbstractResponse {
+  @SerializedName("RunInstanceId")
+  private Long runInstanceId = null;
 
-  public KeywordForGetMonitorTaskOutput keywords(List<String> keywords) {
-    this.keywords = keywords;
-    return this;
-  }
-
-  public KeywordForGetMonitorTaskOutput addKeywordsItem(String keywordsItem) {
-    if (this.keywords == null) {
-      this.keywords = new ArrayList<String>();
-    }
-    this.keywords.add(keywordsItem);
+  public SubmitDiagnosisInstanceBySeedWordsResponse runInstanceId(Long runInstanceId) {
+    this.runInstanceId = runInstanceId;
     return this;
   }
 
    /**
-   * Get keywords
-   * @return keywords
+   * Get runInstanceId
+   * @return runInstanceId
   **/
   @Schema(description = "")
-  public List<String> getKeywords() {
-    return keywords;
+  public Long getRunInstanceId() {
+    return runInstanceId;
   }
 
-  public void setKeywords(List<String> keywords) {
-    this.keywords = keywords;
+  public void setRunInstanceId(Long runInstanceId) {
+    this.runInstanceId = runInstanceId;
   }
 
 
@@ -70,22 +60,22 @@ public class KeywordForGetMonitorTaskOutput {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    KeywordForGetMonitorTaskOutput keywordForGetMonitorTaskOutput = (KeywordForGetMonitorTaskOutput) o;
-    return Objects.equals(this.keywords, keywordForGetMonitorTaskOutput.keywords);
+    SubmitDiagnosisInstanceBySeedWordsResponse submitDiagnosisInstanceBySeedWordsResponse = (SubmitDiagnosisInstanceBySeedWordsResponse) o;
+    return Objects.equals(this.runInstanceId, submitDiagnosisInstanceBySeedWordsResponse.runInstanceId);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(keywords);
+    return Objects.hash(runInstanceId);
   }
 
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class KeywordForGetMonitorTaskOutput {\n");
+    sb.append("class SubmitDiagnosisInstanceBySeedWordsResponse {\n");
     
-    sb.append("    keywords: ").append(toIndentedString(keywords)).append("\n");
+    sb.append("    runInstanceId: ").append(toIndentedString(runInstanceId)).append("\n");
     sb.append("}");
     return sb.toString();
   }
