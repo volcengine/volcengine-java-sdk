@@ -41,9 +41,6 @@ public class FilterForListNacosRegistriesInput {
   @SerializedName("Status")
   private List<String> status = null;
 
-  @SerializedName("VpcId")
-  private String vpcId = null;
-
   public FilterForListNacosRegistriesInput id(List<String> id) {
     this.id = id;
     return this;
@@ -114,24 +111,6 @@ public class FilterForListNacosRegistriesInput {
     this.status = status;
   }
 
-  public FilterForListNacosRegistriesInput vpcId(String vpcId) {
-    this.vpcId = vpcId;
-    return this;
-  }
-
-   /**
-   * Get vpcId
-   * @return vpcId
-  **/
-  @Schema(description = "")
-  public String getVpcId() {
-    return vpcId;
-  }
-
-  public void setVpcId(String vpcId) {
-    this.vpcId = vpcId;
-  }
-
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -144,13 +123,12 @@ public class FilterForListNacosRegistriesInput {
     FilterForListNacosRegistriesInput filterForListNacosRegistriesInput = (FilterForListNacosRegistriesInput) o;
     return Objects.equals(this.id, filterForListNacosRegistriesInput.id) &&
         Objects.equals(this.name, filterForListNacosRegistriesInput.name) &&
-        Objects.equals(this.status, filterForListNacosRegistriesInput.status) &&
-        Objects.equals(this.vpcId, filterForListNacosRegistriesInput.vpcId);
+        Objects.equals(this.status, filterForListNacosRegistriesInput.status);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, status, vpcId);
+    return Objects.hash(id, name, status);
   }
 
 
@@ -162,7 +140,6 @@ public class FilterForListNacosRegistriesInput {
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
-    sb.append("    vpcId: ").append(toIndentedString(vpcId)).append("\n");
     sb.append("}");
     return sb.toString();
   }

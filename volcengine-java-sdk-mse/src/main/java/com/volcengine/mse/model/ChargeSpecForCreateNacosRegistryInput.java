@@ -31,7 +31,7 @@ import javax.validation.Valid;
 
 public class ChargeSpecForCreateNacosRegistryInput {
   @SerializedName("AutoRenew")
-  private Boolean autoRenew = null;
+  private Integer autoRenew = null;
 
   @SerializedName("ChargeType")
   private String chargeType = null;
@@ -42,7 +42,7 @@ public class ChargeSpecForCreateNacosRegistryInput {
   @SerializedName("PeriodUnit")
   private String periodUnit = null;
 
-  public ChargeSpecForCreateNacosRegistryInput autoRenew(Boolean autoRenew) {
+  public ChargeSpecForCreateNacosRegistryInput autoRenew(Integer autoRenew) {
     this.autoRenew = autoRenew;
     return this;
   }
@@ -52,11 +52,11 @@ public class ChargeSpecForCreateNacosRegistryInput {
    * @return autoRenew
   **/
   @Schema(description = "")
-  public Boolean isAutoRenew() {
+  public Integer getAutoRenew() {
     return autoRenew;
   }
 
-  public void setAutoRenew(Boolean autoRenew) {
+  public void setAutoRenew(Integer autoRenew) {
     this.autoRenew = autoRenew;
   }
 
