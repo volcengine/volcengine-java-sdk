@@ -46,7 +46,7 @@ public class DedicatedHostTypeForDescribeDedicatedHostTypesOutput {
   private List<LocalVolumeForDescribeDedicatedHostTypesOutput> localVolumes = null;
 
   @SerializedName("MaxCpuOvercommitRatio")
-  private Float maxCpuOvercommitRatio = null;
+  private Double maxCpuOvercommitRatio = null;
 
   @SerializedName("ProcessorModel")
   private String processorModel = null;
@@ -147,7 +147,7 @@ public class DedicatedHostTypeForDescribeDedicatedHostTypesOutput {
     this.localVolumes = localVolumes;
   }
 
-  public DedicatedHostTypeForDescribeDedicatedHostTypesOutput maxCpuOvercommitRatio(Float maxCpuOvercommitRatio) {
+  public DedicatedHostTypeForDescribeDedicatedHostTypesOutput maxCpuOvercommitRatio(Double maxCpuOvercommitRatio) {
     this.maxCpuOvercommitRatio = maxCpuOvercommitRatio;
     return this;
   }
@@ -157,11 +157,11 @@ public class DedicatedHostTypeForDescribeDedicatedHostTypesOutput {
    * @return maxCpuOvercommitRatio
   **/
   @Schema(description = "")
-  public Float getMaxCpuOvercommitRatio() {
+  public Double getMaxCpuOvercommitRatio() {
     return maxCpuOvercommitRatio;
   }
 
-  public void setMaxCpuOvercommitRatio(Float maxCpuOvercommitRatio) {
+  public void setMaxCpuOvercommitRatio(Double maxCpuOvercommitRatio) {
     this.maxCpuOvercommitRatio = maxCpuOvercommitRatio;
   }
 

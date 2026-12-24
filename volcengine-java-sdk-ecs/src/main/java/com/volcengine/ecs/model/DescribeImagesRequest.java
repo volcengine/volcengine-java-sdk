@@ -51,6 +51,9 @@ public class DescribeImagesRequest {
   @SerializedName("IsSupportCloudInit")
   private Boolean isSupportCloudInit = null;
 
+  @SerializedName("LifecycleStatus")
+  private List<String> lifecycleStatus = null;
+
   @SerializedName("MaxResults")
   private Integer maxResults = null;
 
@@ -189,6 +192,32 @@ public class DescribeImagesRequest {
 
   public void setIsSupportCloudInit(Boolean isSupportCloudInit) {
     this.isSupportCloudInit = isSupportCloudInit;
+  }
+
+  public DescribeImagesRequest lifecycleStatus(List<String> lifecycleStatus) {
+    this.lifecycleStatus = lifecycleStatus;
+    return this;
+  }
+
+  public DescribeImagesRequest addLifecycleStatusItem(String lifecycleStatusItem) {
+    if (this.lifecycleStatus == null) {
+      this.lifecycleStatus = new ArrayList<String>();
+    }
+    this.lifecycleStatus.add(lifecycleStatusItem);
+    return this;
+  }
+
+   /**
+   * Get lifecycleStatus
+   * @return lifecycleStatus
+  **/
+  @Schema(description = "")
+  public List<String> getLifecycleStatus() {
+    return lifecycleStatus;
+  }
+
+  public void setLifecycleStatus(List<String> lifecycleStatus) {
+    this.lifecycleStatus = lifecycleStatus;
   }
 
   public DescribeImagesRequest maxResults(Integer maxResults) {
@@ -368,6 +397,7 @@ public class DescribeImagesRequest {
         Objects.equals(this.instanceTypeId, describeImagesRequest.instanceTypeId) &&
         Objects.equals(this.isLTS, describeImagesRequest.isLTS) &&
         Objects.equals(this.isSupportCloudInit, describeImagesRequest.isSupportCloudInit) &&
+        Objects.equals(this.lifecycleStatus, describeImagesRequest.lifecycleStatus) &&
         Objects.equals(this.maxResults, describeImagesRequest.maxResults) &&
         Objects.equals(this.nextToken, describeImagesRequest.nextToken) &&
         Objects.equals(this.osType, describeImagesRequest.osType) &&
@@ -380,7 +410,7 @@ public class DescribeImagesRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(imageIds, imageName, imageStatus, instanceTypeId, isLTS, isSupportCloudInit, maxResults, nextToken, osType, platform, projectName, status, tagFilters, visibility);
+    return Objects.hash(imageIds, imageName, imageStatus, instanceTypeId, isLTS, isSupportCloudInit, lifecycleStatus, maxResults, nextToken, osType, platform, projectName, status, tagFilters, visibility);
   }
 
 
@@ -395,6 +425,7 @@ public class DescribeImagesRequest {
     sb.append("    instanceTypeId: ").append(toIndentedString(instanceTypeId)).append("\n");
     sb.append("    isLTS: ").append(toIndentedString(isLTS)).append("\n");
     sb.append("    isSupportCloudInit: ").append(toIndentedString(isSupportCloudInit)).append("\n");
+    sb.append("    lifecycleStatus: ").append(toIndentedString(lifecycleStatus)).append("\n");
     sb.append("    maxResults: ").append(toIndentedString(maxResults)).append("\n");
     sb.append("    nextToken: ").append(toIndentedString(nextToken)).append("\n");
     sb.append("    osType: ").append(toIndentedString(osType)).append("\n");

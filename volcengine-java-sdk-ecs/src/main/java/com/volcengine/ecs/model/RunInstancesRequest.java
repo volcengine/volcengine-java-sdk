@@ -55,7 +55,7 @@ public class RunInstancesRequest {
   private Integer count = null;
 
   @SerializedName("CpuMaxFrequency")
-  private Float cpuMaxFrequency = null;
+  private Double cpuMaxFrequency = null;
 
   @SerializedName("CpuOptions")
   private CpuOptionsForRunInstancesInput cpuOptions = null;
@@ -264,7 +264,7 @@ public class RunInstancesRequest {
     this.count = count;
   }
 
-  public RunInstancesRequest cpuMaxFrequency(Float cpuMaxFrequency) {
+  public RunInstancesRequest cpuMaxFrequency(Double cpuMaxFrequency) {
     this.cpuMaxFrequency = cpuMaxFrequency;
     return this;
   }
@@ -274,11 +274,11 @@ public class RunInstancesRequest {
    * @return cpuMaxFrequency
   **/
   @Schema(description = "")
-  public Float getCpuMaxFrequency() {
+  public Double getCpuMaxFrequency() {
     return cpuMaxFrequency;
   }
 
-  public void setCpuMaxFrequency(Float cpuMaxFrequency) {
+  public void setCpuMaxFrequency(Double cpuMaxFrequency) {
     this.cpuMaxFrequency = cpuMaxFrequency;
   }
 

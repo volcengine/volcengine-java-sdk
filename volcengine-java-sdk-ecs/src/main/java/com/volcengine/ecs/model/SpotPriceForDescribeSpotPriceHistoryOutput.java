@@ -34,7 +34,7 @@ public class SpotPriceForDescribeSpotPriceHistoryOutput {
   private String instanceTypeId = null;
 
   @SerializedName("SpotPrice")
-  private Float spotPrice = null;
+  private Double spotPrice = null;
 
   @SerializedName("Timestamp")
   private String timestamp = null;
@@ -60,7 +60,7 @@ public class SpotPriceForDescribeSpotPriceHistoryOutput {
     this.instanceTypeId = instanceTypeId;
   }
 
-  public SpotPriceForDescribeSpotPriceHistoryOutput spotPrice(Float spotPrice) {
+  public SpotPriceForDescribeSpotPriceHistoryOutput spotPrice(Double spotPrice) {
     this.spotPrice = spotPrice;
     return this;
   }
@@ -70,11 +70,11 @@ public class SpotPriceForDescribeSpotPriceHistoryOutput {
    * @return spotPrice
   **/
   @Schema(description = "")
-  public Float getSpotPrice() {
+  public Double getSpotPrice() {
     return spotPrice;
   }
 
-  public void setSpotPrice(Float spotPrice) {
+  public void setSpotPrice(Double spotPrice) {
     this.spotPrice = spotPrice;
   }
 

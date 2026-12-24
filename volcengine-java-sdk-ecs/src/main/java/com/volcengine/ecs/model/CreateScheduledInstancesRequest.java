@@ -46,7 +46,7 @@ public class CreateScheduledInstancesRequest {
   private Integer count = null;
 
   @SerializedName("CpuMaxFrequency")
-  private Float cpuMaxFrequency = null;
+  private Double cpuMaxFrequency = null;
 
   @SerializedName("DeletionProtection")
   private Boolean deletionProtection = null;
@@ -192,7 +192,7 @@ public class CreateScheduledInstancesRequest {
     this.count = count;
   }
 
-  public CreateScheduledInstancesRequest cpuMaxFrequency(Float cpuMaxFrequency) {
+  public CreateScheduledInstancesRequest cpuMaxFrequency(Double cpuMaxFrequency) {
     this.cpuMaxFrequency = cpuMaxFrequency;
     return this;
   }
@@ -202,11 +202,11 @@ public class CreateScheduledInstancesRequest {
    * @return cpuMaxFrequency
   **/
   @Schema(description = "")
-  public Float getCpuMaxFrequency() {
+  public Double getCpuMaxFrequency() {
     return cpuMaxFrequency;
   }
 
-  public void setCpuMaxFrequency(Float cpuMaxFrequency) {
+  public void setCpuMaxFrequency(Double cpuMaxFrequency) {
     this.cpuMaxFrequency = cpuMaxFrequency;
   }
 
