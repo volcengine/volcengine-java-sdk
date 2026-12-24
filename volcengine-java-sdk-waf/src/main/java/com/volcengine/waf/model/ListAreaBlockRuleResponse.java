@@ -191,6 +191,7 @@ public class ListAreaBlockRuleResponse extends com.volcengine.model.AbstractResp
     return Objects.equals(this.action, listAreaBlockRuleResponse.action) &&
         Objects.equals(this.country, listAreaBlockRuleResponse.country) &&
         Objects.equals(this.pageInfo, listAreaBlockRuleResponse.pageInfo) &&
+        Objects.equals(this.responseMetadata, listAreaBlockRuleResponse.responseMetadata) &&
         Objects.equals(this.result, listAreaBlockRuleResponse.result) &&
         Objects.equals(this.ruleTag, listAreaBlockRuleResponse.ruleTag) &&
         Objects.equals(this.subRegion, listAreaBlockRuleResponse.subRegion);
@@ -198,7 +199,7 @@ public class ListAreaBlockRuleResponse extends com.volcengine.model.AbstractResp
 
   @Override
   public int hashCode() {
-    return Objects.hash(action, country, pageInfo, result, ruleTag, subRegion);
+    return Objects.hash(action, country, pageInfo, responseMetadata, result, ruleTag, subRegion);
   }
 
 
@@ -210,6 +211,7 @@ public class ListAreaBlockRuleResponse extends com.volcengine.model.AbstractResp
     sb.append("    action: ").append(toIndentedString(action)).append("\n");
     sb.append("    country: ").append(toIndentedString(country)).append("\n");
     sb.append("    pageInfo: ").append(toIndentedString(pageInfo)).append("\n");
+    sb.append("    responseMetadata: ").append(toIndentedString(responseMetadata)).append("\n");
     sb.append("    result: ").append(toIndentedString(result)).append("\n");
     sb.append("    ruleTag: ").append(toIndentedString(ruleTag)).append("\n");
     sb.append("    subRegion: ").append(toIndentedString(subRegion)).append("\n");

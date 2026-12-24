@@ -33,6 +33,9 @@ public class DescribeUserDataResponse extends com.volcengine.model.AbstractRespo
   @SerializedName("InstanceId")
   private String instanceId = null;
 
+  @SerializedName("ScheduledInstanceId")
+  private String scheduledInstanceId = null;
+
   @SerializedName("UserData")
   private String userData = null;
 
@@ -52,6 +55,24 @@ public class DescribeUserDataResponse extends com.volcengine.model.AbstractRespo
 
   public void setInstanceId(String instanceId) {
     this.instanceId = instanceId;
+  }
+
+  public DescribeUserDataResponse scheduledInstanceId(String scheduledInstanceId) {
+    this.scheduledInstanceId = scheduledInstanceId;
+    return this;
+  }
+
+   /**
+   * Get scheduledInstanceId
+   * @return scheduledInstanceId
+  **/
+  @Schema(description = "")
+  public String getScheduledInstanceId() {
+    return scheduledInstanceId;
+  }
+
+  public void setScheduledInstanceId(String scheduledInstanceId) {
+    this.scheduledInstanceId = scheduledInstanceId;
   }
 
   public DescribeUserDataResponse userData(String userData) {
@@ -83,12 +104,13 @@ public class DescribeUserDataResponse extends com.volcengine.model.AbstractRespo
     }
     DescribeUserDataResponse describeUserDataResponse = (DescribeUserDataResponse) o;
     return Objects.equals(this.instanceId, describeUserDataResponse.instanceId) &&
+        Objects.equals(this.scheduledInstanceId, describeUserDataResponse.scheduledInstanceId) &&
         Objects.equals(this.userData, describeUserDataResponse.userData);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(instanceId, userData);
+    return Objects.hash(instanceId, scheduledInstanceId, userData);
   }
 
 
@@ -98,6 +120,7 @@ public class DescribeUserDataResponse extends com.volcengine.model.AbstractRespo
     sb.append("class DescribeUserDataResponse {\n");
     
     sb.append("    instanceId: ").append(toIndentedString(instanceId)).append("\n");
+    sb.append("    scheduledInstanceId: ").append(toIndentedString(scheduledInstanceId)).append("\n");
     sb.append("    userData: ").append(toIndentedString(userData)).append("\n");
     sb.append("}");
     return sb.toString();

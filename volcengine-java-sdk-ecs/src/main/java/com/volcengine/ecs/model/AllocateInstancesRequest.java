@@ -122,7 +122,7 @@ public class AllocateInstancesRequest {
   private String securityEnhancementStrategy = null;
 
   @SerializedName("SpotPriceLimit")
-  private Float spotPriceLimit = null;
+  private Double spotPriceLimit = null;
 
   @SerializedName("SpotStrategy")
   private String spotStrategy = null;
@@ -663,7 +663,7 @@ public class AllocateInstancesRequest {
     this.securityEnhancementStrategy = securityEnhancementStrategy;
   }
 
-  public AllocateInstancesRequest spotPriceLimit(Float spotPriceLimit) {
+  public AllocateInstancesRequest spotPriceLimit(Double spotPriceLimit) {
     this.spotPriceLimit = spotPriceLimit;
     return this;
   }
@@ -673,11 +673,11 @@ public class AllocateInstancesRequest {
    * @return spotPriceLimit
   **/
   @Schema(description = "")
-  public Float getSpotPriceLimit() {
+  public Double getSpotPriceLimit() {
     return spotPriceLimit;
   }
 
-  public void setSpotPriceLimit(Float spotPriceLimit) {
+  public void setSpotPriceLimit(Double spotPriceLimit) {
     this.spotPriceLimit = spotPriceLimit;
   }
 

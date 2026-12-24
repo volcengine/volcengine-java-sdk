@@ -40,8 +40,8 @@ public class UpdateMonitorTaskConfigRequest {
   @SerializedName("TaskID")
   private Long taskID = null;
 
-  @SerializedName("Version")
-  private String version = null;
+  @SerializedName("versionInfo")
+  private String versionInfo = null;
 
   public UpdateMonitorTaskConfigRequest clientToken(String clientToken) {
     this.clientToken = clientToken;
@@ -100,22 +100,22 @@ public class UpdateMonitorTaskConfigRequest {
     this.taskID = taskID;
   }
 
-  public UpdateMonitorTaskConfigRequest version(String version) {
-    this.version = version;
+  public UpdateMonitorTaskConfigRequest versionInfo(String versionInfo) {
+    this.versionInfo = versionInfo;
     return this;
   }
 
    /**
-   * Get version
-   * @return version
+   * Get versionInfo
+   * @return versionInfo
   **/
  @Size(max=128)  @Schema(description = "")
-  public String getVersion() {
-    return version;
+  public String getVersionInfo() {
+    return versionInfo;
   }
 
-  public void setVersion(String version) {
-    this.version = version;
+  public void setVersionInfo(String versionInfo) {
+    this.versionInfo = versionInfo;
   }
 
 
@@ -131,12 +131,12 @@ public class UpdateMonitorTaskConfigRequest {
     return Objects.equals(this.clientToken, updateMonitorTaskConfigRequest.clientToken) &&
         Objects.equals(this.config, updateMonitorTaskConfigRequest.config) &&
         Objects.equals(this.taskID, updateMonitorTaskConfigRequest.taskID) &&
-        Objects.equals(this.version, updateMonitorTaskConfigRequest.version);
+        Objects.equals(this.versionInfo, updateMonitorTaskConfigRequest.versionInfo);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientToken, config, taskID, version);
+    return Objects.hash(clientToken, config, taskID, versionInfo);
   }
 
 
@@ -148,7 +148,7 @@ public class UpdateMonitorTaskConfigRequest {
     sb.append("    clientToken: ").append(toIndentedString(clientToken)).append("\n");
     sb.append("    config: ").append(toIndentedString(config)).append("\n");
     sb.append("    taskID: ").append(toIndentedString(taskID)).append("\n");
-    sb.append("    version: ").append(toIndentedString(version)).append("\n");
+    sb.append("    versionInfo: ").append(toIndentedString(versionInfo)).append("\n");
     sb.append("}");
     return sb.toString();
   }

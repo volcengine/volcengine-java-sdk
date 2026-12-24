@@ -39,11 +39,11 @@ public class RefreshPostEngagementResponse extends com.volcengine.model.Abstract
   @SerializedName("Items")
   private List<ItemForRefreshPostEngagementOutput> items = null;
 
+  @SerializedName("NotSubmittedCount")
+  private Integer notSubmittedCount = null;
+
   @SerializedName("RefreshID")
   private String refreshID = null;
-
-  @SerializedName("SkippedCount")
-  private Integer skippedCount = null;
 
   @SerializedName("SubmittedCount")
   private Integer submittedCount = null;
@@ -96,6 +96,24 @@ public class RefreshPostEngagementResponse extends com.volcengine.model.Abstract
     this.items = items;
   }
 
+  public RefreshPostEngagementResponse notSubmittedCount(Integer notSubmittedCount) {
+    this.notSubmittedCount = notSubmittedCount;
+    return this;
+  }
+
+   /**
+   * Get notSubmittedCount
+   * @return notSubmittedCount
+  **/
+  @Schema(description = "")
+  public Integer getNotSubmittedCount() {
+    return notSubmittedCount;
+  }
+
+  public void setNotSubmittedCount(Integer notSubmittedCount) {
+    this.notSubmittedCount = notSubmittedCount;
+  }
+
   public RefreshPostEngagementResponse refreshID(String refreshID) {
     this.refreshID = refreshID;
     return this;
@@ -112,24 +130,6 @@ public class RefreshPostEngagementResponse extends com.volcengine.model.Abstract
 
   public void setRefreshID(String refreshID) {
     this.refreshID = refreshID;
-  }
-
-  public RefreshPostEngagementResponse skippedCount(Integer skippedCount) {
-    this.skippedCount = skippedCount;
-    return this;
-  }
-
-   /**
-   * Get skippedCount
-   * @return skippedCount
-  **/
-  @Schema(description = "")
-  public Integer getSkippedCount() {
-    return skippedCount;
-  }
-
-  public void setSkippedCount(Integer skippedCount) {
-    this.skippedCount = skippedCount;
   }
 
   public RefreshPostEngagementResponse submittedCount(Integer submittedCount) {
@@ -180,15 +180,15 @@ public class RefreshPostEngagementResponse extends com.volcengine.model.Abstract
     RefreshPostEngagementResponse refreshPostEngagementResponse = (RefreshPostEngagementResponse) o;
     return Objects.equals(this.createdAt, refreshPostEngagementResponse.createdAt) &&
         Objects.equals(this.items, refreshPostEngagementResponse.items) &&
+        Objects.equals(this.notSubmittedCount, refreshPostEngagementResponse.notSubmittedCount) &&
         Objects.equals(this.refreshID, refreshPostEngagementResponse.refreshID) &&
-        Objects.equals(this.skippedCount, refreshPostEngagementResponse.skippedCount) &&
         Objects.equals(this.submittedCount, refreshPostEngagementResponse.submittedCount) &&
         Objects.equals(this.totalCount, refreshPostEngagementResponse.totalCount);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(createdAt, items, refreshID, skippedCount, submittedCount, totalCount);
+    return Objects.hash(createdAt, items, notSubmittedCount, refreshID, submittedCount, totalCount);
   }
 
 
@@ -199,8 +199,8 @@ public class RefreshPostEngagementResponse extends com.volcengine.model.Abstract
     
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    items: ").append(toIndentedString(items)).append("\n");
+    sb.append("    notSubmittedCount: ").append(toIndentedString(notSubmittedCount)).append("\n");
     sb.append("    refreshID: ").append(toIndentedString(refreshID)).append("\n");
-    sb.append("    skippedCount: ").append(toIndentedString(skippedCount)).append("\n");
     sb.append("    submittedCount: ").append(toIndentedString(submittedCount)).append("\n");
     sb.append("    totalCount: ").append(toIndentedString(totalCount)).append("\n");
     sb.append("}");

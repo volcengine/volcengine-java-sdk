@@ -102,10 +102,10 @@ public class BgpConfigForModifyVpnConnectionAttributesInput {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    BgpConfigForModifyVpnConnectionAttributesInput bgpConfigForModifyVpnConnectionAttributesInput = (BgpConfigForModifyVpnConnectionAttributesInput) o;
-    return Objects.equals(this.enableBgp, bgpConfigForModifyVpnConnectionAttributesInput.enableBgp) &&
-        Objects.equals(this.localBgpIp, bgpConfigForModifyVpnConnectionAttributesInput.localBgpIp) &&
-        Objects.equals(this.tunnelCidr, bgpConfigForModifyVpnConnectionAttributesInput.tunnelCidr);
+    BgpConfigForModifyVpnConnectionAttributesInput convertBgpConfigForModifyVpnConnectionAttributesInput = (BgpConfigForModifyVpnConnectionAttributesInput) o;
+    return Objects.equals(this.enableBgp, convertBgpConfigForModifyVpnConnectionAttributesInput.enableBgp) &&
+        Objects.equals(this.localBgpIp, convertBgpConfigForModifyVpnConnectionAttributesInput.localBgpIp) &&
+        Objects.equals(this.tunnelCidr, convertBgpConfigForModifyVpnConnectionAttributesInput.tunnelCidr);
   }
 
   @Override

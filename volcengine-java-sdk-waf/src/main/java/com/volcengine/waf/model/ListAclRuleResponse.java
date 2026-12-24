@@ -207,6 +207,7 @@ public class ListAclRuleResponse extends com.volcengine.model.AbstractResponse {
         Objects.equals(this.currentPage, listAclRuleResponse.currentPage) &&
         Objects.equals(this.pageInfo, listAclRuleResponse.pageInfo) &&
         Objects.equals(this.pageSize, listAclRuleResponse.pageSize) &&
+        Objects.equals(this.responseMetadata, listAclRuleResponse.responseMetadata) &&
         Objects.equals(this.result, listAclRuleResponse.result) &&
         Objects.equals(this.rules, listAclRuleResponse.rules) &&
         Objects.equals(this.totalCount, listAclRuleResponse.totalCount);
@@ -214,7 +215,7 @@ public class ListAclRuleResponse extends com.volcengine.model.AbstractResponse {
 
   @Override
   public int hashCode() {
-    return Objects.hash(count, currentPage, pageInfo, pageSize, result, rules, totalCount);
+    return Objects.hash(count, currentPage, pageInfo, pageSize, responseMetadata, result, rules, totalCount);
   }
 
 
@@ -227,6 +228,7 @@ public class ListAclRuleResponse extends com.volcengine.model.AbstractResponse {
     sb.append("    currentPage: ").append(toIndentedString(currentPage)).append("\n");
     sb.append("    pageInfo: ").append(toIndentedString(pageInfo)).append("\n");
     sb.append("    pageSize: ").append(toIndentedString(pageSize)).append("\n");
+    sb.append("    responseMetadata: ").append(toIndentedString(responseMetadata)).append("\n");
     sb.append("    result: ").append(toIndentedString(result)).append("\n");
     sb.append("    rules: ").append(toIndentedString(rules)).append("\n");
     sb.append("    totalCount: ").append(toIndentedString(totalCount)).append("\n");

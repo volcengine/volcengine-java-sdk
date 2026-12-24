@@ -141,7 +141,7 @@ public class InstanceForDescribeInstancesOutput {
   private String scheduledInstanceId = null;
 
   @SerializedName("SpotPriceLimit")
-  private Float spotPriceLimit = null;
+  private Double spotPriceLimit = null;
 
   @SerializedName("SpotStrategy")
   private String spotStrategy = null;
@@ -803,7 +803,7 @@ public class InstanceForDescribeInstancesOutput {
     this.scheduledInstanceId = scheduledInstanceId;
   }
 
-  public InstanceForDescribeInstancesOutput spotPriceLimit(Float spotPriceLimit) {
+  public InstanceForDescribeInstancesOutput spotPriceLimit(Double spotPriceLimit) {
     this.spotPriceLimit = spotPriceLimit;
     return this;
   }
@@ -813,11 +813,11 @@ public class InstanceForDescribeInstancesOutput {
    * @return spotPriceLimit
   **/
   @Schema(description = "")
-  public Float getSpotPriceLimit() {
+  public Double getSpotPriceLimit() {
     return spotPriceLimit;
   }
 
-  public void setSpotPriceLimit(Float spotPriceLimit) {
+  public void setSpotPriceLimit(Double spotPriceLimit) {
     this.spotPriceLimit = spotPriceLimit;
   }
 

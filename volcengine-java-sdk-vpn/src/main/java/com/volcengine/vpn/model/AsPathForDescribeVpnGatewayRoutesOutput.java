@@ -33,19 +33,19 @@ import javax.validation.Valid;
 
 public class AsPathForDescribeVpnGatewayRoutesOutput {
   @SerializedName("Numbers")
-  private List<Integer> numbers = null;
+  private List<Long> numbers = null;
 
   @SerializedName("Type")
   private String type = null;
 
-  public AsPathForDescribeVpnGatewayRoutesOutput numbers(List<Integer> numbers) {
+  public AsPathForDescribeVpnGatewayRoutesOutput numbers(List<Long> numbers) {
     this.numbers = numbers;
     return this;
   }
 
-  public AsPathForDescribeVpnGatewayRoutesOutput addNumbersItem(Integer numbersItem) {
+  public AsPathForDescribeVpnGatewayRoutesOutput addNumbersItem(Long numbersItem) {
     if (this.numbers == null) {
-      this.numbers = new ArrayList<Integer>();
+      this.numbers = new ArrayList<Long>();
     }
     this.numbers.add(numbersItem);
     return this;
@@ -56,11 +56,11 @@ public class AsPathForDescribeVpnGatewayRoutesOutput {
    * @return numbers
   **/
   @Schema(description = "")
-  public List<Integer> getNumbers() {
+  public List<Long> getNumbers() {
     return numbers;
   }
 
-  public void setNumbers(List<Integer> numbers) {
+  public void setNumbers(List<Long> numbers) {
     this.numbers = numbers;
   }
 

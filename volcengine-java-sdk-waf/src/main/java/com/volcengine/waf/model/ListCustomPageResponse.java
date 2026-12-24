@@ -195,12 +195,13 @@ public class ListCustomPageResponse extends com.volcengine.model.AbstractRespons
         Objects.equals(this.pageInfo, listCustomPageResponse.pageInfo) &&
         Objects.equals(this.pageNumber, listCustomPageResponse.pageNumber) &&
         Objects.equals(this.pageSize, listCustomPageResponse.pageSize) &&
+        Objects.equals(this.responseMetadata, listCustomPageResponse.responseMetadata) &&
         Objects.equals(this.result, listCustomPageResponse.result);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(currentPage, data, pageInfo, pageNumber, pageSize, result);
+    return Objects.hash(currentPage, data, pageInfo, pageNumber, pageSize, responseMetadata, result);
   }
 
 
@@ -214,6 +215,7 @@ public class ListCustomPageResponse extends com.volcengine.model.AbstractRespons
     sb.append("    pageInfo: ").append(toIndentedString(pageInfo)).append("\n");
     sb.append("    pageNumber: ").append(toIndentedString(pageNumber)).append("\n");
     sb.append("    pageSize: ").append(toIndentedString(pageSize)).append("\n");
+    sb.append("    responseMetadata: ").append(toIndentedString(responseMetadata)).append("\n");
     sb.append("    result: ").append(toIndentedString(result)).append("\n");
     sb.append("}");
     return sb.toString();

@@ -31,7 +31,7 @@ import javax.validation.Valid;
 
 public class ModifyVpnGatewayAttributesRequest {
   @SerializedName("Asn")
-  private Integer asn = null;
+  private Long asn = null;
 
   @SerializedName("Bandwidth")
   private Integer bandwidth = null;
@@ -54,7 +54,7 @@ public class ModifyVpnGatewayAttributesRequest {
   @SerializedName("VpnGatewayName")
   private String vpnGatewayName = null;
 
-  public ModifyVpnGatewayAttributesRequest asn(Integer asn) {
+  public ModifyVpnGatewayAttributesRequest asn(Long asn) {
     this.asn = asn;
     return this;
   }
@@ -64,11 +64,11 @@ public class ModifyVpnGatewayAttributesRequest {
    * @return asn
   **/
   @Schema(description = "")
-  public Integer getAsn() {
+  public Long getAsn() {
     return asn;
   }
 
-  public void setAsn(Integer asn) {
+  public void setAsn(Long asn) {
     this.asn = asn;
   }
 

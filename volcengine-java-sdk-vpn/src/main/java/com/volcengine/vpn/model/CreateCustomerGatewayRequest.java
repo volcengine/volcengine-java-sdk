@@ -34,7 +34,7 @@ import javax.validation.Valid;
 
 public class CreateCustomerGatewayRequest {
   @SerializedName("Asn")
-  private Integer asn = null;
+  private Long asn = null;
 
   @SerializedName("ClientToken")
   private String clientToken = null;
@@ -57,7 +57,7 @@ public class CreateCustomerGatewayRequest {
   @SerializedName("Tags")
   private List<TagForCreateCustomerGatewayInput> tags = null;
 
-  public CreateCustomerGatewayRequest asn(Integer asn) {
+  public CreateCustomerGatewayRequest asn(Long asn) {
     this.asn = asn;
     return this;
   }
@@ -67,11 +67,11 @@ public class CreateCustomerGatewayRequest {
    * @return asn
   **/
   @Schema(description = "")
-  public Integer getAsn() {
+  public Long getAsn() {
     return asn;
   }
 
-  public void setAsn(Integer asn) {
+  public void setAsn(Long asn) {
     this.asn = asn;
   }
 

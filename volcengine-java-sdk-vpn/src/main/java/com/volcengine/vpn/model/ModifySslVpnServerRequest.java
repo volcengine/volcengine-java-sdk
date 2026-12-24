@@ -185,8 +185,17 @@ public class ModifySslVpnServerRequest {
   @SerializedName("Description")
   private String description = null;
 
+  @SerializedName("DnsDomain")
+  private String dnsDomain = null;
+
+  @SerializedName("DnsServerIpAddresses")
+  private List<String> dnsServerIpAddresses = null;
+
   @SerializedName("LocalSubnets")
   private List<String> localSubnets = null;
+
+  @SerializedName("LogEnabled")
+  private Boolean logEnabled = null;
 
   @SerializedName("Port")
   private Integer port = null;
@@ -237,11 +246,17 @@ public class ModifySslVpnServerRequest {
   }  @SerializedName("Protocol")
   private ProtocolEnum protocol = null;
 
+  @SerializedName("SamlData")
+  private String samlData = null;
+
   @SerializedName("SslVpnServerId")
   private String sslVpnServerId = null;
 
   @SerializedName("SslVpnServerName")
   private String sslVpnServerName = null;
+
+  @SerializedName("SsoAuthEnabled")
+  private Boolean ssoAuthEnabled = null;
 
   public ModifySslVpnServerRequest auth(AuthEnum auth) {
     this.auth = auth;
@@ -351,6 +366,50 @@ public class ModifySslVpnServerRequest {
     this.description = description;
   }
 
+  public ModifySslVpnServerRequest dnsDomain(String dnsDomain) {
+    this.dnsDomain = dnsDomain;
+    return this;
+  }
+
+   /**
+   * Get dnsDomain
+   * @return dnsDomain
+  **/
+  @Schema(description = "")
+  public String getDnsDomain() {
+    return dnsDomain;
+  }
+
+  public void setDnsDomain(String dnsDomain) {
+    this.dnsDomain = dnsDomain;
+  }
+
+  public ModifySslVpnServerRequest dnsServerIpAddresses(List<String> dnsServerIpAddresses) {
+    this.dnsServerIpAddresses = dnsServerIpAddresses;
+    return this;
+  }
+
+  public ModifySslVpnServerRequest addDnsServerIpAddressesItem(String dnsServerIpAddressesItem) {
+    if (this.dnsServerIpAddresses == null) {
+      this.dnsServerIpAddresses = new ArrayList<String>();
+    }
+    this.dnsServerIpAddresses.add(dnsServerIpAddressesItem);
+    return this;
+  }
+
+   /**
+   * Get dnsServerIpAddresses
+   * @return dnsServerIpAddresses
+  **/
+  @Schema(description = "")
+  public List<String> getDnsServerIpAddresses() {
+    return dnsServerIpAddresses;
+  }
+
+  public void setDnsServerIpAddresses(List<String> dnsServerIpAddresses) {
+    this.dnsServerIpAddresses = dnsServerIpAddresses;
+  }
+
   public ModifySslVpnServerRequest localSubnets(List<String> localSubnets) {
     this.localSubnets = localSubnets;
     return this;
@@ -375,6 +434,24 @@ public class ModifySslVpnServerRequest {
 
   public void setLocalSubnets(List<String> localSubnets) {
     this.localSubnets = localSubnets;
+  }
+
+  public ModifySslVpnServerRequest logEnabled(Boolean logEnabled) {
+    this.logEnabled = logEnabled;
+    return this;
+  }
+
+   /**
+   * Get logEnabled
+   * @return logEnabled
+  **/
+  @Schema(description = "")
+  public Boolean isLogEnabled() {
+    return logEnabled;
+  }
+
+  public void setLogEnabled(Boolean logEnabled) {
+    this.logEnabled = logEnabled;
   }
 
   public ModifySslVpnServerRequest port(Integer port) {
@@ -411,6 +488,24 @@ public class ModifySslVpnServerRequest {
 
   public void setProtocol(ProtocolEnum protocol) {
     this.protocol = protocol;
+  }
+
+  public ModifySslVpnServerRequest samlData(String samlData) {
+    this.samlData = samlData;
+    return this;
+  }
+
+   /**
+   * Get samlData
+   * @return samlData
+  **/
+  @Schema(description = "")
+  public String getSamlData() {
+    return samlData;
+  }
+
+  public void setSamlData(String samlData) {
+    this.samlData = samlData;
   }
 
   public ModifySslVpnServerRequest sslVpnServerId(String sslVpnServerId) {
@@ -450,6 +545,24 @@ public class ModifySslVpnServerRequest {
     this.sslVpnServerName = sslVpnServerName;
   }
 
+  public ModifySslVpnServerRequest ssoAuthEnabled(Boolean ssoAuthEnabled) {
+    this.ssoAuthEnabled = ssoAuthEnabled;
+    return this;
+  }
+
+   /**
+   * Get ssoAuthEnabled
+   * @return ssoAuthEnabled
+  **/
+  @Schema(description = "")
+  public Boolean isSsoAuthEnabled() {
+    return ssoAuthEnabled;
+  }
+
+  public void setSsoAuthEnabled(Boolean ssoAuthEnabled) {
+    this.ssoAuthEnabled = ssoAuthEnabled;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -466,16 +579,21 @@ public class ModifySslVpnServerRequest {
         Objects.equals(this.clientIpPool, modifySslVpnServerRequest.clientIpPool) &&
         Objects.equals(this.compress, modifySslVpnServerRequest.compress) &&
         Objects.equals(this.description, modifySslVpnServerRequest.description) &&
+        Objects.equals(this.dnsDomain, modifySslVpnServerRequest.dnsDomain) &&
+        Objects.equals(this.dnsServerIpAddresses, modifySslVpnServerRequest.dnsServerIpAddresses) &&
         Objects.equals(this.localSubnets, modifySslVpnServerRequest.localSubnets) &&
+        Objects.equals(this.logEnabled, modifySslVpnServerRequest.logEnabled) &&
         Objects.equals(this.port, modifySslVpnServerRequest.port) &&
         Objects.equals(this.protocol, modifySslVpnServerRequest.protocol) &&
+        Objects.equals(this.samlData, modifySslVpnServerRequest.samlData) &&
         Objects.equals(this.sslVpnServerId, modifySslVpnServerRequest.sslVpnServerId) &&
-        Objects.equals(this.sslVpnServerName, modifySslVpnServerRequest.sslVpnServerName);
+        Objects.equals(this.sslVpnServerName, modifySslVpnServerRequest.sslVpnServerName) &&
+        Objects.equals(this.ssoAuthEnabled, modifySslVpnServerRequest.ssoAuthEnabled);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(auth, cipher, clientCertSessionPolicy, clientIpPool, compress, description, localSubnets, port, protocol, sslVpnServerId, sslVpnServerName);
+    return Objects.hash(auth, cipher, clientCertSessionPolicy, clientIpPool, compress, description, dnsDomain, dnsServerIpAddresses, localSubnets, logEnabled, port, protocol, samlData, sslVpnServerId, sslVpnServerName, ssoAuthEnabled);
   }
 
 
@@ -490,11 +608,16 @@ public class ModifySslVpnServerRequest {
     sb.append("    clientIpPool: ").append(toIndentedString(clientIpPool)).append("\n");
     sb.append("    compress: ").append(toIndentedString(compress)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
+    sb.append("    dnsDomain: ").append(toIndentedString(dnsDomain)).append("\n");
+    sb.append("    dnsServerIpAddresses: ").append(toIndentedString(dnsServerIpAddresses)).append("\n");
     sb.append("    localSubnets: ").append(toIndentedString(localSubnets)).append("\n");
+    sb.append("    logEnabled: ").append(toIndentedString(logEnabled)).append("\n");
     sb.append("    port: ").append(toIndentedString(port)).append("\n");
     sb.append("    protocol: ").append(toIndentedString(protocol)).append("\n");
+    sb.append("    samlData: ").append(toIndentedString(samlData)).append("\n");
     sb.append("    sslVpnServerId: ").append(toIndentedString(sslVpnServerId)).append("\n");
     sb.append("    sslVpnServerName: ").append(toIndentedString(sslVpnServerName)).append("\n");
+    sb.append("    ssoAuthEnabled: ").append(toIndentedString(ssoAuthEnabled)).append("\n");
     sb.append("}");
     return sb.toString();
   }

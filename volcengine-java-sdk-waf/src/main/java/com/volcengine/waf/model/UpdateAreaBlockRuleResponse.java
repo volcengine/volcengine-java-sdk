@@ -63,12 +63,13 @@ public class UpdateAreaBlockRuleResponse extends com.volcengine.model.AbstractRe
       return false;
     }
     UpdateAreaBlockRuleResponse updateAreaBlockRuleResponse = (UpdateAreaBlockRuleResponse) o;
-    return Objects.equals(this.pageInfo, updateAreaBlockRuleResponse.pageInfo);
+    return Objects.equals(this.pageInfo, updateAreaBlockRuleResponse.pageInfo) &&
+        Objects.equals(this.responseMetadata, updateAreaBlockRuleResponse.responseMetadata);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(pageInfo);
+    return Objects.hash(pageInfo, responseMetadata);
   }
 
 
@@ -78,6 +79,7 @@ public class UpdateAreaBlockRuleResponse extends com.volcengine.model.AbstractRe
     sb.append("class UpdateAreaBlockRuleResponse {\n");
     
     sb.append("    pageInfo: ").append(toIndentedString(pageInfo)).append("\n");
+    sb.append("    responseMetadata: ").append(toIndentedString(responseMetadata)).append("\n");
     sb.append("}");
     return sb.toString();
   }

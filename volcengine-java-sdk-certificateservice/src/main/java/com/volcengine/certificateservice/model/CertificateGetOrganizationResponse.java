@@ -82,6 +82,9 @@ public class CertificateGetOrganizationResponse extends com.volcengine.model.Abs
   @SerializedName("Tags")
   private List<TagForCertificateGetOrganizationOutput> tags = null;
 
+  @SerializedName("Type")
+  private String type = null;
+
   public CertificateGetOrganizationResponse account(String account) {
     this.account = account;
     return this;
@@ -380,6 +383,24 @@ public class CertificateGetOrganizationResponse extends com.volcengine.model.Abs
     this.tags = tags;
   }
 
+  public CertificateGetOrganizationResponse type(String type) {
+    this.type = type;
+    return this;
+  }
+
+   /**
+   * Get type
+   * @return type
+  **/
+  @Schema(description = "")
+  public String getType() {
+    return type;
+  }
+
+  public void setType(String type) {
+    this.type = type;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -405,12 +426,13 @@ public class CertificateGetOrganizationResponse extends com.volcengine.model.Abs
         Objects.equals(this.projectName, certificateGetOrganizationResponse.projectName) &&
         Objects.equals(this.province, certificateGetOrganizationResponse.province) &&
         Objects.equals(this.tag, certificateGetOrganizationResponse.tag) &&
-        Objects.equals(this.tags, certificateGetOrganizationResponse.tags);
+        Objects.equals(this.tags, certificateGetOrganizationResponse.tags) &&
+        Objects.equals(this.type, certificateGetOrganizationResponse.type);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(account, address, businessLicenseNo, city, contact, country, createdTime, department, email, name, organizationId, postalCode, projectName, province, tag, tags);
+    return Objects.hash(account, address, businessLicenseNo, city, contact, country, createdTime, department, email, name, organizationId, postalCode, projectName, province, tag, tags, type);
   }
 
 
@@ -435,6 +457,7 @@ public class CertificateGetOrganizationResponse extends com.volcengine.model.Abs
     sb.append("    province: ").append(toIndentedString(province)).append("\n");
     sb.append("    tag: ").append(toIndentedString(tag)).append("\n");
     sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
+    sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("}");
     return sb.toString();
   }

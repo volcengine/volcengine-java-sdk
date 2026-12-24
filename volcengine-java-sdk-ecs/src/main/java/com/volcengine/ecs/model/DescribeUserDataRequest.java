@@ -33,6 +33,9 @@ public class DescribeUserDataRequest {
   @SerializedName("InstanceId")
   private String instanceId = null;
 
+  @SerializedName("ScheduledInstanceId")
+  private String scheduledInstanceId = null;
+
   public DescribeUserDataRequest instanceId(String instanceId) {
     this.instanceId = instanceId;
     return this;
@@ -52,6 +55,24 @@ public class DescribeUserDataRequest {
     this.instanceId = instanceId;
   }
 
+  public DescribeUserDataRequest scheduledInstanceId(String scheduledInstanceId) {
+    this.scheduledInstanceId = scheduledInstanceId;
+    return this;
+  }
+
+   /**
+   * Get scheduledInstanceId
+   * @return scheduledInstanceId
+  **/
+  @Schema(description = "")
+  public String getScheduledInstanceId() {
+    return scheduledInstanceId;
+  }
+
+  public void setScheduledInstanceId(String scheduledInstanceId) {
+    this.scheduledInstanceId = scheduledInstanceId;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -62,12 +83,13 @@ public class DescribeUserDataRequest {
       return false;
     }
     DescribeUserDataRequest describeUserDataRequest = (DescribeUserDataRequest) o;
-    return Objects.equals(this.instanceId, describeUserDataRequest.instanceId);
+    return Objects.equals(this.instanceId, describeUserDataRequest.instanceId) &&
+        Objects.equals(this.scheduledInstanceId, describeUserDataRequest.scheduledInstanceId);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(instanceId);
+    return Objects.hash(instanceId, scheduledInstanceId);
   }
 
 
@@ -77,6 +99,7 @@ public class DescribeUserDataRequest {
     sb.append("class DescribeUserDataRequest {\n");
     
     sb.append("    instanceId: ").append(toIndentedString(instanceId)).append("\n");
+    sb.append("    scheduledInstanceId: ").append(toIndentedString(scheduledInstanceId)).append("\n");
     sb.append("}");
     return sb.toString();
   }

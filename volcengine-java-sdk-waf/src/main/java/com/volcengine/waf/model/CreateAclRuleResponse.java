@@ -109,12 +109,13 @@ public class CreateAclRuleResponse extends com.volcengine.model.AbstractResponse
     CreateAclRuleResponse createAclRuleResponse = (CreateAclRuleResponse) o;
     return Objects.equals(this.id, createAclRuleResponse.id) &&
         Objects.equals(this.pageInfo, createAclRuleResponse.pageInfo) &&
+        Objects.equals(this.responseMetadata, createAclRuleResponse.responseMetadata) &&
         Objects.equals(this.result, createAclRuleResponse.result);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, pageInfo, result);
+    return Objects.hash(id, pageInfo, responseMetadata, result);
   }
 
 
@@ -125,6 +126,7 @@ public class CreateAclRuleResponse extends com.volcengine.model.AbstractResponse
     
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    pageInfo: ").append(toIndentedString(pageInfo)).append("\n");
+    sb.append("    responseMetadata: ").append(toIndentedString(responseMetadata)).append("\n");
     sb.append("    result: ").append(toIndentedString(result)).append("\n");
     sb.append("}");
     return sb.toString();

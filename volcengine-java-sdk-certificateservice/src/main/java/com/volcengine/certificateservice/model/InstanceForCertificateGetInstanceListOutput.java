@@ -78,6 +78,9 @@ public class InstanceForCertificateGetInstanceListOutput {
   @SerializedName("OrderPeriod")
   private Integer orderPeriod = null;
 
+  @SerializedName("OrderValidityDays")
+  private Integer orderValidityDays = null;
+
   @SerializedName("ProjectName")
   private String projectName = null;
 
@@ -366,6 +369,24 @@ public class InstanceForCertificateGetInstanceListOutput {
     this.orderPeriod = orderPeriod;
   }
 
+  public InstanceForCertificateGetInstanceListOutput orderValidityDays(Integer orderValidityDays) {
+    this.orderValidityDays = orderValidityDays;
+    return this;
+  }
+
+   /**
+   * Get orderValidityDays
+   * @return orderValidityDays
+  **/
+  @Schema(description = "")
+  public Integer getOrderValidityDays() {
+    return orderValidityDays;
+  }
+
+  public void setOrderValidityDays(Integer orderValidityDays) {
+    this.orderValidityDays = orderValidityDays;
+  }
+
   public InstanceForCertificateGetInstanceListOutput projectName(String projectName) {
     this.projectName = projectName;
     return this;
@@ -516,6 +537,7 @@ public class InstanceForCertificateGetInstanceListOutput {
         Objects.equals(this.notBefore, instanceForCertificateGetInstanceListOutput.notBefore) &&
         Objects.equals(this.orderBrand, instanceForCertificateGetInstanceListOutput.orderBrand) &&
         Objects.equals(this.orderPeriod, instanceForCertificateGetInstanceListOutput.orderPeriod) &&
+        Objects.equals(this.orderValidityDays, instanceForCertificateGetInstanceListOutput.orderValidityDays) &&
         Objects.equals(this.projectName, instanceForCertificateGetInstanceListOutput.projectName) &&
         Objects.equals(this.san, instanceForCertificateGetInstanceListOutput.san) &&
         Objects.equals(this.sourceId, instanceForCertificateGetInstanceListOutput.sourceId) &&
@@ -526,7 +548,7 @@ public class InstanceForCertificateGetInstanceListOutput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(accountId, certificateDomainType, certificateKeyAlgorithm, commonName, createdTime, instanceId, instanceLevel, instanceType, isCertificateRevoked, isCertificateSm, issuer, notAfter, notBefore, orderBrand, orderPeriod, projectName, san, sourceId, status, tag, tags);
+    return Objects.hash(accountId, certificateDomainType, certificateKeyAlgorithm, commonName, createdTime, instanceId, instanceLevel, instanceType, isCertificateRevoked, isCertificateSm, issuer, notAfter, notBefore, orderBrand, orderPeriod, orderValidityDays, projectName, san, sourceId, status, tag, tags);
   }
 
 
@@ -550,6 +572,7 @@ public class InstanceForCertificateGetInstanceListOutput {
     sb.append("    notBefore: ").append(toIndentedString(notBefore)).append("\n");
     sb.append("    orderBrand: ").append(toIndentedString(orderBrand)).append("\n");
     sb.append("    orderPeriod: ").append(toIndentedString(orderPeriod)).append("\n");
+    sb.append("    orderValidityDays: ").append(toIndentedString(orderValidityDays)).append("\n");
     sb.append("    projectName: ").append(toIndentedString(projectName)).append("\n");
     sb.append("    san: ").append(toIndentedString(san)).append("\n");
     sb.append("    sourceId: ").append(toIndentedString(sourceId)).append("\n");

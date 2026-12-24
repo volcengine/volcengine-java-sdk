@@ -48,6 +48,9 @@ public class NetworkForDescribeInstanceTypesOutput {
   @SerializedName("MaximumThroughputKpps")
   private Integer maximumThroughputKpps = null;
 
+  @SerializedName("VrdmaCrossS2BandwidthMbps")
+  private Integer vrdmaCrossS2BandwidthMbps = null;
+
   public NetworkForDescribeInstanceTypesOutput baselineBandwidthMbps(Integer baselineBandwidthMbps) {
     this.baselineBandwidthMbps = baselineBandwidthMbps;
     return this;
@@ -156,6 +159,24 @@ public class NetworkForDescribeInstanceTypesOutput {
     this.maximumThroughputKpps = maximumThroughputKpps;
   }
 
+  public NetworkForDescribeInstanceTypesOutput vrdmaCrossS2BandwidthMbps(Integer vrdmaCrossS2BandwidthMbps) {
+    this.vrdmaCrossS2BandwidthMbps = vrdmaCrossS2BandwidthMbps;
+    return this;
+  }
+
+   /**
+   * Get vrdmaCrossS2BandwidthMbps
+   * @return vrdmaCrossS2BandwidthMbps
+  **/
+  @Schema(description = "")
+  public Integer getVrdmaCrossS2BandwidthMbps() {
+    return vrdmaCrossS2BandwidthMbps;
+  }
+
+  public void setVrdmaCrossS2BandwidthMbps(Integer vrdmaCrossS2BandwidthMbps) {
+    this.vrdmaCrossS2BandwidthMbps = vrdmaCrossS2BandwidthMbps;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -171,12 +192,13 @@ public class NetworkForDescribeInstanceTypesOutput {
         Objects.equals(this.maximumNetworkInterfaces, networkForDescribeInstanceTypesOutput.maximumNetworkInterfaces) &&
         Objects.equals(this.maximumPrivateIpv4AddressesPerNetworkInterface, networkForDescribeInstanceTypesOutput.maximumPrivateIpv4AddressesPerNetworkInterface) &&
         Objects.equals(this.maximumQueuesPerNetworkInterface, networkForDescribeInstanceTypesOutput.maximumQueuesPerNetworkInterface) &&
-        Objects.equals(this.maximumThroughputKpps, networkForDescribeInstanceTypesOutput.maximumThroughputKpps);
+        Objects.equals(this.maximumThroughputKpps, networkForDescribeInstanceTypesOutput.maximumThroughputKpps) &&
+        Objects.equals(this.vrdmaCrossS2BandwidthMbps, networkForDescribeInstanceTypesOutput.vrdmaCrossS2BandwidthMbps);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(baselineBandwidthMbps, maximumBandwidthMbps, maximumNetworkInterfaces, maximumPrivateIpv4AddressesPerNetworkInterface, maximumQueuesPerNetworkInterface, maximumThroughputKpps);
+    return Objects.hash(baselineBandwidthMbps, maximumBandwidthMbps, maximumNetworkInterfaces, maximumPrivateIpv4AddressesPerNetworkInterface, maximumQueuesPerNetworkInterface, maximumThroughputKpps, vrdmaCrossS2BandwidthMbps);
   }
 
 
@@ -191,6 +213,7 @@ public class NetworkForDescribeInstanceTypesOutput {
     sb.append("    maximumPrivateIpv4AddressesPerNetworkInterface: ").append(toIndentedString(maximumPrivateIpv4AddressesPerNetworkInterface)).append("\n");
     sb.append("    maximumQueuesPerNetworkInterface: ").append(toIndentedString(maximumQueuesPerNetworkInterface)).append("\n");
     sb.append("    maximumThroughputKpps: ").append(toIndentedString(maximumThroughputKpps)).append("\n");
+    sb.append("    vrdmaCrossS2BandwidthMbps: ").append(toIndentedString(vrdmaCrossS2BandwidthMbps)).append("\n");
     sb.append("}");
     return sb.toString();
   }

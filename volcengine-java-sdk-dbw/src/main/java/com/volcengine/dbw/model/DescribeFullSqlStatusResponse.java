@@ -14,6 +14,15 @@ package com.volcengine.dbw.model;
 
 import java.util.Objects;
 import java.util.Arrays;
+import com.google.gson.TypeAdapter;
+import com.google.gson.annotations.JsonAdapter;
+import com.google.gson.annotations.SerializedName;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonWriter;
+import io.swagger.v3.oas.annotations.media.Schema;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
@@ -23,6 +32,224 @@ import javax.validation.Valid;
 
 
 public class DescribeFullSqlStatusResponse extends com.volcengine.model.AbstractResponse {
+  @SerializedName("ArchiveStorageDays")
+  private Integer archiveStorageDays = null;
+
+  @SerializedName("BusinessStatus")
+  private String businessStatus = null;
+
+  @SerializedName("ColdStorageDays")
+  private Integer coldStorageDays = null;
+
+  @SerializedName("CustomStorageSqlMethods")
+  private List<String> customStorageSqlMethods = null;
+
+  @SerializedName("DetailStatus")
+  private String detailStatus = null;
+
+  @SerializedName("HotStorageDays")
+  private Integer hotStorageDays = null;
+
+  @SerializedName("InstanceID")
+  private String instanceID = null;
+
+  @SerializedName("InstanceStatus")
+  private String instanceStatus = null;
+
+  @SerializedName("SqlAnalysisFunStatus")
+  private String sqlAnalysisFunStatus = null;
+
+  @SerializedName("SqlRetentionDay")
+  private Integer sqlRetentionDay = null;
+
+  public DescribeFullSqlStatusResponse archiveStorageDays(Integer archiveStorageDays) {
+    this.archiveStorageDays = archiveStorageDays;
+    return this;
+  }
+
+   /**
+   * Get archiveStorageDays
+   * @return archiveStorageDays
+  **/
+  @Schema(description = "")
+  public Integer getArchiveStorageDays() {
+    return archiveStorageDays;
+  }
+
+  public void setArchiveStorageDays(Integer archiveStorageDays) {
+    this.archiveStorageDays = archiveStorageDays;
+  }
+
+  public DescribeFullSqlStatusResponse businessStatus(String businessStatus) {
+    this.businessStatus = businessStatus;
+    return this;
+  }
+
+   /**
+   * Get businessStatus
+   * @return businessStatus
+  **/
+  @Schema(description = "")
+  public String getBusinessStatus() {
+    return businessStatus;
+  }
+
+  public void setBusinessStatus(String businessStatus) {
+    this.businessStatus = businessStatus;
+  }
+
+  public DescribeFullSqlStatusResponse coldStorageDays(Integer coldStorageDays) {
+    this.coldStorageDays = coldStorageDays;
+    return this;
+  }
+
+   /**
+   * Get coldStorageDays
+   * @return coldStorageDays
+  **/
+  @Schema(description = "")
+  public Integer getColdStorageDays() {
+    return coldStorageDays;
+  }
+
+  public void setColdStorageDays(Integer coldStorageDays) {
+    this.coldStorageDays = coldStorageDays;
+  }
+
+  public DescribeFullSqlStatusResponse customStorageSqlMethods(List<String> customStorageSqlMethods) {
+    this.customStorageSqlMethods = customStorageSqlMethods;
+    return this;
+  }
+
+  public DescribeFullSqlStatusResponse addCustomStorageSqlMethodsItem(String customStorageSqlMethodsItem) {
+    if (this.customStorageSqlMethods == null) {
+      this.customStorageSqlMethods = new ArrayList<String>();
+    }
+    this.customStorageSqlMethods.add(customStorageSqlMethodsItem);
+    return this;
+  }
+
+   /**
+   * Get customStorageSqlMethods
+   * @return customStorageSqlMethods
+  **/
+  @Schema(description = "")
+  public List<String> getCustomStorageSqlMethods() {
+    return customStorageSqlMethods;
+  }
+
+  public void setCustomStorageSqlMethods(List<String> customStorageSqlMethods) {
+    this.customStorageSqlMethods = customStorageSqlMethods;
+  }
+
+  public DescribeFullSqlStatusResponse detailStatus(String detailStatus) {
+    this.detailStatus = detailStatus;
+    return this;
+  }
+
+   /**
+   * Get detailStatus
+   * @return detailStatus
+  **/
+  @Schema(description = "")
+  public String getDetailStatus() {
+    return detailStatus;
+  }
+
+  public void setDetailStatus(String detailStatus) {
+    this.detailStatus = detailStatus;
+  }
+
+  public DescribeFullSqlStatusResponse hotStorageDays(Integer hotStorageDays) {
+    this.hotStorageDays = hotStorageDays;
+    return this;
+  }
+
+   /**
+   * Get hotStorageDays
+   * @return hotStorageDays
+  **/
+  @Schema(description = "")
+  public Integer getHotStorageDays() {
+    return hotStorageDays;
+  }
+
+  public void setHotStorageDays(Integer hotStorageDays) {
+    this.hotStorageDays = hotStorageDays;
+  }
+
+  public DescribeFullSqlStatusResponse instanceID(String instanceID) {
+    this.instanceID = instanceID;
+    return this;
+  }
+
+   /**
+   * Get instanceID
+   * @return instanceID
+  **/
+  @Schema(description = "")
+  public String getInstanceID() {
+    return instanceID;
+  }
+
+  public void setInstanceID(String instanceID) {
+    this.instanceID = instanceID;
+  }
+
+  public DescribeFullSqlStatusResponse instanceStatus(String instanceStatus) {
+    this.instanceStatus = instanceStatus;
+    return this;
+  }
+
+   /**
+   * Get instanceStatus
+   * @return instanceStatus
+  **/
+  @Schema(description = "")
+  public String getInstanceStatus() {
+    return instanceStatus;
+  }
+
+  public void setInstanceStatus(String instanceStatus) {
+    this.instanceStatus = instanceStatus;
+  }
+
+  public DescribeFullSqlStatusResponse sqlAnalysisFunStatus(String sqlAnalysisFunStatus) {
+    this.sqlAnalysisFunStatus = sqlAnalysisFunStatus;
+    return this;
+  }
+
+   /**
+   * Get sqlAnalysisFunStatus
+   * @return sqlAnalysisFunStatus
+  **/
+  @Schema(description = "")
+  public String getSqlAnalysisFunStatus() {
+    return sqlAnalysisFunStatus;
+  }
+
+  public void setSqlAnalysisFunStatus(String sqlAnalysisFunStatus) {
+    this.sqlAnalysisFunStatus = sqlAnalysisFunStatus;
+  }
+
+  public DescribeFullSqlStatusResponse sqlRetentionDay(Integer sqlRetentionDay) {
+    this.sqlRetentionDay = sqlRetentionDay;
+    return this;
+  }
+
+   /**
+   * Get sqlRetentionDay
+   * @return sqlRetentionDay
+  **/
+  @Schema(description = "")
+  public Integer getSqlRetentionDay() {
+    return sqlRetentionDay;
+  }
+
+  public void setSqlRetentionDay(Integer sqlRetentionDay) {
+    this.sqlRetentionDay = sqlRetentionDay;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -32,12 +259,22 @@ public class DescribeFullSqlStatusResponse extends com.volcengine.model.Abstract
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    return true;
+    DescribeFullSqlStatusResponse describeFullSqlStatusResponse = (DescribeFullSqlStatusResponse) o;
+    return Objects.equals(this.archiveStorageDays, describeFullSqlStatusResponse.archiveStorageDays) &&
+        Objects.equals(this.businessStatus, describeFullSqlStatusResponse.businessStatus) &&
+        Objects.equals(this.coldStorageDays, describeFullSqlStatusResponse.coldStorageDays) &&
+        Objects.equals(this.customStorageSqlMethods, describeFullSqlStatusResponse.customStorageSqlMethods) &&
+        Objects.equals(this.detailStatus, describeFullSqlStatusResponse.detailStatus) &&
+        Objects.equals(this.hotStorageDays, describeFullSqlStatusResponse.hotStorageDays) &&
+        Objects.equals(this.instanceID, describeFullSqlStatusResponse.instanceID) &&
+        Objects.equals(this.instanceStatus, describeFullSqlStatusResponse.instanceStatus) &&
+        Objects.equals(this.sqlAnalysisFunStatus, describeFullSqlStatusResponse.sqlAnalysisFunStatus) &&
+        Objects.equals(this.sqlRetentionDay, describeFullSqlStatusResponse.sqlRetentionDay);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash();
+    return Objects.hash(archiveStorageDays, businessStatus, coldStorageDays, customStorageSqlMethods, detailStatus, hotStorageDays, instanceID, instanceStatus, sqlAnalysisFunStatus, sqlRetentionDay);
   }
 
 
@@ -46,6 +283,16 @@ public class DescribeFullSqlStatusResponse extends com.volcengine.model.Abstract
     StringBuilder sb = new StringBuilder();
     sb.append("class DescribeFullSqlStatusResponse {\n");
     
+    sb.append("    archiveStorageDays: ").append(toIndentedString(archiveStorageDays)).append("\n");
+    sb.append("    businessStatus: ").append(toIndentedString(businessStatus)).append("\n");
+    sb.append("    coldStorageDays: ").append(toIndentedString(coldStorageDays)).append("\n");
+    sb.append("    customStorageSqlMethods: ").append(toIndentedString(customStorageSqlMethods)).append("\n");
+    sb.append("    detailStatus: ").append(toIndentedString(detailStatus)).append("\n");
+    sb.append("    hotStorageDays: ").append(toIndentedString(hotStorageDays)).append("\n");
+    sb.append("    instanceID: ").append(toIndentedString(instanceID)).append("\n");
+    sb.append("    instanceStatus: ").append(toIndentedString(instanceStatus)).append("\n");
+    sb.append("    sqlAnalysisFunStatus: ").append(toIndentedString(sqlAnalysisFunStatus)).append("\n");
+    sb.append("    sqlRetentionDay: ").append(toIndentedString(sqlRetentionDay)).append("\n");
     sb.append("}");
     return sb.toString();
   }

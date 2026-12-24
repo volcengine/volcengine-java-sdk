@@ -42,6 +42,9 @@ public class OrderInfoForGetNacosRegistryOutput {
   @SerializedName("InstanceNos")
   private String instanceNos = null;
 
+  @SerializedName("RenewType")
+  private Integer renewType = null;
+
   @SerializedName("Status")
   private String status = null;
 
@@ -117,6 +120,24 @@ public class OrderInfoForGetNacosRegistryOutput {
     this.instanceNos = instanceNos;
   }
 
+  public OrderInfoForGetNacosRegistryOutput renewType(Integer renewType) {
+    this.renewType = renewType;
+    return this;
+  }
+
+   /**
+   * Get renewType
+   * @return renewType
+  **/
+  @Schema(description = "")
+  public Integer getRenewType() {
+    return renewType;
+  }
+
+  public void setRenewType(Integer renewType) {
+    this.renewType = renewType;
+  }
+
   public OrderInfoForGetNacosRegistryOutput status(String status) {
     this.status = status;
     return this;
@@ -149,12 +170,13 @@ public class OrderInfoForGetNacosRegistryOutput {
         Objects.equals(this.chargeType, orderInfoForGetNacosRegistryOutput.chargeType) &&
         Objects.equals(this.expiredTime, orderInfoForGetNacosRegistryOutput.expiredTime) &&
         Objects.equals(this.instanceNos, orderInfoForGetNacosRegistryOutput.instanceNos) &&
+        Objects.equals(this.renewType, orderInfoForGetNacosRegistryOutput.renewType) &&
         Objects.equals(this.status, orderInfoForGetNacosRegistryOutput.status);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(autoRenew, chargeType, expiredTime, instanceNos, status);
+    return Objects.hash(autoRenew, chargeType, expiredTime, instanceNos, renewType, status);
   }
 
 
@@ -167,6 +189,7 @@ public class OrderInfoForGetNacosRegistryOutput {
     sb.append("    chargeType: ").append(toIndentedString(chargeType)).append("\n");
     sb.append("    expiredTime: ").append(toIndentedString(expiredTime)).append("\n");
     sb.append("    instanceNos: ").append(toIndentedString(instanceNos)).append("\n");
+    sb.append("    renewType: ").append(toIndentedString(renewType)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("}");
     return sb.toString();

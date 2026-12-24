@@ -99,7 +99,7 @@ public class CreateLaunchTemplateRequest {
   private String securityEnhancementStrategy = null;
 
   @SerializedName("SpotPriceLimit")
-  private Float spotPriceLimit = null;
+  private Double spotPriceLimit = null;
 
   @SerializedName("SpotStrategy")
   private String spotStrategy = null;
@@ -509,7 +509,7 @@ public class CreateLaunchTemplateRequest {
     this.securityEnhancementStrategy = securityEnhancementStrategy;
   }
 
-  public CreateLaunchTemplateRequest spotPriceLimit(Float spotPriceLimit) {
+  public CreateLaunchTemplateRequest spotPriceLimit(Double spotPriceLimit) {
     this.spotPriceLimit = spotPriceLimit;
     return this;
   }
@@ -519,11 +519,11 @@ public class CreateLaunchTemplateRequest {
    * @return spotPriceLimit
   **/
   @Schema(description = "")
-  public Float getSpotPriceLimit() {
+  public Double getSpotPriceLimit() {
     return spotPriceLimit;
   }
 
-  public void setSpotPriceLimit(Float spotPriceLimit) {
+  public void setSpotPriceLimit(Double spotPriceLimit) {
     this.spotPriceLimit = spotPriceLimit;
   }
 

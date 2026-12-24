@@ -95,6 +95,9 @@ public class ModifyVpnConnectionAttributesRequest {
   }  @SerializedName("DpdAction")
   private DpdActionEnum dpdAction = null;
 
+  @SerializedName("DpdMode")
+  private String dpdMode = null;
+
   @SerializedName("EnableTunnelsBgp")
   private Boolean enableTunnelsBgp = null;
 
@@ -202,6 +205,24 @@ public class ModifyVpnConnectionAttributesRequest {
 
   public void setDpdAction(DpdActionEnum dpdAction) {
     this.dpdAction = dpdAction;
+  }
+
+  public ModifyVpnConnectionAttributesRequest dpdMode(String dpdMode) {
+    this.dpdMode = dpdMode;
+    return this;
+  }
+
+   /**
+   * Get dpdMode
+   * @return dpdMode
+  **/
+  @Schema(description = "")
+  public String getDpdMode() {
+    return dpdMode;
+  }
+
+  public void setDpdMode(String dpdMode) {
+    this.dpdMode = dpdMode;
   }
 
   public ModifyVpnConnectionAttributesRequest enableTunnelsBgp(Boolean enableTunnelsBgp) {
@@ -462,6 +483,7 @@ public class ModifyVpnConnectionAttributesRequest {
         Objects.equals(this.customerGatewayId, modifyVpnConnectionAttributesRequest.customerGatewayId) &&
         Objects.equals(this.description, modifyVpnConnectionAttributesRequest.description) &&
         Objects.equals(this.dpdAction, modifyVpnConnectionAttributesRequest.dpdAction) &&
+        Objects.equals(this.dpdMode, modifyVpnConnectionAttributesRequest.dpdMode) &&
         Objects.equals(this.enableTunnelsBgp, modifyVpnConnectionAttributesRequest.enableTunnelsBgp) &&
         Objects.equals(this.ikeConfig, modifyVpnConnectionAttributesRequest.ikeConfig) &&
         Objects.equals(this.ipsecConfig, modifyVpnConnectionAttributesRequest.ipsecConfig) &&
@@ -478,7 +500,7 @@ public class ModifyVpnConnectionAttributesRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(bgpConfig, customerGatewayId, description, dpdAction, enableTunnelsBgp, ikeConfig, ipsecConfig, localSubnet, logEnabled, natTraversal, negotiateInstantly, remoteSubnet, spec, tunnelOptions, vpnConnectionId, vpnConnectionName);
+    return Objects.hash(bgpConfig, customerGatewayId, description, dpdAction, dpdMode, enableTunnelsBgp, ikeConfig, ipsecConfig, localSubnet, logEnabled, natTraversal, negotiateInstantly, remoteSubnet, spec, tunnelOptions, vpnConnectionId, vpnConnectionName);
   }
 
 
@@ -491,6 +513,7 @@ public class ModifyVpnConnectionAttributesRequest {
     sb.append("    customerGatewayId: ").append(toIndentedString(customerGatewayId)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    dpdAction: ").append(toIndentedString(dpdAction)).append("\n");
+    sb.append("    dpdMode: ").append(toIndentedString(dpdMode)).append("\n");
     sb.append("    enableTunnelsBgp: ").append(toIndentedString(enableTunnelsBgp)).append("\n");
     sb.append("    ikeConfig: ").append(toIndentedString(ikeConfig)).append("\n");
     sb.append("    ipsecConfig: ").append(toIndentedString(ipsecConfig)).append("\n");

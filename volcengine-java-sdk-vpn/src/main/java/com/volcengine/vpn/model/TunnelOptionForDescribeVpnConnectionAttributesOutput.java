@@ -42,6 +42,9 @@ public class TunnelOptionForDescribeVpnConnectionAttributesOutput {
   @SerializedName("DpdAction")
   private String dpdAction = null;
 
+  @SerializedName("DpdMode")
+  private String dpdMode = null;
+
   @SerializedName("IkeConfig")
   private IkeConfigForDescribeVpnConnectionAttributesOutput ikeConfig = null;
 
@@ -112,6 +115,24 @@ public class TunnelOptionForDescribeVpnConnectionAttributesOutput {
 
   public void setDpdAction(String dpdAction) {
     this.dpdAction = dpdAction;
+  }
+
+  public TunnelOptionForDescribeVpnConnectionAttributesOutput dpdMode(String dpdMode) {
+    this.dpdMode = dpdMode;
+    return this;
+  }
+
+   /**
+   * Get dpdMode
+   * @return dpdMode
+  **/
+  @Schema(description = "")
+  public String getDpdMode() {
+    return dpdMode;
+  }
+
+  public void setDpdMode(String dpdMode) {
+    this.dpdMode = dpdMode;
   }
 
   public TunnelOptionForDescribeVpnConnectionAttributesOutput ikeConfig(IkeConfigForDescribeVpnConnectionAttributesOutput ikeConfig) {
@@ -238,6 +259,7 @@ public class TunnelOptionForDescribeVpnConnectionAttributesOutput {
     return Objects.equals(this.connectStatus, tunnelOptionForDescribeVpnConnectionAttributesOutput.connectStatus) &&
         Objects.equals(this.customerGatewayId, tunnelOptionForDescribeVpnConnectionAttributesOutput.customerGatewayId) &&
         Objects.equals(this.dpdAction, tunnelOptionForDescribeVpnConnectionAttributesOutput.dpdAction) &&
+        Objects.equals(this.dpdMode, tunnelOptionForDescribeVpnConnectionAttributesOutput.dpdMode) &&
         Objects.equals(this.ikeConfig, tunnelOptionForDescribeVpnConnectionAttributesOutput.ikeConfig) &&
         Objects.equals(this.ipsecConfig, tunnelOptionForDescribeVpnConnectionAttributesOutput.ipsecConfig) &&
         Objects.equals(this.natTraversal, tunnelOptionForDescribeVpnConnectionAttributesOutput.natTraversal) &&
@@ -248,7 +270,7 @@ public class TunnelOptionForDescribeVpnConnectionAttributesOutput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(connectStatus, customerGatewayId, dpdAction, ikeConfig, ipsecConfig, natTraversal, role, tunnelBgpInfo, tunnelId);
+    return Objects.hash(connectStatus, customerGatewayId, dpdAction, dpdMode, ikeConfig, ipsecConfig, natTraversal, role, tunnelBgpInfo, tunnelId);
   }
 
 
@@ -260,6 +282,7 @@ public class TunnelOptionForDescribeVpnConnectionAttributesOutput {
     sb.append("    connectStatus: ").append(toIndentedString(connectStatus)).append("\n");
     sb.append("    customerGatewayId: ").append(toIndentedString(customerGatewayId)).append("\n");
     sb.append("    dpdAction: ").append(toIndentedString(dpdAction)).append("\n");
+    sb.append("    dpdMode: ").append(toIndentedString(dpdMode)).append("\n");
     sb.append("    ikeConfig: ").append(toIndentedString(ikeConfig)).append("\n");
     sb.append("    ipsecConfig: ").append(toIndentedString(ipsecConfig)).append("\n");
     sb.append("    natTraversal: ").append(toIndentedString(natTraversal)).append("\n");

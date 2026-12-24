@@ -89,6 +89,9 @@ public class TunnelOptionForCreateVpnConnectionInput {
   }  @SerializedName("DpdAction")
   private DpdActionEnum dpdAction = null;
 
+  @SerializedName("DpdMode")
+  private String dpdMode = null;
+
   @SerializedName("IkeConfig")
   private IkeConfigForCreateVpnConnectionInput ikeConfig = null;
 
@@ -154,6 +157,24 @@ public class TunnelOptionForCreateVpnConnectionInput {
 
   public void setDpdAction(DpdActionEnum dpdAction) {
     this.dpdAction = dpdAction;
+  }
+
+  public TunnelOptionForCreateVpnConnectionInput dpdMode(String dpdMode) {
+    this.dpdMode = dpdMode;
+    return this;
+  }
+
+   /**
+   * Get dpdMode
+   * @return dpdMode
+  **/
+  @Schema(description = "")
+  public String getDpdMode() {
+    return dpdMode;
+  }
+
+  public void setDpdMode(String dpdMode) {
+    this.dpdMode = dpdMode;
   }
 
   public TunnelOptionForCreateVpnConnectionInput ikeConfig(IkeConfigForCreateVpnConnectionInput ikeConfig) {
@@ -243,6 +264,7 @@ public class TunnelOptionForCreateVpnConnectionInput {
     return Objects.equals(this.bgPConfig, tunnelOptionForCreateVpnConnectionInput.bgPConfig) &&
         Objects.equals(this.customerGatewayId, tunnelOptionForCreateVpnConnectionInput.customerGatewayId) &&
         Objects.equals(this.dpdAction, tunnelOptionForCreateVpnConnectionInput.dpdAction) &&
+        Objects.equals(this.dpdMode, tunnelOptionForCreateVpnConnectionInput.dpdMode) &&
         Objects.equals(this.ikeConfig, tunnelOptionForCreateVpnConnectionInput.ikeConfig) &&
         Objects.equals(this.ipsecConfig, tunnelOptionForCreateVpnConnectionInput.ipsecConfig) &&
         Objects.equals(this.natTraversal, tunnelOptionForCreateVpnConnectionInput.natTraversal) &&
@@ -251,7 +273,7 @@ public class TunnelOptionForCreateVpnConnectionInput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(bgPConfig, customerGatewayId, dpdAction, ikeConfig, ipsecConfig, natTraversal, role);
+    return Objects.hash(bgPConfig, customerGatewayId, dpdAction, dpdMode, ikeConfig, ipsecConfig, natTraversal, role);
   }
 
 
@@ -263,6 +285,7 @@ public class TunnelOptionForCreateVpnConnectionInput {
     sb.append("    bgPConfig: ").append(toIndentedString(bgPConfig)).append("\n");
     sb.append("    customerGatewayId: ").append(toIndentedString(customerGatewayId)).append("\n");
     sb.append("    dpdAction: ").append(toIndentedString(dpdAction)).append("\n");
+    sb.append("    dpdMode: ").append(toIndentedString(dpdMode)).append("\n");
     sb.append("    ikeConfig: ").append(toIndentedString(ikeConfig)).append("\n");
     sb.append("    ipsecConfig: ").append(toIndentedString(ipsecConfig)).append("\n");
     sb.append("    natTraversal: ").append(toIndentedString(natTraversal)).append("\n");

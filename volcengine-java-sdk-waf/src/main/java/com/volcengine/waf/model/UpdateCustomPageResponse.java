@@ -40,12 +40,12 @@ public class UpdateCustomPageResponse extends com.volcengine.model.AbstractRespo
       return false;
     }
     UpdateCustomPageResponse updateCustomPageResponse = (UpdateCustomPageResponse) o;
-    return true;
+    return Objects.equals(this.responseMetadata, updateCustomPageResponse.responseMetadata);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash();
+    return Objects.hash(responseMetadata);
   }
 
 
@@ -54,6 +54,7 @@ public class UpdateCustomPageResponse extends com.volcengine.model.AbstractRespo
     StringBuilder sb = new StringBuilder();
     sb.append("class UpdateCustomPageResponse {\n");
     
+    sb.append("    responseMetadata: ").append(toIndentedString(responseMetadata)).append("\n");
     sb.append("}");
     return sb.toString();
   }

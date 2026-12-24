@@ -34,62 +34,19 @@ public class BgpInfoForDescribeVpnConnectionAttributesOutput {
   private Boolean enableBgp = null;
 
   @SerializedName("LocalAsn")
-  private Integer localAsn = null;
+  private Long localAsn = null;
 
   @SerializedName("LocalBgpIp")
   private String localBgpIp = null;
 
   @SerializedName("PeerAsn")
-  private Integer peerAsn = null;
+  private Long peerAsn = null;
 
   @SerializedName("PeerBgpIp")
   private String peerBgpIp = null;
 
-  /**
-   * Gets or Sets sessionStatus
-   */
-  @JsonAdapter(SessionStatusEnum.Adapter.class)
-  public enum SessionStatusEnum {
-    @SerializedName("Up")
-    UP("Up"),
-    @SerializedName(" Down")
-    _DOWN(" Down");
-
-    private String value;
-
-    SessionStatusEnum(String value) {
-      this.value = value;
-    }
-    public String getValue() {
-      return value;
-    }
-
-    @Override
-    public String toString() {
-      return String.valueOf(value);
-    }
-    public static SessionStatusEnum fromValue(String input) {
-      for (SessionStatusEnum b : SessionStatusEnum.values()) {
-        if (b.value.equals(input)) {
-          return b;
-        }
-      }
-      return null;
-    }
-    public static class Adapter extends TypeAdapter<SessionStatusEnum> {
-      @Override
-      public void write(final JsonWriter jsonWriter, final SessionStatusEnum enumeration) throws IOException {
-        jsonWriter.value(String.valueOf(enumeration.getValue()));
-      }
-
-      @Override
-      public SessionStatusEnum read(final JsonReader jsonReader) throws IOException {
-        Object value = jsonReader.nextString();
-        return SessionStatusEnum.fromValue((String)(value));
-      }
-    }
-  }  @SerializedName("SessionStatus")
-  private SessionStatusEnum sessionStatus = null;
+  @SerializedName("SessionStatus")
+  private String sessionStatus = null;
 
   @SerializedName("TunnelCidr")
   private String tunnelCidr = null;
@@ -112,7 +69,7 @@ public class BgpInfoForDescribeVpnConnectionAttributesOutput {
     this.enableBgp = enableBgp;
   }
 
-  public BgpInfoForDescribeVpnConnectionAttributesOutput localAsn(Integer localAsn) {
+  public BgpInfoForDescribeVpnConnectionAttributesOutput localAsn(Long localAsn) {
     this.localAsn = localAsn;
     return this;
   }
@@ -122,11 +79,11 @@ public class BgpInfoForDescribeVpnConnectionAttributesOutput {
    * @return localAsn
   **/
   @Schema(description = "")
-  public Integer getLocalAsn() {
+  public Long getLocalAsn() {
     return localAsn;
   }
 
-  public void setLocalAsn(Integer localAsn) {
+  public void setLocalAsn(Long localAsn) {
     this.localAsn = localAsn;
   }
 
@@ -148,7 +105,7 @@ public class BgpInfoForDescribeVpnConnectionAttributesOutput {
     this.localBgpIp = localBgpIp;
   }
 
-  public BgpInfoForDescribeVpnConnectionAttributesOutput peerAsn(Integer peerAsn) {
+  public BgpInfoForDescribeVpnConnectionAttributesOutput peerAsn(Long peerAsn) {
     this.peerAsn = peerAsn;
     return this;
   }
@@ -158,11 +115,11 @@ public class BgpInfoForDescribeVpnConnectionAttributesOutput {
    * @return peerAsn
   **/
   @Schema(description = "")
-  public Integer getPeerAsn() {
+  public Long getPeerAsn() {
     return peerAsn;
   }
 
-  public void setPeerAsn(Integer peerAsn) {
+  public void setPeerAsn(Long peerAsn) {
     this.peerAsn = peerAsn;
   }
 
@@ -184,7 +141,7 @@ public class BgpInfoForDescribeVpnConnectionAttributesOutput {
     this.peerBgpIp = peerBgpIp;
   }
 
-  public BgpInfoForDescribeVpnConnectionAttributesOutput sessionStatus(SessionStatusEnum sessionStatus) {
+  public BgpInfoForDescribeVpnConnectionAttributesOutput sessionStatus(String sessionStatus) {
     this.sessionStatus = sessionStatus;
     return this;
   }
@@ -194,11 +151,11 @@ public class BgpInfoForDescribeVpnConnectionAttributesOutput {
    * @return sessionStatus
   **/
   @Schema(description = "")
-  public SessionStatusEnum getSessionStatus() {
+  public String getSessionStatus() {
     return sessionStatus;
   }
 
-  public void setSessionStatus(SessionStatusEnum sessionStatus) {
+  public void setSessionStatus(String sessionStatus) {
     this.sessionStatus = sessionStatus;
   }
 

@@ -53,6 +53,9 @@ public class DescribeVpnConnectionAttributesResponse extends com.volcengine.mode
   @SerializedName("BusinessStatus")
   private String businessStatus = null;
 
+  @SerializedName("CdtEnabled")
+  private Boolean cdtEnabled = null;
+
   @SerializedName("ConnectStatus")
   private String connectStatus = null;
 
@@ -70,6 +73,9 @@ public class DescribeVpnConnectionAttributesResponse extends com.volcengine.mode
 
   @SerializedName("DpdAction")
   private String dpdAction = null;
+
+  @SerializedName("DpdMode")
+  private String dpdMode = null;
 
   @SerializedName("DualTunnelEnabled")
   private Boolean dualTunnelEnabled = null;
@@ -237,6 +243,24 @@ public class DescribeVpnConnectionAttributesResponse extends com.volcengine.mode
     this.businessStatus = businessStatus;
   }
 
+  public DescribeVpnConnectionAttributesResponse cdtEnabled(Boolean cdtEnabled) {
+    this.cdtEnabled = cdtEnabled;
+    return this;
+  }
+
+   /**
+   * Get cdtEnabled
+   * @return cdtEnabled
+  **/
+  @Schema(description = "")
+  public Boolean isCdtEnabled() {
+    return cdtEnabled;
+  }
+
+  public void setCdtEnabled(Boolean cdtEnabled) {
+    this.cdtEnabled = cdtEnabled;
+  }
+
   public DescribeVpnConnectionAttributesResponse connectStatus(String connectStatus) {
     this.connectStatus = connectStatus;
     return this;
@@ -343,6 +367,24 @@ public class DescribeVpnConnectionAttributesResponse extends com.volcengine.mode
 
   public void setDpdAction(String dpdAction) {
     this.dpdAction = dpdAction;
+  }
+
+  public DescribeVpnConnectionAttributesResponse dpdMode(String dpdMode) {
+    this.dpdMode = dpdMode;
+    return this;
+  }
+
+   /**
+   * Get dpdMode
+   * @return dpdMode
+  **/
+  @Schema(description = "")
+  public String getDpdMode() {
+    return dpdMode;
+  }
+
+  public void setDpdMode(String dpdMode) {
+    this.dpdMode = dpdMode;
   }
 
   public DescribeVpnConnectionAttributesResponse dualTunnelEnabled(Boolean dualTunnelEnabled) {
@@ -855,12 +897,14 @@ public class DescribeVpnConnectionAttributesResponse extends com.volcengine.mode
         Objects.equals(this.attachType, describeVpnConnectionAttributesResponse.attachType) &&
         Objects.equals(this.bgpInfo, describeVpnConnectionAttributesResponse.bgpInfo) &&
         Objects.equals(this.businessStatus, describeVpnConnectionAttributesResponse.businessStatus) &&
+        Objects.equals(this.cdtEnabled, describeVpnConnectionAttributesResponse.cdtEnabled) &&
         Objects.equals(this.connectStatus, describeVpnConnectionAttributesResponse.connectStatus) &&
         Objects.equals(this.creationTime, describeVpnConnectionAttributesResponse.creationTime) &&
         Objects.equals(this.customerGatewayId, describeVpnConnectionAttributesResponse.customerGatewayId) &&
         Objects.equals(this.deletedTime, describeVpnConnectionAttributesResponse.deletedTime) &&
         Objects.equals(this.description, describeVpnConnectionAttributesResponse.description) &&
         Objects.equals(this.dpdAction, describeVpnConnectionAttributesResponse.dpdAction) &&
+        Objects.equals(this.dpdMode, describeVpnConnectionAttributesResponse.dpdMode) &&
         Objects.equals(this.dualTunnelEnabled, describeVpnConnectionAttributesResponse.dualTunnelEnabled) &&
         Objects.equals(this.enableTunnelsBgp, describeVpnConnectionAttributesResponse.enableTunnelsBgp) &&
         Objects.equals(this.healthCheckers, describeVpnConnectionAttributesResponse.healthCheckers) &&
@@ -890,7 +934,7 @@ public class DescribeVpnConnectionAttributesResponse extends com.volcengine.mode
 
   @Override
   public int hashCode() {
-    return Objects.hash(accountId, attachStatus, attachType, bgpInfo, businessStatus, connectStatus, creationTime, customerGatewayId, deletedTime, description, dpdAction, dualTunnelEnabled, enableTunnelsBgp, healthCheckers, ikeConfig, ipAddress, ipsecConfig, isBlocked, localSubnet, logEnabled, natTraversal, negotiateInstantly, overdueTime, projectName, remoteSubnet, requestId, spec, status, tags, transitRouterId, tunnelOptions, updateTime, vpnConnectionId, vpnConnectionName, vpnGatewayId, zoneId);
+    return Objects.hash(accountId, attachStatus, attachType, bgpInfo, businessStatus, cdtEnabled, connectStatus, creationTime, customerGatewayId, deletedTime, description, dpdAction, dpdMode, dualTunnelEnabled, enableTunnelsBgp, healthCheckers, ikeConfig, ipAddress, ipsecConfig, isBlocked, localSubnet, logEnabled, natTraversal, negotiateInstantly, overdueTime, projectName, remoteSubnet, requestId, spec, status, tags, transitRouterId, tunnelOptions, updateTime, vpnConnectionId, vpnConnectionName, vpnGatewayId, zoneId);
   }
 
 
@@ -904,12 +948,14 @@ public class DescribeVpnConnectionAttributesResponse extends com.volcengine.mode
     sb.append("    attachType: ").append(toIndentedString(attachType)).append("\n");
     sb.append("    bgpInfo: ").append(toIndentedString(bgpInfo)).append("\n");
     sb.append("    businessStatus: ").append(toIndentedString(businessStatus)).append("\n");
+    sb.append("    cdtEnabled: ").append(toIndentedString(cdtEnabled)).append("\n");
     sb.append("    connectStatus: ").append(toIndentedString(connectStatus)).append("\n");
     sb.append("    creationTime: ").append(toIndentedString(creationTime)).append("\n");
     sb.append("    customerGatewayId: ").append(toIndentedString(customerGatewayId)).append("\n");
     sb.append("    deletedTime: ").append(toIndentedString(deletedTime)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    dpdAction: ").append(toIndentedString(dpdAction)).append("\n");
+    sb.append("    dpdMode: ").append(toIndentedString(dpdMode)).append("\n");
     sb.append("    dualTunnelEnabled: ").append(toIndentedString(dualTunnelEnabled)).append("\n");
     sb.append("    enableTunnelsBgp: ").append(toIndentedString(enableTunnelsBgp)).append("\n");
     sb.append("    healthCheckers: ").append(toIndentedString(healthCheckers)).append("\n");

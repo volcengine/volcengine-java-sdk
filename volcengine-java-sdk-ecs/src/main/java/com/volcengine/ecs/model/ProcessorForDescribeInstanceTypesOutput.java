@@ -31,7 +31,7 @@ import javax.validation.Valid;
 
 public class ProcessorForDescribeInstanceTypesOutput {
   @SerializedName("BaseFrequency")
-  private Float baseFrequency = null;
+  private Double baseFrequency = null;
 
   @SerializedName("Cpus")
   private Integer cpus = null;
@@ -40,9 +40,9 @@ public class ProcessorForDescribeInstanceTypesOutput {
   private String model = null;
 
   @SerializedName("TurboFrequency")
-  private Float turboFrequency = null;
+  private Double turboFrequency = null;
 
-  public ProcessorForDescribeInstanceTypesOutput baseFrequency(Float baseFrequency) {
+  public ProcessorForDescribeInstanceTypesOutput baseFrequency(Double baseFrequency) {
     this.baseFrequency = baseFrequency;
     return this;
   }
@@ -52,11 +52,11 @@ public class ProcessorForDescribeInstanceTypesOutput {
    * @return baseFrequency
   **/
   @Schema(description = "")
-  public Float getBaseFrequency() {
+  public Double getBaseFrequency() {
     return baseFrequency;
   }
 
-  public void setBaseFrequency(Float baseFrequency) {
+  public void setBaseFrequency(Double baseFrequency) {
     this.baseFrequency = baseFrequency;
   }
 
@@ -96,7 +96,7 @@ public class ProcessorForDescribeInstanceTypesOutput {
     this.model = model;
   }
 
-  public ProcessorForDescribeInstanceTypesOutput turboFrequency(Float turboFrequency) {
+  public ProcessorForDescribeInstanceTypesOutput turboFrequency(Double turboFrequency) {
     this.turboFrequency = turboFrequency;
     return this;
   }
@@ -106,11 +106,11 @@ public class ProcessorForDescribeInstanceTypesOutput {
    * @return turboFrequency
   **/
   @Schema(description = "")
-  public Float getTurboFrequency() {
+  public Double getTurboFrequency() {
     return turboFrequency;
   }
 
-  public void setTurboFrequency(Float turboFrequency) {
+  public void setTurboFrequency(Double turboFrequency) {
     this.turboFrequency = turboFrequency;
   }
 

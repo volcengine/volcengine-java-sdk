@@ -37,7 +37,7 @@ public class CustomerGatewayForDescribeCustomerGatewaysOutput {
   private String accountId = null;
 
   @SerializedName("Asn")
-  private Integer asn = null;
+  private Long asn = null;
 
   @SerializedName("ConnectionCount")
   private Integer connectionCount = null;
@@ -90,7 +90,7 @@ public class CustomerGatewayForDescribeCustomerGatewaysOutput {
     this.accountId = accountId;
   }
 
-  public CustomerGatewayForDescribeCustomerGatewaysOutput asn(Integer asn) {
+  public CustomerGatewayForDescribeCustomerGatewaysOutput asn(Long asn) {
     this.asn = asn;
     return this;
   }
@@ -100,11 +100,11 @@ public class CustomerGatewayForDescribeCustomerGatewaysOutput {
    * @return asn
   **/
   @Schema(description = "")
-  public Integer getAsn() {
+  public Long getAsn() {
     return asn;
   }
 
-  public void setAsn(Integer asn) {
+  public void setAsn(Long asn) {
     this.asn = asn;
   }
 

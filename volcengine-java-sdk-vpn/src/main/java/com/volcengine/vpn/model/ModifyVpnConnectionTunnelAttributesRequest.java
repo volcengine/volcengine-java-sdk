@@ -89,6 +89,9 @@ public class ModifyVpnConnectionTunnelAttributesRequest {
   }  @SerializedName("DpdAction")
   private DpdActionEnum dpdAction = null;
 
+  @SerializedName("DpdMode")
+  private String dpdMode = null;
+
   @SerializedName("IkeConfig")
   private IkeConfigForModifyVpnConnectionTunnelAttributesInput ikeConfig = null;
 
@@ -157,6 +160,24 @@ public class ModifyVpnConnectionTunnelAttributesRequest {
 
   public void setDpdAction(DpdActionEnum dpdAction) {
     this.dpdAction = dpdAction;
+  }
+
+  public ModifyVpnConnectionTunnelAttributesRequest dpdMode(String dpdMode) {
+    this.dpdMode = dpdMode;
+    return this;
+  }
+
+   /**
+   * Get dpdMode
+   * @return dpdMode
+  **/
+  @Schema(description = "")
+  public String getDpdMode() {
+    return dpdMode;
+  }
+
+  public void setDpdMode(String dpdMode) {
+    this.dpdMode = dpdMode;
   }
 
   public ModifyVpnConnectionTunnelAttributesRequest ikeConfig(IkeConfigForModifyVpnConnectionTunnelAttributesInput ikeConfig) {
@@ -266,6 +287,7 @@ public class ModifyVpnConnectionTunnelAttributesRequest {
     return Objects.equals(this.bgPConfig, modifyVpnConnectionTunnelAttributesRequest.bgPConfig) &&
         Objects.equals(this.customerGatewayId, modifyVpnConnectionTunnelAttributesRequest.customerGatewayId) &&
         Objects.equals(this.dpdAction, modifyVpnConnectionTunnelAttributesRequest.dpdAction) &&
+        Objects.equals(this.dpdMode, modifyVpnConnectionTunnelAttributesRequest.dpdMode) &&
         Objects.equals(this.ikeConfig, modifyVpnConnectionTunnelAttributesRequest.ikeConfig) &&
         Objects.equals(this.ipsecConfig, modifyVpnConnectionTunnelAttributesRequest.ipsecConfig) &&
         Objects.equals(this.natTraversal, modifyVpnConnectionTunnelAttributesRequest.natTraversal) &&
@@ -275,7 +297,7 @@ public class ModifyVpnConnectionTunnelAttributesRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(bgPConfig, customerGatewayId, dpdAction, ikeConfig, ipsecConfig, natTraversal, tunnelId, vpnConnectionId);
+    return Objects.hash(bgPConfig, customerGatewayId, dpdAction, dpdMode, ikeConfig, ipsecConfig, natTraversal, tunnelId, vpnConnectionId);
   }
 
 
@@ -287,6 +309,7 @@ public class ModifyVpnConnectionTunnelAttributesRequest {
     sb.append("    bgPConfig: ").append(toIndentedString(bgPConfig)).append("\n");
     sb.append("    customerGatewayId: ").append(toIndentedString(customerGatewayId)).append("\n");
     sb.append("    dpdAction: ").append(toIndentedString(dpdAction)).append("\n");
+    sb.append("    dpdMode: ").append(toIndentedString(dpdMode)).append("\n");
     sb.append("    ikeConfig: ").append(toIndentedString(ikeConfig)).append("\n");
     sb.append("    ipsecConfig: ").append(toIndentedString(ipsecConfig)).append("\n");
     sb.append("    natTraversal: ").append(toIndentedString(natTraversal)).append("\n");

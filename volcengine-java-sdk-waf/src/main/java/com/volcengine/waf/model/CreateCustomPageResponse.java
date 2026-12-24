@@ -85,12 +85,13 @@ public class CreateCustomPageResponse extends com.volcengine.model.AbstractRespo
     }
     CreateCustomPageResponse createCustomPageResponse = (CreateCustomPageResponse) o;
     return Objects.equals(this.id, createCustomPageResponse.id) &&
+        Objects.equals(this.responseMetadata, createCustomPageResponse.responseMetadata) &&
         Objects.equals(this.result, createCustomPageResponse.result);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, result);
+    return Objects.hash(id, responseMetadata, result);
   }
 
 
@@ -100,6 +101,7 @@ public class CreateCustomPageResponse extends com.volcengine.model.AbstractRespo
     sb.append("class CreateCustomPageResponse {\n");
     
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
+    sb.append("    responseMetadata: ").append(toIndentedString(responseMetadata)).append("\n");
     sb.append("    result: ").append(toIndentedString(result)).append("\n");
     sb.append("}");
     return sb.toString();

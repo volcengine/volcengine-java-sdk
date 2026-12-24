@@ -109,10 +109,10 @@ public class ItemForGetPostEngagementOutput {
    /**
    * Get status
    * minimum: 0
-   * maximum: 4
+   * maximum: 5
    * @return status
   **/
- @Min(0) @Max(4)  @Schema(description = "")
+ @Min(0) @Max(5)  @Schema(description = "")
   public Integer getStatus() {
     return status;
   }

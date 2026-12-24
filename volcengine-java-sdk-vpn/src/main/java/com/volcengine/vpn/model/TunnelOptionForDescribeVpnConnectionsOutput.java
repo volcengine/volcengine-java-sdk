@@ -19,9 +19,9 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
-import com.volcengine.vpn.model.BgpInfoForDescribeVpnConnectionsOutput;
 import com.volcengine.vpn.model.IkeConfigForDescribeVpnConnectionsOutput;
 import com.volcengine.vpn.model.IpsecConfigForDescribeVpnConnectionsOutput;
+import com.volcengine.vpn.model.TunnelBgpInfoForDescribeVpnConnectionsOutput;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.IOException;
 import javax.validation.constraints.*;
@@ -42,6 +42,9 @@ public class TunnelOptionForDescribeVpnConnectionsOutput {
   @SerializedName("DpdAction")
   private String dpdAction = null;
 
+  @SerializedName("DpdMode")
+  private String dpdMode = null;
+
   @SerializedName("IkeConfig")
   private IkeConfigForDescribeVpnConnectionsOutput ikeConfig = null;
 
@@ -55,7 +58,7 @@ public class TunnelOptionForDescribeVpnConnectionsOutput {
   private String role = null;
 
   @SerializedName("TunnelBgpInfo")
-  private BgpInfoForDescribeVpnConnectionsOutput tunnelBgpInfo = null;
+  private TunnelBgpInfoForDescribeVpnConnectionsOutput tunnelBgpInfo = null;
 
   @SerializedName("TunnelId")
   private String tunnelId = null;
@@ -112,6 +115,24 @@ public class TunnelOptionForDescribeVpnConnectionsOutput {
 
   public void setDpdAction(String dpdAction) {
     this.dpdAction = dpdAction;
+  }
+
+  public TunnelOptionForDescribeVpnConnectionsOutput dpdMode(String dpdMode) {
+    this.dpdMode = dpdMode;
+    return this;
+  }
+
+   /**
+   * Get dpdMode
+   * @return dpdMode
+  **/
+  @Schema(description = "")
+  public String getDpdMode() {
+    return dpdMode;
+  }
+
+  public void setDpdMode(String dpdMode) {
+    this.dpdMode = dpdMode;
   }
 
   public TunnelOptionForDescribeVpnConnectionsOutput ikeConfig(IkeConfigForDescribeVpnConnectionsOutput ikeConfig) {
@@ -188,7 +209,7 @@ public class TunnelOptionForDescribeVpnConnectionsOutput {
     this.role = role;
   }
 
-  public TunnelOptionForDescribeVpnConnectionsOutput tunnelBgpInfo(BgpInfoForDescribeVpnConnectionsOutput tunnelBgpInfo) {
+  public TunnelOptionForDescribeVpnConnectionsOutput tunnelBgpInfo(TunnelBgpInfoForDescribeVpnConnectionsOutput tunnelBgpInfo) {
     this.tunnelBgpInfo = tunnelBgpInfo;
     return this;
   }
@@ -199,11 +220,11 @@ public class TunnelOptionForDescribeVpnConnectionsOutput {
   **/
   @Valid
   @Schema(description = "")
-  public BgpInfoForDescribeVpnConnectionsOutput getTunnelBgpInfo() {
+  public TunnelBgpInfoForDescribeVpnConnectionsOutput getTunnelBgpInfo() {
     return tunnelBgpInfo;
   }
 
-  public void setTunnelBgpInfo(BgpInfoForDescribeVpnConnectionsOutput tunnelBgpInfo) {
+  public void setTunnelBgpInfo(TunnelBgpInfoForDescribeVpnConnectionsOutput tunnelBgpInfo) {
     this.tunnelBgpInfo = tunnelBgpInfo;
   }
 
@@ -238,6 +259,7 @@ public class TunnelOptionForDescribeVpnConnectionsOutput {
     return Objects.equals(this.connectStatus, tunnelOptionForDescribeVpnConnectionsOutput.connectStatus) &&
         Objects.equals(this.customerGatewayId, tunnelOptionForDescribeVpnConnectionsOutput.customerGatewayId) &&
         Objects.equals(this.dpdAction, tunnelOptionForDescribeVpnConnectionsOutput.dpdAction) &&
+        Objects.equals(this.dpdMode, tunnelOptionForDescribeVpnConnectionsOutput.dpdMode) &&
         Objects.equals(this.ikeConfig, tunnelOptionForDescribeVpnConnectionsOutput.ikeConfig) &&
         Objects.equals(this.ipsecConfig, tunnelOptionForDescribeVpnConnectionsOutput.ipsecConfig) &&
         Objects.equals(this.natTraversal, tunnelOptionForDescribeVpnConnectionsOutput.natTraversal) &&
@@ -248,7 +270,7 @@ public class TunnelOptionForDescribeVpnConnectionsOutput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(connectStatus, customerGatewayId, dpdAction, ikeConfig, ipsecConfig, natTraversal, role, tunnelBgpInfo, tunnelId);
+    return Objects.hash(connectStatus, customerGatewayId, dpdAction, dpdMode, ikeConfig, ipsecConfig, natTraversal, role, tunnelBgpInfo, tunnelId);
   }
 
 
@@ -260,6 +282,7 @@ public class TunnelOptionForDescribeVpnConnectionsOutput {
     sb.append("    connectStatus: ").append(toIndentedString(connectStatus)).append("\n");
     sb.append("    customerGatewayId: ").append(toIndentedString(customerGatewayId)).append("\n");
     sb.append("    dpdAction: ").append(toIndentedString(dpdAction)).append("\n");
+    sb.append("    dpdMode: ").append(toIndentedString(dpdMode)).append("\n");
     sb.append("    ikeConfig: ").append(toIndentedString(ikeConfig)).append("\n");
     sb.append("    ipsecConfig: ").append(toIndentedString(ipsecConfig)).append("\n");
     sb.append("    natTraversal: ").append(toIndentedString(natTraversal)).append("\n");

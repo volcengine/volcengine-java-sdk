@@ -48,6 +48,9 @@ public class DescribeVpnGatewayAttributesResponse extends com.volcengine.model.A
   @SerializedName("BusinessStatus")
   private String businessStatus = null;
 
+  @SerializedName("CdtEnabled")
+  private Boolean cdtEnabled = null;
+
   @SerializedName("ConnectionCount")
   private Integer connectionCount = null;
 
@@ -220,6 +223,24 @@ public class DescribeVpnGatewayAttributesResponse extends com.volcengine.model.A
 
   public void setBusinessStatus(String businessStatus) {
     this.businessStatus = businessStatus;
+  }
+
+  public DescribeVpnGatewayAttributesResponse cdtEnabled(Boolean cdtEnabled) {
+    this.cdtEnabled = cdtEnabled;
+    return this;
+  }
+
+   /**
+   * Get cdtEnabled
+   * @return cdtEnabled
+  **/
+  @Schema(description = "")
+  public Boolean isCdtEnabled() {
+    return cdtEnabled;
+  }
+
+  public void setCdtEnabled(Boolean cdtEnabled) {
+    this.cdtEnabled = cdtEnabled;
   }
 
   public DescribeVpnGatewayAttributesResponse connectionCount(Integer connectionCount) {
@@ -750,6 +771,7 @@ public class DescribeVpnGatewayAttributesResponse extends com.volcengine.model.A
         Objects.equals(this.bandwidth, describeVpnGatewayAttributesResponse.bandwidth) &&
         Objects.equals(this.billingType, describeVpnGatewayAttributesResponse.billingType) &&
         Objects.equals(this.businessStatus, describeVpnGatewayAttributesResponse.businessStatus) &&
+        Objects.equals(this.cdtEnabled, describeVpnGatewayAttributesResponse.cdtEnabled) &&
         Objects.equals(this.connectionCount, describeVpnGatewayAttributesResponse.connectionCount) &&
         Objects.equals(this.creationTime, describeVpnGatewayAttributesResponse.creationTime) &&
         Objects.equals(this.deletedTime, describeVpnGatewayAttributesResponse.deletedTime) &&
@@ -782,7 +804,7 @@ public class DescribeVpnGatewayAttributesResponse extends com.volcengine.model.A
 
   @Override
   public int hashCode() {
-    return Objects.hash(accountId, asn, bandwidth, billingType, businessStatus, connectionCount, creationTime, deletedTime, description, dualTunnelEnabled, expiredTime, ipAddress, ipStackType, ipVersion, ipsecEnabled, isBlocked, lockReason, overdueTime, projectName, requestId, routeCount, secondaryIpAddress, secondarySubnetId, sslEnabled, sslMaxConnection, sslMaxConnections, status, subnetId, tags, updateTime, vpcId, vpnGatewayId, vpnGatewayName);
+    return Objects.hash(accountId, asn, bandwidth, billingType, businessStatus, cdtEnabled, connectionCount, creationTime, deletedTime, description, dualTunnelEnabled, expiredTime, ipAddress, ipStackType, ipVersion, ipsecEnabled, isBlocked, lockReason, overdueTime, projectName, requestId, routeCount, secondaryIpAddress, secondarySubnetId, sslEnabled, sslMaxConnection, sslMaxConnections, status, subnetId, tags, updateTime, vpcId, vpnGatewayId, vpnGatewayName);
   }
 
 
@@ -796,6 +818,7 @@ public class DescribeVpnGatewayAttributesResponse extends com.volcengine.model.A
     sb.append("    bandwidth: ").append(toIndentedString(bandwidth)).append("\n");
     sb.append("    billingType: ").append(toIndentedString(billingType)).append("\n");
     sb.append("    businessStatus: ").append(toIndentedString(businessStatus)).append("\n");
+    sb.append("    cdtEnabled: ").append(toIndentedString(cdtEnabled)).append("\n");
     sb.append("    connectionCount: ").append(toIndentedString(connectionCount)).append("\n");
     sb.append("    creationTime: ").append(toIndentedString(creationTime)).append("\n");
     sb.append("    deletedTime: ").append(toIndentedString(deletedTime)).append("\n");

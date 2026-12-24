@@ -173,6 +173,9 @@ public class CertificateGetInstanceListRequest {
   }  @SerializedName("Status")
   private List<StatusEnum> status = null;
 
+  @SerializedName("SubscriptionId")
+  private String subscriptionId = null;
+
   @SerializedName("Tag")
   private String tag = null;
 
@@ -411,6 +414,24 @@ public class CertificateGetInstanceListRequest {
     this.status = status;
   }
 
+  public CertificateGetInstanceListRequest subscriptionId(String subscriptionId) {
+    this.subscriptionId = subscriptionId;
+    return this;
+  }
+
+   /**
+   * Get subscriptionId
+   * @return subscriptionId
+  **/
+  @Schema(description = "")
+  public String getSubscriptionId() {
+    return subscriptionId;
+  }
+
+  public void setSubscriptionId(String subscriptionId) {
+    this.subscriptionId = subscriptionId;
+  }
+
   public CertificateGetInstanceListRequest tag(String tag) {
     this.tag = tag;
     return this;
@@ -478,13 +499,14 @@ public class CertificateGetInstanceListRequest {
         Objects.equals(this.pageSize, certificateGetInstanceListRequest.pageSize) &&
         Objects.equals(this.projectName, certificateGetInstanceListRequest.projectName) &&
         Objects.equals(this.status, certificateGetInstanceListRequest.status) &&
+        Objects.equals(this.subscriptionId, certificateGetInstanceListRequest.subscriptionId) &&
         Objects.equals(this.tag, certificateGetInstanceListRequest.tag) &&
         Objects.equals(this.tagFilters, certificateGetInstanceListRequest.tagFilters);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(certificateExpireAfter, certificateExpireBefore, commonName, domain, instanceIds, instanceType, isRevoked, isValid, pageNumber, pageSize, projectName, status, tag, tagFilters);
+    return Objects.hash(certificateExpireAfter, certificateExpireBefore, commonName, domain, instanceIds, instanceType, isRevoked, isValid, pageNumber, pageSize, projectName, status, subscriptionId, tag, tagFilters);
   }
 
 
@@ -505,6 +527,7 @@ public class CertificateGetInstanceListRequest {
     sb.append("    pageSize: ").append(toIndentedString(pageSize)).append("\n");
     sb.append("    projectName: ").append(toIndentedString(projectName)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append("    subscriptionId: ").append(toIndentedString(subscriptionId)).append("\n");
     sb.append("    tag: ").append(toIndentedString(tag)).append("\n");
     sb.append("    tagFilters: ").append(toIndentedString(tagFilters)).append("\n");
     sb.append("}");
