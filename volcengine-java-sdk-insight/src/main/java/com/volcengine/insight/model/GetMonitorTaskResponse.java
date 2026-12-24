@@ -56,8 +56,8 @@ public class GetMonitorTaskResponse extends com.volcengine.model.AbstractRespons
   @SerializedName("TaskStatus")
   private Integer taskStatus = null;
 
-  @SerializedName("Version")
-  private String version = null;
+  @SerializedName("versionInfo")
+  private String versionInfo = null;
 
   public GetMonitorTaskResponse backfill(BackfillForGetMonitorTaskOutput backfill) {
     this.backfill = backfill;
@@ -205,22 +205,22 @@ public class GetMonitorTaskResponse extends com.volcengine.model.AbstractRespons
     this.taskStatus = taskStatus;
   }
 
-  public GetMonitorTaskResponse version(String version) {
-    this.version = version;
+  public GetMonitorTaskResponse versionInfo(String versionInfo) {
+    this.versionInfo = versionInfo;
     return this;
   }
 
    /**
-   * Get version
-   * @return version
+   * Get versionInfo
+   * @return versionInfo
   **/
   @Schema(description = "")
-  public String getVersion() {
-    return version;
+  public String getVersionInfo() {
+    return versionInfo;
   }
 
-  public void setVersion(String version) {
-    this.version = version;
+  public void setVersionInfo(String versionInfo) {
+    this.versionInfo = versionInfo;
   }
 
 
@@ -241,12 +241,12 @@ public class GetMonitorTaskResponse extends com.volcengine.model.AbstractRespons
         Objects.equals(this.source, getMonitorTaskResponse.source) &&
         Objects.equals(this.taskID, getMonitorTaskResponse.taskID) &&
         Objects.equals(this.taskStatus, getMonitorTaskResponse.taskStatus) &&
-        Objects.equals(this.version, getMonitorTaskResponse.version);
+        Objects.equals(this.versionInfo, getMonitorTaskResponse.versionInfo);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(backfill, config, createdAt, modifyAt, name, source, taskID, taskStatus, version);
+    return Objects.hash(backfill, config, createdAt, modifyAt, name, source, taskID, taskStatus, versionInfo);
   }
 
 
@@ -263,7 +263,7 @@ public class GetMonitorTaskResponse extends com.volcengine.model.AbstractRespons
     sb.append("    source: ").append(toIndentedString(source)).append("\n");
     sb.append("    taskID: ").append(toIndentedString(taskID)).append("\n");
     sb.append("    taskStatus: ").append(toIndentedString(taskStatus)).append("\n");
-    sb.append("    version: ").append(toIndentedString(version)).append("\n");
+    sb.append("    versionInfo: ").append(toIndentedString(versionInfo)).append("\n");
     sb.append("}");
     return sb.toString();
   }

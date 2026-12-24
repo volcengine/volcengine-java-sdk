@@ -26,21 +26,21 @@ import java.util.List;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
- * KeywordForUpdateMonitorTaskConfigInput
+ * KeywordGroupForCreateMonitorTaskInput
  */
 
 
 
-public class KeywordForUpdateMonitorTaskConfigInput {
+public class KeywordGroupForCreateMonitorTaskInput {
   @SerializedName("Keywords")
   private List<String> keywords = null;
 
-  public KeywordForUpdateMonitorTaskConfigInput keywords(List<String> keywords) {
+  public KeywordGroupForCreateMonitorTaskInput keywords(List<String> keywords) {
     this.keywords = keywords;
     return this;
   }
 
-  public KeywordForUpdateMonitorTaskConfigInput addKeywordsItem(String keywordsItem) {
+  public KeywordGroupForCreateMonitorTaskInput addKeywordsItem(String keywordsItem) {
     if (this.keywords == null) {
       this.keywords = new ArrayList<String>();
     }
@@ -70,8 +70,8 @@ public class KeywordForUpdateMonitorTaskConfigInput {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    KeywordForUpdateMonitorTaskConfigInput keywordForUpdateMonitorTaskConfigInput = (KeywordForUpdateMonitorTaskConfigInput) o;
-    return Objects.equals(this.keywords, keywordForUpdateMonitorTaskConfigInput.keywords);
+    KeywordGroupForCreateMonitorTaskInput keywordGroupForCreateMonitorTaskInput = (KeywordGroupForCreateMonitorTaskInput) o;
+    return Objects.equals(this.keywords, keywordGroupForCreateMonitorTaskInput.keywords);
   }
 
   @Override
@@ -83,7 +83,7 @@ public class KeywordForUpdateMonitorTaskConfigInput {
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class KeywordForUpdateMonitorTaskConfigInput {\n");
+    sb.append("class KeywordGroupForCreateMonitorTaskInput {\n");
     
     sb.append("    keywords: ").append(toIndentedString(keywords)).append("\n");
     sb.append("}");

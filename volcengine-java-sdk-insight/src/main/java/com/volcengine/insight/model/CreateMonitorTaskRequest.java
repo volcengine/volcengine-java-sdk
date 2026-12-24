@@ -40,8 +40,8 @@ public class CreateMonitorTaskRequest {
   @SerializedName("Name")
   private String name = null;
 
-  @SerializedName("Version")
-  private String version = null;
+  @SerializedName("versionInfo")
+  private String versionInfo = null;
 
   public CreateMonitorTaskRequest clientToken(String clientToken) {
     this.clientToken = clientToken;
@@ -91,7 +91,7 @@ public class CreateMonitorTaskRequest {
    * @return name
   **/
   @NotNull
- @Size(max=254)  @Schema(required = true, description = "")
+ @Size(min=1,max=128)  @Schema(required = true, description = "")
   public String getName() {
     return name;
   }
@@ -100,22 +100,22 @@ public class CreateMonitorTaskRequest {
     this.name = name;
   }
 
-  public CreateMonitorTaskRequest version(String version) {
-    this.version = version;
+  public CreateMonitorTaskRequest versionInfo(String versionInfo) {
+    this.versionInfo = versionInfo;
     return this;
   }
 
    /**
-   * Get version
-   * @return version
+   * Get versionInfo
+   * @return versionInfo
   **/
  @Size(max=128)  @Schema(description = "")
-  public String getVersion() {
-    return version;
+  public String getVersionInfo() {
+    return versionInfo;
   }
 
-  public void setVersion(String version) {
-    this.version = version;
+  public void setVersionInfo(String versionInfo) {
+    this.versionInfo = versionInfo;
   }
 
 
@@ -131,12 +131,12 @@ public class CreateMonitorTaskRequest {
     return Objects.equals(this.clientToken, createMonitorTaskRequest.clientToken) &&
         Objects.equals(this.config, createMonitorTaskRequest.config) &&
         Objects.equals(this.name, createMonitorTaskRequest.name) &&
-        Objects.equals(this.version, createMonitorTaskRequest.version);
+        Objects.equals(this.versionInfo, createMonitorTaskRequest.versionInfo);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientToken, config, name, version);
+    return Objects.hash(clientToken, config, name, versionInfo);
   }
 
 
@@ -148,7 +148,7 @@ public class CreateMonitorTaskRequest {
     sb.append("    clientToken: ").append(toIndentedString(clientToken)).append("\n");
     sb.append("    config: ").append(toIndentedString(config)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
-    sb.append("    version: ").append(toIndentedString(version)).append("\n");
+    sb.append("    versionInfo: ").append(toIndentedString(versionInfo)).append("\n");
     sb.append("}");
     return sb.toString();
   }

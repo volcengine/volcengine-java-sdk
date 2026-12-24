@@ -36,8 +36,8 @@ public class UpdateMonitorTaskConfigResponse extends com.volcengine.model.Abstra
   @SerializedName("TaskID")
   private Long taskID = null;
 
-  @SerializedName("Version")
-  private String version = null;
+  @SerializedName("versionInfo")
+  private String versionInfo = null;
 
   public UpdateMonitorTaskConfigResponse modifyAt(Long modifyAt) {
     this.modifyAt = modifyAt;
@@ -75,22 +75,22 @@ public class UpdateMonitorTaskConfigResponse extends com.volcengine.model.Abstra
     this.taskID = taskID;
   }
 
-  public UpdateMonitorTaskConfigResponse version(String version) {
-    this.version = version;
+  public UpdateMonitorTaskConfigResponse versionInfo(String versionInfo) {
+    this.versionInfo = versionInfo;
     return this;
   }
 
    /**
-   * Get version
-   * @return version
+   * Get versionInfo
+   * @return versionInfo
   **/
   @Schema(description = "")
-  public String getVersion() {
-    return version;
+  public String getVersionInfo() {
+    return versionInfo;
   }
 
-  public void setVersion(String version) {
-    this.version = version;
+  public void setVersionInfo(String versionInfo) {
+    this.versionInfo = versionInfo;
   }
 
 
@@ -105,12 +105,12 @@ public class UpdateMonitorTaskConfigResponse extends com.volcengine.model.Abstra
     UpdateMonitorTaskConfigResponse updateMonitorTaskConfigResponse = (UpdateMonitorTaskConfigResponse) o;
     return Objects.equals(this.modifyAt, updateMonitorTaskConfigResponse.modifyAt) &&
         Objects.equals(this.taskID, updateMonitorTaskConfigResponse.taskID) &&
-        Objects.equals(this.version, updateMonitorTaskConfigResponse.version);
+        Objects.equals(this.versionInfo, updateMonitorTaskConfigResponse.versionInfo);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(modifyAt, taskID, version);
+    return Objects.hash(modifyAt, taskID, versionInfo);
   }
 
 
@@ -121,7 +121,7 @@ public class UpdateMonitorTaskConfigResponse extends com.volcengine.model.Abstra
     
     sb.append("    modifyAt: ").append(toIndentedString(modifyAt)).append("\n");
     sb.append("    taskID: ").append(toIndentedString(taskID)).append("\n");
-    sb.append("    version: ").append(toIndentedString(version)).append("\n");
+    sb.append("    versionInfo: ").append(toIndentedString(versionInfo)).append("\n");
     sb.append("}");
     return sb.toString();
   }

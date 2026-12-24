@@ -39,8 +39,8 @@ public class CreateMonitorTaskResponse extends com.volcengine.model.AbstractResp
   @SerializedName("TaskStatus")
   private Integer taskStatus = null;
 
-  @SerializedName("Version")
-  private String version = null;
+  @SerializedName("versionInfo")
+  private String versionInfo = null;
 
   public CreateMonitorTaskResponse createdAt(Long createdAt) {
     this.createdAt = createdAt;
@@ -96,22 +96,22 @@ public class CreateMonitorTaskResponse extends com.volcengine.model.AbstractResp
     this.taskStatus = taskStatus;
   }
 
-  public CreateMonitorTaskResponse version(String version) {
-    this.version = version;
+  public CreateMonitorTaskResponse versionInfo(String versionInfo) {
+    this.versionInfo = versionInfo;
     return this;
   }
 
    /**
-   * Get version
-   * @return version
+   * Get versionInfo
+   * @return versionInfo
   **/
   @Schema(description = "")
-  public String getVersion() {
-    return version;
+  public String getVersionInfo() {
+    return versionInfo;
   }
 
-  public void setVersion(String version) {
-    this.version = version;
+  public void setVersionInfo(String versionInfo) {
+    this.versionInfo = versionInfo;
   }
 
 
@@ -127,12 +127,12 @@ public class CreateMonitorTaskResponse extends com.volcengine.model.AbstractResp
     return Objects.equals(this.createdAt, createMonitorTaskResponse.createdAt) &&
         Objects.equals(this.taskID, createMonitorTaskResponse.taskID) &&
         Objects.equals(this.taskStatus, createMonitorTaskResponse.taskStatus) &&
-        Objects.equals(this.version, createMonitorTaskResponse.version);
+        Objects.equals(this.versionInfo, createMonitorTaskResponse.versionInfo);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(createdAt, taskID, taskStatus, version);
+    return Objects.hash(createdAt, taskID, taskStatus, versionInfo);
   }
 
 
@@ -144,7 +144,7 @@ public class CreateMonitorTaskResponse extends com.volcengine.model.AbstractResp
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    taskID: ").append(toIndentedString(taskID)).append("\n");
     sb.append("    taskStatus: ").append(toIndentedString(taskStatus)).append("\n");
-    sb.append("    version: ").append(toIndentedString(version)).append("\n");
+    sb.append("    versionInfo: ").append(toIndentedString(versionInfo)).append("\n");
     sb.append("}");
     return sb.toString();
   }

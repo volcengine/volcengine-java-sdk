@@ -21,7 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import com.volcengine.insight.model.AuthorForUpdateMonitorTaskConfigInput;
 import com.volcengine.insight.model.JudgeForUpdateMonitorTaskConfigInput;
-import com.volcengine.insight.model.KeywordForUpdateMonitorTaskConfigInput;
+import com.volcengine.insight.model.KeywordGroupForUpdateMonitorTaskConfigInput;
 import com.volcengine.insight.model.MonitorScopeForUpdateMonitorTaskConfigInput;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.IOException;
@@ -48,8 +48,8 @@ public class ConfigForUpdateMonitorTaskConfigInput {
   @SerializedName("Judge")
   private JudgeForUpdateMonitorTaskConfigInput judge = null;
 
-  @SerializedName("Keywords")
-  private List<KeywordForUpdateMonitorTaskConfigInput> keywords = null;
+  @SerializedName("KeywordGroups")
+  private List<KeywordGroupForUpdateMonitorTaskConfigInput> keywordGroups = null;
 
   @SerializedName("MonitorScope")
   private MonitorScopeForUpdateMonitorTaskConfigInput monitorScope = null;
@@ -147,31 +147,31 @@ public class ConfigForUpdateMonitorTaskConfigInput {
     this.judge = judge;
   }
 
-  public ConfigForUpdateMonitorTaskConfigInput keywords(List<KeywordForUpdateMonitorTaskConfigInput> keywords) {
-    this.keywords = keywords;
+  public ConfigForUpdateMonitorTaskConfigInput keywordGroups(List<KeywordGroupForUpdateMonitorTaskConfigInput> keywordGroups) {
+    this.keywordGroups = keywordGroups;
     return this;
   }
 
-  public ConfigForUpdateMonitorTaskConfigInput addKeywordsItem(KeywordForUpdateMonitorTaskConfigInput keywordsItem) {
-    if (this.keywords == null) {
-      this.keywords = new ArrayList<KeywordForUpdateMonitorTaskConfigInput>();
+  public ConfigForUpdateMonitorTaskConfigInput addKeywordGroupsItem(KeywordGroupForUpdateMonitorTaskConfigInput keywordGroupsItem) {
+    if (this.keywordGroups == null) {
+      this.keywordGroups = new ArrayList<KeywordGroupForUpdateMonitorTaskConfigInput>();
     }
-    this.keywords.add(keywordsItem);
+    this.keywordGroups.add(keywordGroupsItem);
     return this;
   }
 
    /**
-   * Get keywords
-   * @return keywords
+   * Get keywordGroups
+   * @return keywordGroups
   **/
   @Valid
   @Schema(description = "")
-  public List<KeywordForUpdateMonitorTaskConfigInput> getKeywords() {
-    return keywords;
+  public List<KeywordGroupForUpdateMonitorTaskConfigInput> getKeywordGroups() {
+    return keywordGroups;
   }
 
-  public void setKeywords(List<KeywordForUpdateMonitorTaskConfigInput> keywords) {
-    this.keywords = keywords;
+  public void setKeywordGroups(List<KeywordGroupForUpdateMonitorTaskConfigInput> keywordGroups) {
+    this.keywordGroups = keywordGroups;
   }
 
   public ConfigForUpdateMonitorTaskConfigInput monitorScope(MonitorScopeForUpdateMonitorTaskConfigInput monitorScope) {
@@ -225,14 +225,14 @@ public class ConfigForUpdateMonitorTaskConfigInput {
         Objects.equals(this.authors, configForUpdateMonitorTaskConfigInput.authors) &&
         Objects.equals(this.excludeKeywords, configForUpdateMonitorTaskConfigInput.excludeKeywords) &&
         Objects.equals(this.judge, configForUpdateMonitorTaskConfigInput.judge) &&
-        Objects.equals(this.keywords, configForUpdateMonitorTaskConfigInput.keywords) &&
+        Objects.equals(this.keywordGroups, configForUpdateMonitorTaskConfigInput.keywordGroups) &&
         Objects.equals(this.monitorScope, configForUpdateMonitorTaskConfigInput.monitorScope) &&
         Objects.equals(this.relevanceRule, configForUpdateMonitorTaskConfigInput.relevanceRule);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(aim, authors, excludeKeywords, judge, keywords, monitorScope, relevanceRule);
+    return Objects.hash(aim, authors, excludeKeywords, judge, keywordGroups, monitorScope, relevanceRule);
   }
 
 
@@ -245,7 +245,7 @@ public class ConfigForUpdateMonitorTaskConfigInput {
     sb.append("    authors: ").append(toIndentedString(authors)).append("\n");
     sb.append("    excludeKeywords: ").append(toIndentedString(excludeKeywords)).append("\n");
     sb.append("    judge: ").append(toIndentedString(judge)).append("\n");
-    sb.append("    keywords: ").append(toIndentedString(keywords)).append("\n");
+    sb.append("    keywordGroups: ").append(toIndentedString(keywordGroups)).append("\n");
     sb.append("    monitorScope: ").append(toIndentedString(monitorScope)).append("\n");
     sb.append("    relevanceRule: ").append(toIndentedString(relevanceRule)).append("\n");
     sb.append("}");
