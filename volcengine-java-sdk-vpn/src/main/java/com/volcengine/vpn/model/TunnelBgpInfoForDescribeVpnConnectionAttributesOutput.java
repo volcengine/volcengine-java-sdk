@@ -30,89 +30,25 @@ import javax.validation.Valid;
 
 
 public class TunnelBgpInfoForDescribeVpnConnectionAttributesOutput {
-  @SerializedName("EnableBgp")
-  private Boolean enableBgp = null;
-
   @SerializedName("LocalAsn")
-  private Integer localAsn = null;
+  private Long localAsn = null;
 
   @SerializedName("LocalBgpIp")
   private String localBgpIp = null;
 
   @SerializedName("PeerAsn")
-  private Integer peerAsn = null;
+  private Long peerAsn = null;
 
   @SerializedName("PeerBgpIp")
   private String peerBgpIp = null;
 
-  /**
-   * Gets or Sets sessionStatus
-   */
-  @JsonAdapter(SessionStatusEnum.Adapter.class)
-  public enum SessionStatusEnum {
-    @SerializedName("Up")
-    UP("Up"),
-    @SerializedName(" Down")
-    _DOWN(" Down");
-
-    private String value;
-
-    SessionStatusEnum(String value) {
-      this.value = value;
-    }
-    public String getValue() {
-      return value;
-    }
-
-    @Override
-    public String toString() {
-      return String.valueOf(value);
-    }
-    public static SessionStatusEnum fromValue(String input) {
-      for (SessionStatusEnum b : SessionStatusEnum.values()) {
-        if (b.value.equals(input)) {
-          return b;
-        }
-      }
-      return null;
-    }
-    public static class Adapter extends TypeAdapter<SessionStatusEnum> {
-      @Override
-      public void write(final JsonWriter jsonWriter, final SessionStatusEnum enumeration) throws IOException {
-        jsonWriter.value(String.valueOf(enumeration.getValue()));
-      }
-
-      @Override
-      public SessionStatusEnum read(final JsonReader jsonReader) throws IOException {
-        Object value = jsonReader.nextString();
-        return SessionStatusEnum.fromValue((String)(value));
-      }
-    }
-  }  @SerializedName("SessionStatus")
-  private SessionStatusEnum sessionStatus = null;
+  @SerializedName("SessionStatus")
+  private String sessionStatus = null;
 
   @SerializedName("TunnelCidr")
   private String tunnelCidr = null;
 
-  public TunnelBgpInfoForDescribeVpnConnectionAttributesOutput enableBgp(Boolean enableBgp) {
-    this.enableBgp = enableBgp;
-    return this;
-  }
-
-   /**
-   * Get enableBgp
-   * @return enableBgp
-  **/
-  @Schema(description = "")
-  public Boolean isEnableBgp() {
-    return enableBgp;
-  }
-
-  public void setEnableBgp(Boolean enableBgp) {
-    this.enableBgp = enableBgp;
-  }
-
-  public TunnelBgpInfoForDescribeVpnConnectionAttributesOutput localAsn(Integer localAsn) {
+  public TunnelBgpInfoForDescribeVpnConnectionAttributesOutput localAsn(Long localAsn) {
     this.localAsn = localAsn;
     return this;
   }
@@ -122,11 +58,11 @@ public class TunnelBgpInfoForDescribeVpnConnectionAttributesOutput {
    * @return localAsn
   **/
   @Schema(description = "")
-  public Integer getLocalAsn() {
+  public Long getLocalAsn() {
     return localAsn;
   }
 
-  public void setLocalAsn(Integer localAsn) {
+  public void setLocalAsn(Long localAsn) {
     this.localAsn = localAsn;
   }
 
@@ -148,7 +84,7 @@ public class TunnelBgpInfoForDescribeVpnConnectionAttributesOutput {
     this.localBgpIp = localBgpIp;
   }
 
-  public TunnelBgpInfoForDescribeVpnConnectionAttributesOutput peerAsn(Integer peerAsn) {
+  public TunnelBgpInfoForDescribeVpnConnectionAttributesOutput peerAsn(Long peerAsn) {
     this.peerAsn = peerAsn;
     return this;
   }
@@ -158,11 +94,11 @@ public class TunnelBgpInfoForDescribeVpnConnectionAttributesOutput {
    * @return peerAsn
   **/
   @Schema(description = "")
-  public Integer getPeerAsn() {
+  public Long getPeerAsn() {
     return peerAsn;
   }
 
-  public void setPeerAsn(Integer peerAsn) {
+  public void setPeerAsn(Long peerAsn) {
     this.peerAsn = peerAsn;
   }
 
@@ -184,7 +120,7 @@ public class TunnelBgpInfoForDescribeVpnConnectionAttributesOutput {
     this.peerBgpIp = peerBgpIp;
   }
 
-  public TunnelBgpInfoForDescribeVpnConnectionAttributesOutput sessionStatus(SessionStatusEnum sessionStatus) {
+  public TunnelBgpInfoForDescribeVpnConnectionAttributesOutput sessionStatus(String sessionStatus) {
     this.sessionStatus = sessionStatus;
     return this;
   }
@@ -194,11 +130,11 @@ public class TunnelBgpInfoForDescribeVpnConnectionAttributesOutput {
    * @return sessionStatus
   **/
   @Schema(description = "")
-  public SessionStatusEnum getSessionStatus() {
+  public String getSessionStatus() {
     return sessionStatus;
   }
 
-  public void setSessionStatus(SessionStatusEnum sessionStatus) {
+  public void setSessionStatus(String sessionStatus) {
     this.sessionStatus = sessionStatus;
   }
 
@@ -230,8 +166,7 @@ public class TunnelBgpInfoForDescribeVpnConnectionAttributesOutput {
       return false;
     }
     TunnelBgpInfoForDescribeVpnConnectionAttributesOutput tunnelBgpInfoForDescribeVpnConnectionAttributesOutput = (TunnelBgpInfoForDescribeVpnConnectionAttributesOutput) o;
-    return Objects.equals(this.enableBgp, tunnelBgpInfoForDescribeVpnConnectionAttributesOutput.enableBgp) &&
-        Objects.equals(this.localAsn, tunnelBgpInfoForDescribeVpnConnectionAttributesOutput.localAsn) &&
+    return Objects.equals(this.localAsn, tunnelBgpInfoForDescribeVpnConnectionAttributesOutput.localAsn) &&
         Objects.equals(this.localBgpIp, tunnelBgpInfoForDescribeVpnConnectionAttributesOutput.localBgpIp) &&
         Objects.equals(this.peerAsn, tunnelBgpInfoForDescribeVpnConnectionAttributesOutput.peerAsn) &&
         Objects.equals(this.peerBgpIp, tunnelBgpInfoForDescribeVpnConnectionAttributesOutput.peerBgpIp) &&
@@ -241,7 +176,7 @@ public class TunnelBgpInfoForDescribeVpnConnectionAttributesOutput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(enableBgp, localAsn, localBgpIp, peerAsn, peerBgpIp, sessionStatus, tunnelCidr);
+    return Objects.hash(localAsn, localBgpIp, peerAsn, peerBgpIp, sessionStatus, tunnelCidr);
   }
 
 
@@ -250,7 +185,6 @@ public class TunnelBgpInfoForDescribeVpnConnectionAttributesOutput {
     StringBuilder sb = new StringBuilder();
     sb.append("class TunnelBgpInfoForDescribeVpnConnectionAttributesOutput {\n");
     
-    sb.append("    enableBgp: ").append(toIndentedString(enableBgp)).append("\n");
     sb.append("    localAsn: ").append(toIndentedString(localAsn)).append("\n");
     sb.append("    localBgpIp: ").append(toIndentedString(localBgpIp)).append("\n");
     sb.append("    peerAsn: ").append(toIndentedString(peerAsn)).append("\n");
