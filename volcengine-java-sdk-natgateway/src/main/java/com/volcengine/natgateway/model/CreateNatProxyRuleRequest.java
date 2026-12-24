@@ -102,8 +102,7 @@ public class CreateNatProxyRuleRequest {
    * Get egressType
    * @return egressType
   **/
-  @NotNull
-  @Schema(required = true, description = "")
+  @Schema(description = "")
   public String getEgressType() {
     return egressType;
   }
@@ -121,8 +120,7 @@ public class CreateNatProxyRuleRequest {
    * Get eipIds
    * @return eipIds
   **/
-  @NotNull
-  @Schema(required = true, description = "")
+  @Schema(description = "")
   public String getEipIds() {
     return eipIds;
   }

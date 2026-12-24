@@ -120,8 +120,7 @@ public class ModifyNatProxyRuleAttributesRequest {
    * Get eipIds
    * @return eipIds
   **/
-  @NotNull
-  @Schema(required = true, description = "")
+  @Schema(description = "")
   public String getEipIds() {
     return eipIds;
   }
