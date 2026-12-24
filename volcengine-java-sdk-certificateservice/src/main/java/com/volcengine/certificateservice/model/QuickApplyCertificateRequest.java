@@ -87,6 +87,9 @@ public class QuickApplyCertificateRequest {
   }  @SerializedName("KeyAlg")
   private KeyAlgEnum keyAlg = null;
 
+  @SerializedName("KeySize")
+  private Integer keySize = null;
+
   @SerializedName("OrganizationId")
   private String organizationId = null;
 
@@ -210,6 +213,24 @@ public class QuickApplyCertificateRequest {
 
   public void setKeyAlg(KeyAlgEnum keyAlg) {
     this.keyAlg = keyAlg;
+  }
+
+  public QuickApplyCertificateRequest keySize(Integer keySize) {
+    this.keySize = keySize;
+    return this;
+  }
+
+   /**
+   * Get keySize
+   * @return keySize
+  **/
+  @Schema(description = "")
+  public Integer getKeySize() {
+    return keySize;
+  }
+
+  public void setKeySize(Integer keySize) {
+    this.keySize = keySize;
   }
 
   public QuickApplyCertificateRequest organizationId(String organizationId) {
@@ -389,6 +410,7 @@ public class QuickApplyCertificateRequest {
     return Objects.equals(this.commonName, quickApplyCertificateRequest.commonName) &&
         Objects.equals(this.csr, quickApplyCertificateRequest.csr) &&
         Objects.equals(this.keyAlg, quickApplyCertificateRequest.keyAlg) &&
+        Objects.equals(this.keySize, quickApplyCertificateRequest.keySize) &&
         Objects.equals(this.organizationId, quickApplyCertificateRequest.organizationId) &&
         Objects.equals(this.plan, quickApplyCertificateRequest.plan) &&
         Objects.equals(this.privateKey, quickApplyCertificateRequest.privateKey) &&
@@ -401,7 +423,7 @@ public class QuickApplyCertificateRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(commonName, csr, keyAlg, organizationId, plan, privateKey, projectName, san, tag, tags, validationType);
+    return Objects.hash(commonName, csr, keyAlg, keySize, organizationId, plan, privateKey, projectName, san, tag, tags, validationType);
   }
 
 
@@ -413,6 +435,7 @@ public class QuickApplyCertificateRequest {
     sb.append("    commonName: ").append(toIndentedString(commonName)).append("\n");
     sb.append("    csr: ").append(toIndentedString(csr)).append("\n");
     sb.append("    keyAlg: ").append(toIndentedString(keyAlg)).append("\n");
+    sb.append("    keySize: ").append(toIndentedString(keySize)).append("\n");
     sb.append("    organizationId: ").append(toIndentedString(organizationId)).append("\n");
     sb.append("    plan: ").append(toIndentedString(plan)).append("\n");
     sb.append("    privateKey: ").append(toIndentedString(privateKey)).append("\n");

@@ -21,6 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import com.volcengine.certificateservice.model.CertificateDetailForCertificateGetInstanceOutput;
 import com.volcengine.certificateservice.model.EncryptionCertificateDetailForCertificateGetInstanceOutput;
+import com.volcengine.certificateservice.model.MultiDomainInstanceConfForCertificateGetInstanceOutput;
 import com.volcengine.certificateservice.model.TagForCertificateGetInstanceOutput;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.IOException;
@@ -68,6 +69,9 @@ public class CertificateGetInstanceResponse extends com.volcengine.model.Abstrac
   @SerializedName("IsCertificateSm")
   private Boolean isCertificateSm = null;
 
+  @SerializedName("MultiDomainInstanceConf")
+  private MultiDomainInstanceConfForCertificateGetInstanceOutput multiDomainInstanceConf = null;
+
   @SerializedName("NotAfter")
   private String notAfter = null;
 
@@ -86,6 +90,9 @@ public class CertificateGetInstanceResponse extends com.volcengine.model.Abstrac
   @SerializedName("OrderPlan")
   private String orderPlan = null;
 
+  @SerializedName("OrderValidityDays")
+  private Integer orderValidityDays = null;
+
   @SerializedName("ProjectName")
   private String projectName = null;
 
@@ -103,6 +110,9 @@ public class CertificateGetInstanceResponse extends com.volcengine.model.Abstrac
 
   @SerializedName("Tags")
   private List<TagForCertificateGetInstanceOutput> tags = null;
+
+  @SerializedName("ValidationType")
+  private String validationType = null;
 
   public CertificateGetInstanceResponse accountId(String accountId) {
     this.accountId = accountId;
@@ -304,6 +314,25 @@ public class CertificateGetInstanceResponse extends com.volcengine.model.Abstrac
     this.isCertificateSm = isCertificateSm;
   }
 
+  public CertificateGetInstanceResponse multiDomainInstanceConf(MultiDomainInstanceConfForCertificateGetInstanceOutput multiDomainInstanceConf) {
+    this.multiDomainInstanceConf = multiDomainInstanceConf;
+    return this;
+  }
+
+   /**
+   * Get multiDomainInstanceConf
+   * @return multiDomainInstanceConf
+  **/
+  @Valid
+  @Schema(description = "")
+  public MultiDomainInstanceConfForCertificateGetInstanceOutput getMultiDomainInstanceConf() {
+    return multiDomainInstanceConf;
+  }
+
+  public void setMultiDomainInstanceConf(MultiDomainInstanceConfForCertificateGetInstanceOutput multiDomainInstanceConf) {
+    this.multiDomainInstanceConf = multiDomainInstanceConf;
+  }
+
   public CertificateGetInstanceResponse notAfter(String notAfter) {
     this.notAfter = notAfter;
     return this;
@@ -410,6 +439,24 @@ public class CertificateGetInstanceResponse extends com.volcengine.model.Abstrac
 
   public void setOrderPlan(String orderPlan) {
     this.orderPlan = orderPlan;
+  }
+
+  public CertificateGetInstanceResponse orderValidityDays(Integer orderValidityDays) {
+    this.orderValidityDays = orderValidityDays;
+    return this;
+  }
+
+   /**
+   * Get orderValidityDays
+   * @return orderValidityDays
+  **/
+  @Schema(description = "")
+  public Integer getOrderValidityDays() {
+    return orderValidityDays;
+  }
+
+  public void setOrderValidityDays(Integer orderValidityDays) {
+    this.orderValidityDays = orderValidityDays;
   }
 
   public CertificateGetInstanceResponse projectName(String projectName) {
@@ -537,6 +584,24 @@ public class CertificateGetInstanceResponse extends com.volcengine.model.Abstrac
     this.tags = tags;
   }
 
+  public CertificateGetInstanceResponse validationType(String validationType) {
+    this.validationType = validationType;
+    return this;
+  }
+
+   /**
+   * Get validationType
+   * @return validationType
+  **/
+  @Schema(description = "")
+  public String getValidationType() {
+    return validationType;
+  }
+
+  public void setValidationType(String validationType) {
+    this.validationType = validationType;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -558,23 +623,26 @@ public class CertificateGetInstanceResponse extends com.volcengine.model.Abstrac
         Objects.equals(this.instanceType, certificateGetInstanceResponse.instanceType) &&
         Objects.equals(this.isCertificateRevoked, certificateGetInstanceResponse.isCertificateRevoked) &&
         Objects.equals(this.isCertificateSm, certificateGetInstanceResponse.isCertificateSm) &&
+        Objects.equals(this.multiDomainInstanceConf, certificateGetInstanceResponse.multiDomainInstanceConf) &&
         Objects.equals(this.notAfter, certificateGetInstanceResponse.notAfter) &&
         Objects.equals(this.notBefore, certificateGetInstanceResponse.notBefore) &&
         Objects.equals(this.orderBrand, certificateGetInstanceResponse.orderBrand) &&
         Objects.equals(this.orderOrganizationId, certificateGetInstanceResponse.orderOrganizationId) &&
         Objects.equals(this.orderPeriod, certificateGetInstanceResponse.orderPeriod) &&
         Objects.equals(this.orderPlan, certificateGetInstanceResponse.orderPlan) &&
+        Objects.equals(this.orderValidityDays, certificateGetInstanceResponse.orderValidityDays) &&
         Objects.equals(this.projectName, certificateGetInstanceResponse.projectName) &&
         Objects.equals(this.san, certificateGetInstanceResponse.san) &&
         Objects.equals(this.sourceId, certificateGetInstanceResponse.sourceId) &&
         Objects.equals(this.status, certificateGetInstanceResponse.status) &&
         Objects.equals(this.tag, certificateGetInstanceResponse.tag) &&
-        Objects.equals(this.tags, certificateGetInstanceResponse.tags);
+        Objects.equals(this.tags, certificateGetInstanceResponse.tags) &&
+        Objects.equals(this.validationType, certificateGetInstanceResponse.validationType);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(accountId, certificateDetail, certificateDomainType, commonName, createdTime, encryptionCertificateDetail, instanceId, instanceLevel, instanceType, isCertificateRevoked, isCertificateSm, notAfter, notBefore, orderBrand, orderOrganizationId, orderPeriod, orderPlan, projectName, san, sourceId, status, tag, tags);
+    return Objects.hash(accountId, certificateDetail, certificateDomainType, commonName, createdTime, encryptionCertificateDetail, instanceId, instanceLevel, instanceType, isCertificateRevoked, isCertificateSm, multiDomainInstanceConf, notAfter, notBefore, orderBrand, orderOrganizationId, orderPeriod, orderPlan, orderValidityDays, projectName, san, sourceId, status, tag, tags, validationType);
   }
 
 
@@ -594,18 +662,21 @@ public class CertificateGetInstanceResponse extends com.volcengine.model.Abstrac
     sb.append("    instanceType: ").append(toIndentedString(instanceType)).append("\n");
     sb.append("    isCertificateRevoked: ").append(toIndentedString(isCertificateRevoked)).append("\n");
     sb.append("    isCertificateSm: ").append(toIndentedString(isCertificateSm)).append("\n");
+    sb.append("    multiDomainInstanceConf: ").append(toIndentedString(multiDomainInstanceConf)).append("\n");
     sb.append("    notAfter: ").append(toIndentedString(notAfter)).append("\n");
     sb.append("    notBefore: ").append(toIndentedString(notBefore)).append("\n");
     sb.append("    orderBrand: ").append(toIndentedString(orderBrand)).append("\n");
     sb.append("    orderOrganizationId: ").append(toIndentedString(orderOrganizationId)).append("\n");
     sb.append("    orderPeriod: ").append(toIndentedString(orderPeriod)).append("\n");
     sb.append("    orderPlan: ").append(toIndentedString(orderPlan)).append("\n");
+    sb.append("    orderValidityDays: ").append(toIndentedString(orderValidityDays)).append("\n");
     sb.append("    projectName: ").append(toIndentedString(projectName)).append("\n");
     sb.append("    san: ").append(toIndentedString(san)).append("\n");
     sb.append("    sourceId: ").append(toIndentedString(sourceId)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    tag: ").append(toIndentedString(tag)).append("\n");
     sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
+    sb.append("    validationType: ").append(toIndentedString(validationType)).append("\n");
     sb.append("}");
     return sb.toString();
   }
