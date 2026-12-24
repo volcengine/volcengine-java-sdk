@@ -19,7 +19,6 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
-import com.volcengine.waf.model.ResponseMetadataForCreateCustomPageOutput;
 import com.volcengine.waf.model.ResultForCreateCustomPageOutput;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.IOException;
@@ -34,9 +33,6 @@ import javax.validation.Valid;
 public class CreateCustomPageResponse extends com.volcengine.model.AbstractResponse {
   @SerializedName("Id")
   private Integer id = null;
-
-  @SerializedName("ResponseMetadata")
-  private ResponseMetadataForCreateCustomPageOutput responseMetadata = null;
 
   @SerializedName("Result")
   private ResultForCreateCustomPageOutput result = null;
@@ -57,25 +53,6 @@ public class CreateCustomPageResponse extends com.volcengine.model.AbstractRespo
 
   public void setId(Integer id) {
     this.id = id;
-  }
-
-  public CreateCustomPageResponse responseMetadata(ResponseMetadataForCreateCustomPageOutput responseMetadata) {
-    this.responseMetadata = responseMetadata;
-    return this;
-  }
-
-   /**
-   * Get responseMetadata
-   * @return responseMetadata
-  **/
-  @Valid
-  @Schema(description = "")
-  public ResponseMetadataForCreateCustomPageOutput getResponseMetadata() {
-    return responseMetadata;
-  }
-
-  public void setResponseMetadata(ResponseMetadataForCreateCustomPageOutput responseMetadata) {
-    this.responseMetadata = responseMetadata;
   }
 
   public CreateCustomPageResponse result(ResultForCreateCustomPageOutput result) {

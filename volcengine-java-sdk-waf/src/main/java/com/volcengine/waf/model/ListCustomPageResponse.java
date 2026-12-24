@@ -21,7 +21,6 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import com.volcengine.waf.model.DataForListCustomPageOutput;
 import com.volcengine.waf.model.PageInfoForListCustomPageOutput;
-import com.volcengine.waf.model.ResponseMetadataForListCustomPageOutput;
 import com.volcengine.waf.model.ResultForListCustomPageOutput;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.IOException;
@@ -50,9 +49,6 @@ public class ListCustomPageResponse extends com.volcengine.model.AbstractRespons
 
   @SerializedName("PageSize")
   private Integer pageSize = null;
-
-  @SerializedName("ResponseMetadata")
-  private ResponseMetadataForListCustomPageOutput responseMetadata = null;
 
   @SerializedName("Result")
   private List<ResultForListCustomPageOutput> result = null;
@@ -155,25 +151,6 @@ public class ListCustomPageResponse extends com.volcengine.model.AbstractRespons
 
   public void setPageSize(Integer pageSize) {
     this.pageSize = pageSize;
-  }
-
-  public ListCustomPageResponse responseMetadata(ResponseMetadataForListCustomPageOutput responseMetadata) {
-    this.responseMetadata = responseMetadata;
-    return this;
-  }
-
-   /**
-   * Get responseMetadata
-   * @return responseMetadata
-  **/
-  @Valid
-  @Schema(description = "")
-  public ResponseMetadataForListCustomPageOutput getResponseMetadata() {
-    return responseMetadata;
-  }
-
-  public void setResponseMetadata(ResponseMetadataForListCustomPageOutput responseMetadata) {
-    this.responseMetadata = responseMetadata;
   }
 
   public ListCustomPageResponse result(List<ResultForListCustomPageOutput> result) {

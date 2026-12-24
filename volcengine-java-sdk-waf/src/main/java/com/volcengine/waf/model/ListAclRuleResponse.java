@@ -21,7 +21,6 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import com.volcengine.waf.model.ConvertRuleForListAclRuleOutput;
 import com.volcengine.waf.model.PageInfoForListAclRuleOutput;
-import com.volcengine.waf.model.ResponseMetadataForListAclRuleOutput;
 import com.volcengine.waf.model.ResultForListAclRuleOutput;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.IOException;
@@ -47,9 +46,6 @@ public class ListAclRuleResponse extends com.volcengine.model.AbstractResponse {
 
   @SerializedName("PageSize")
   private Integer pageSize = null;
-
-  @SerializedName("ResponseMetadata")
-  private ResponseMetadataForListAclRuleOutput responseMetadata = null;
 
   @SerializedName("Result")
   private ResultForListAclRuleOutput result = null;
@@ -131,25 +127,6 @@ public class ListAclRuleResponse extends com.volcengine.model.AbstractResponse {
 
   public void setPageSize(Integer pageSize) {
     this.pageSize = pageSize;
-  }
-
-  public ListAclRuleResponse responseMetadata(ResponseMetadataForListAclRuleOutput responseMetadata) {
-    this.responseMetadata = responseMetadata;
-    return this;
-  }
-
-   /**
-   * Get responseMetadata
-   * @return responseMetadata
-  **/
-  @Valid
-  @Schema(description = "")
-  public ResponseMetadataForListAclRuleOutput getResponseMetadata() {
-    return responseMetadata;
-  }
-
-  public void setResponseMetadata(ResponseMetadataForListAclRuleOutput responseMetadata) {
-    this.responseMetadata = responseMetadata;
   }
 
   public ListAclRuleResponse result(ResultForListAclRuleOutput result) {

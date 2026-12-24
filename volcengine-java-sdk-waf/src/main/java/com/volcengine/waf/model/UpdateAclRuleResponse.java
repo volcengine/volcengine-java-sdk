@@ -20,7 +20,6 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import com.volcengine.waf.model.PageInfoForUpdateAclRuleOutput;
-import com.volcengine.waf.model.ResponseMetadataForUpdateAclRuleOutput;
 import com.volcengine.waf.model.ResultForUpdateAclRuleOutput;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.IOException;
@@ -38,9 +37,6 @@ public class UpdateAclRuleResponse extends com.volcengine.model.AbstractResponse
 
   @SerializedName("PageInfo")
   private PageInfoForUpdateAclRuleOutput pageInfo = null;
-
-  @SerializedName("ResponseMetadata")
-  private ResponseMetadataForUpdateAclRuleOutput responseMetadata = null;
 
   @SerializedName("Result")
   private ResultForUpdateAclRuleOutput result = null;
@@ -80,25 +76,6 @@ public class UpdateAclRuleResponse extends com.volcengine.model.AbstractResponse
 
   public void setPageInfo(PageInfoForUpdateAclRuleOutput pageInfo) {
     this.pageInfo = pageInfo;
-  }
-
-  public UpdateAclRuleResponse responseMetadata(ResponseMetadataForUpdateAclRuleOutput responseMetadata) {
-    this.responseMetadata = responseMetadata;
-    return this;
-  }
-
-   /**
-   * Get responseMetadata
-   * @return responseMetadata
-  **/
-  @Valid
-  @Schema(description = "")
-  public ResponseMetadataForUpdateAclRuleOutput getResponseMetadata() {
-    return responseMetadata;
-  }
-
-  public void setResponseMetadata(ResponseMetadataForUpdateAclRuleOutput responseMetadata) {
-    this.responseMetadata = responseMetadata;
   }
 
   public UpdateAclRuleResponse result(ResultForUpdateAclRuleOutput result) {

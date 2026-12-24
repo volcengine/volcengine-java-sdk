@@ -20,7 +20,6 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import com.volcengine.waf.model.PageInfoForListAreaBlockRuleOutput;
-import com.volcengine.waf.model.ResponseMetadataForListAreaBlockRuleOutput;
 import com.volcengine.waf.model.ResultForListAreaBlockRuleOutput;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.IOException;
@@ -43,9 +42,6 @@ public class ListAreaBlockRuleResponse extends com.volcengine.model.AbstractResp
 
   @SerializedName("PageInfo")
   private PageInfoForListAreaBlockRuleOutput pageInfo = null;
-
-  @SerializedName("ResponseMetadata")
-  private ResponseMetadataForListAreaBlockRuleOutput responseMetadata = null;
 
   @SerializedName("Result")
   private ResultForListAreaBlockRuleOutput result = null;
@@ -117,25 +113,6 @@ public class ListAreaBlockRuleResponse extends com.volcengine.model.AbstractResp
 
   public void setPageInfo(PageInfoForListAreaBlockRuleOutput pageInfo) {
     this.pageInfo = pageInfo;
-  }
-
-  public ListAreaBlockRuleResponse responseMetadata(ResponseMetadataForListAreaBlockRuleOutput responseMetadata) {
-    this.responseMetadata = responseMetadata;
-    return this;
-  }
-
-   /**
-   * Get responseMetadata
-   * @return responseMetadata
-  **/
-  @Valid
-  @Schema(description = "")
-  public ResponseMetadataForListAreaBlockRuleOutput getResponseMetadata() {
-    return responseMetadata;
-  }
-
-  public void setResponseMetadata(ResponseMetadataForListAreaBlockRuleOutput responseMetadata) {
-    this.responseMetadata = responseMetadata;
   }
 
   public ListAreaBlockRuleResponse result(ResultForListAreaBlockRuleOutput result) {
