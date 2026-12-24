@@ -19,7 +19,7 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
-import com.volcengine.vpn.model.BGPConfigForModifyVpnConnectionAttributesInput;
+import com.volcengine.vpn.model.ConvertBGPConfigForModifyVpnConnectionAttributesInput;
 import com.volcengine.vpn.model.IkeConfigForModifyVpnConnectionAttributesInput;
 import com.volcengine.vpn.model.IpsecConfigForModifyVpnConnectionAttributesInput;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -34,7 +34,7 @@ import javax.validation.Valid;
 
 public class TunnelOptionForModifyVpnConnectionAttributesInput {
   @SerializedName("BGPConfig")
-  private BGPConfigForModifyVpnConnectionAttributesInput bgPConfig = null;
+  private ConvertBGPConfigForModifyVpnConnectionAttributesInput bgPConfig = null;
 
   @SerializedName("CustomerGatewayId")
   private String customerGatewayId = null;
@@ -104,7 +104,7 @@ public class TunnelOptionForModifyVpnConnectionAttributesInput {
   @SerializedName("TunnelId")
   private String tunnelId = null;
 
-  public TunnelOptionForModifyVpnConnectionAttributesInput bgPConfig(BGPConfigForModifyVpnConnectionAttributesInput bgPConfig) {
+  public TunnelOptionForModifyVpnConnectionAttributesInput bgPConfig(ConvertBGPConfigForModifyVpnConnectionAttributesInput bgPConfig) {
     this.bgPConfig = bgPConfig;
     return this;
   }
@@ -115,11 +115,11 @@ public class TunnelOptionForModifyVpnConnectionAttributesInput {
   **/
   @Valid
   @Schema(description = "")
-  public BGPConfigForModifyVpnConnectionAttributesInput getBgPConfig() {
+  public ConvertBGPConfigForModifyVpnConnectionAttributesInput getBgPConfig() {
     return bgPConfig;
   }
 
-  public void setBgPConfig(BGPConfigForModifyVpnConnectionAttributesInput bgPConfig) {
+  public void setBgPConfig(ConvertBGPConfigForModifyVpnConnectionAttributesInput bgPConfig) {
     this.bgPConfig = bgPConfig;
   }
 

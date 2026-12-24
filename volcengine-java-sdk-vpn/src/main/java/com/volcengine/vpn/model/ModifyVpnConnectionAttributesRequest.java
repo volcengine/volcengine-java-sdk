@@ -19,7 +19,7 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
-import com.volcengine.vpn.model.ConvertBgpConfigForModifyVpnConnectionAttributesInput;
+import com.volcengine.vpn.model.BgpConfigForModifyVpnConnectionAttributesInput;
 import com.volcengine.vpn.model.IkeConfigForModifyVpnConnectionAttributesInput;
 import com.volcengine.vpn.model.IpsecConfigForModifyVpnConnectionAttributesInput;
 import com.volcengine.vpn.model.TunnelOptionForModifyVpnConnectionAttributesInput;
@@ -37,7 +37,7 @@ import javax.validation.Valid;
 
 public class ModifyVpnConnectionAttributesRequest {
   @SerializedName("BgpConfig")
-  private ConvertBgpConfigForModifyVpnConnectionAttributesInput bgpConfig = null;
+  private BgpConfigForModifyVpnConnectionAttributesInput bgpConfig = null;
 
   @SerializedName("CustomerGatewayId")
   private String customerGatewayId = null;
@@ -134,7 +134,7 @@ public class ModifyVpnConnectionAttributesRequest {
   @SerializedName("VpnConnectionName")
   private String vpnConnectionName = null;
 
-  public ModifyVpnConnectionAttributesRequest bgpConfig(ConvertBgpConfigForModifyVpnConnectionAttributesInput bgpConfig) {
+  public ModifyVpnConnectionAttributesRequest bgpConfig(BgpConfigForModifyVpnConnectionAttributesInput bgpConfig) {
     this.bgpConfig = bgpConfig;
     return this;
   }
@@ -145,11 +145,11 @@ public class ModifyVpnConnectionAttributesRequest {
   **/
   @Valid
   @Schema(description = "")
-  public ConvertBgpConfigForModifyVpnConnectionAttributesInput getBgpConfig() {
+  public BgpConfigForModifyVpnConnectionAttributesInput getBgpConfig() {
     return bgpConfig;
   }
 
-  public void setBgpConfig(ConvertBgpConfigForModifyVpnConnectionAttributesInput bgpConfig) {
+  public void setBgpConfig(BgpConfigForModifyVpnConnectionAttributesInput bgpConfig) {
     this.bgpConfig = bgpConfig;
   }
 
