@@ -139,9 +139,11 @@ public class OperationPreferencesForCreateStackSetInput {
 
    /**
    * Get maxConcurrentCount
+   * minimum: 1
+   * maximum: 100
    * @return maxConcurrentCount
   **/
-  @Schema(description = "")
+ @Min(1) @Max(100)  @Schema(description = "")
   public Integer getMaxConcurrentCount() {
     return maxConcurrentCount;
   }

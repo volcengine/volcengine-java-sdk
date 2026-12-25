@@ -21,6 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import com.volcengine.inframanager.model.ChangeForGetExecutionPlanOutput;
 import com.volcengine.inframanager.model.ExecutionPlanForGetExecutionPlanOutput;
+import com.volcengine.inframanager.model.RefreshChangeForGetExecutionPlanOutput;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -42,6 +43,9 @@ public class GetExecutionPlanResponse extends com.volcengine.model.AbstractRespo
 
   @SerializedName("NextToken")
   private String nextToken = null;
+
+  @SerializedName("RefreshChanges")
+  private List<RefreshChangeForGetExecutionPlanOutput> refreshChanges = null;
 
   @SerializedName("TotalCount")
   private Integer totalCount = null;
@@ -110,6 +114,33 @@ public class GetExecutionPlanResponse extends com.volcengine.model.AbstractRespo
     this.nextToken = nextToken;
   }
 
+  public GetExecutionPlanResponse refreshChanges(List<RefreshChangeForGetExecutionPlanOutput> refreshChanges) {
+    this.refreshChanges = refreshChanges;
+    return this;
+  }
+
+  public GetExecutionPlanResponse addRefreshChangesItem(RefreshChangeForGetExecutionPlanOutput refreshChangesItem) {
+    if (this.refreshChanges == null) {
+      this.refreshChanges = new ArrayList<RefreshChangeForGetExecutionPlanOutput>();
+    }
+    this.refreshChanges.add(refreshChangesItem);
+    return this;
+  }
+
+   /**
+   * Get refreshChanges
+   * @return refreshChanges
+  **/
+  @Valid
+  @Schema(description = "")
+  public List<RefreshChangeForGetExecutionPlanOutput> getRefreshChanges() {
+    return refreshChanges;
+  }
+
+  public void setRefreshChanges(List<RefreshChangeForGetExecutionPlanOutput> refreshChanges) {
+    this.refreshChanges = refreshChanges;
+  }
+
   public GetExecutionPlanResponse totalCount(Integer totalCount) {
     this.totalCount = totalCount;
     return this;
@@ -141,12 +172,13 @@ public class GetExecutionPlanResponse extends com.volcengine.model.AbstractRespo
     return Objects.equals(this.changes, getExecutionPlanResponse.changes) &&
         Objects.equals(this.executionPlan, getExecutionPlanResponse.executionPlan) &&
         Objects.equals(this.nextToken, getExecutionPlanResponse.nextToken) &&
+        Objects.equals(this.refreshChanges, getExecutionPlanResponse.refreshChanges) &&
         Objects.equals(this.totalCount, getExecutionPlanResponse.totalCount);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(changes, executionPlan, nextToken, totalCount);
+    return Objects.hash(changes, executionPlan, nextToken, refreshChanges, totalCount);
   }
 
 
@@ -158,6 +190,7 @@ public class GetExecutionPlanResponse extends com.volcengine.model.AbstractRespo
     sb.append("    changes: ").append(toIndentedString(changes)).append("\n");
     sb.append("    executionPlan: ").append(toIndentedString(executionPlan)).append("\n");
     sb.append("    nextToken: ").append(toIndentedString(nextToken)).append("\n");
+    sb.append("    refreshChanges: ").append(toIndentedString(refreshChanges)).append("\n");
     sb.append("    totalCount: ").append(toIndentedString(totalCount)).append("\n");
     sb.append("}");
     return sb.toString();

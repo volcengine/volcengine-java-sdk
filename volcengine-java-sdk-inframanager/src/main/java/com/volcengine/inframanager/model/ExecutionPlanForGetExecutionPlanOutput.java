@@ -48,6 +48,9 @@ public class ExecutionPlanForGetExecutionPlanOutput {
   @SerializedName("ExecutionPlanName")
   private String executionPlanName = null;
 
+  @SerializedName("Mode")
+  private String mode = null;
+
   @SerializedName("StackID")
   private String stackID = null;
 
@@ -168,6 +171,24 @@ public class ExecutionPlanForGetExecutionPlanOutput {
     this.executionPlanName = executionPlanName;
   }
 
+  public ExecutionPlanForGetExecutionPlanOutput mode(String mode) {
+    this.mode = mode;
+    return this;
+  }
+
+   /**
+   * Get mode
+   * @return mode
+  **/
+  @Schema(description = "")
+  public String getMode() {
+    return mode;
+  }
+
+  public void setMode(String mode) {
+    this.mode = mode;
+  }
+
   public ExecutionPlanForGetExecutionPlanOutput stackID(String stackID) {
     this.stackID = stackID;
     return this;
@@ -256,6 +277,7 @@ public class ExecutionPlanForGetExecutionPlanOutput {
         Objects.equals(this.executedTime, executionPlanForGetExecutionPlanOutput.executedTime) &&
         Objects.equals(this.executionPlanID, executionPlanForGetExecutionPlanOutput.executionPlanID) &&
         Objects.equals(this.executionPlanName, executionPlanForGetExecutionPlanOutput.executionPlanName) &&
+        Objects.equals(this.mode, executionPlanForGetExecutionPlanOutput.mode) &&
         Objects.equals(this.stackID, executionPlanForGetExecutionPlanOutput.stackID) &&
         Objects.equals(this.status, executionPlanForGetExecutionPlanOutput.status) &&
         Objects.equals(this.statusReason, executionPlanForGetExecutionPlanOutput.statusReason) &&
@@ -264,7 +286,7 @@ public class ExecutionPlanForGetExecutionPlanOutput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(createdTime, deploymentID, description, executedTime, executionPlanID, executionPlanName, stackID, status, statusReason, updatedTime);
+    return Objects.hash(createdTime, deploymentID, description, executedTime, executionPlanID, executionPlanName, mode, stackID, status, statusReason, updatedTime);
   }
 
 
@@ -279,6 +301,7 @@ public class ExecutionPlanForGetExecutionPlanOutput {
     sb.append("    executedTime: ").append(toIndentedString(executedTime)).append("\n");
     sb.append("    executionPlanID: ").append(toIndentedString(executionPlanID)).append("\n");
     sb.append("    executionPlanName: ").append(toIndentedString(executionPlanName)).append("\n");
+    sb.append("    mode: ").append(toIndentedString(mode)).append("\n");
     sb.append("    stackID: ").append(toIndentedString(stackID)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    statusReason: ").append(toIndentedString(statusReason)).append("\n");

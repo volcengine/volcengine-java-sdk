@@ -36,8 +36,26 @@ public class StackInstanceForGetStackInstanceOutput {
   @SerializedName("CreatedTime")
   private String createdTime = null;
 
+  @SerializedName("DetectionID")
+  private String detectionID = null;
+
+  @SerializedName("DetectionStatus")
+  private String detectionStatus = null;
+
+  @SerializedName("DetectionStatusReason")
+  private String detectionStatusReason = null;
+
+  @SerializedName("DriftStatus")
+  private String driftStatus = null;
+
+  @SerializedName("DriftedStackResourceCount")
+  private Integer driftedStackResourceCount = null;
+
   @SerializedName("LastDeploymentID")
   private String lastDeploymentID = null;
+
+  @SerializedName("LastDriftCheckTime")
+  private String lastDriftCheckTime = null;
 
   @SerializedName("LastOperationID")
   private String lastOperationID = null;
@@ -87,6 +105,96 @@ public class StackInstanceForGetStackInstanceOutput {
     this.createdTime = createdTime;
   }
 
+  public StackInstanceForGetStackInstanceOutput detectionID(String detectionID) {
+    this.detectionID = detectionID;
+    return this;
+  }
+
+   /**
+   * Get detectionID
+   * @return detectionID
+  **/
+  @Schema(description = "")
+  public String getDetectionID() {
+    return detectionID;
+  }
+
+  public void setDetectionID(String detectionID) {
+    this.detectionID = detectionID;
+  }
+
+  public StackInstanceForGetStackInstanceOutput detectionStatus(String detectionStatus) {
+    this.detectionStatus = detectionStatus;
+    return this;
+  }
+
+   /**
+   * Get detectionStatus
+   * @return detectionStatus
+  **/
+  @Schema(description = "")
+  public String getDetectionStatus() {
+    return detectionStatus;
+  }
+
+  public void setDetectionStatus(String detectionStatus) {
+    this.detectionStatus = detectionStatus;
+  }
+
+  public StackInstanceForGetStackInstanceOutput detectionStatusReason(String detectionStatusReason) {
+    this.detectionStatusReason = detectionStatusReason;
+    return this;
+  }
+
+   /**
+   * Get detectionStatusReason
+   * @return detectionStatusReason
+  **/
+  @Schema(description = "")
+  public String getDetectionStatusReason() {
+    return detectionStatusReason;
+  }
+
+  public void setDetectionStatusReason(String detectionStatusReason) {
+    this.detectionStatusReason = detectionStatusReason;
+  }
+
+  public StackInstanceForGetStackInstanceOutput driftStatus(String driftStatus) {
+    this.driftStatus = driftStatus;
+    return this;
+  }
+
+   /**
+   * Get driftStatus
+   * @return driftStatus
+  **/
+  @Schema(description = "")
+  public String getDriftStatus() {
+    return driftStatus;
+  }
+
+  public void setDriftStatus(String driftStatus) {
+    this.driftStatus = driftStatus;
+  }
+
+  public StackInstanceForGetStackInstanceOutput driftedStackResourceCount(Integer driftedStackResourceCount) {
+    this.driftedStackResourceCount = driftedStackResourceCount;
+    return this;
+  }
+
+   /**
+   * Get driftedStackResourceCount
+   * @return driftedStackResourceCount
+  **/
+  @Schema(description = "")
+  public Integer getDriftedStackResourceCount() {
+    return driftedStackResourceCount;
+  }
+
+  public void setDriftedStackResourceCount(Integer driftedStackResourceCount) {
+    this.driftedStackResourceCount = driftedStackResourceCount;
+  }
+
   public StackInstanceForGetStackInstanceOutput lastDeploymentID(String lastDeploymentID) {
     this.lastDeploymentID = lastDeploymentID;
     return this;
@@ -103,6 +211,24 @@ public class StackInstanceForGetStackInstanceOutput {
 
   public void setLastDeploymentID(String lastDeploymentID) {
     this.lastDeploymentID = lastDeploymentID;
+  }
+
+  public StackInstanceForGetStackInstanceOutput lastDriftCheckTime(String lastDriftCheckTime) {
+    this.lastDriftCheckTime = lastDriftCheckTime;
+    return this;
+  }
+
+   /**
+   * Get lastDriftCheckTime
+   * @return lastDriftCheckTime
+  **/
+  @Schema(description = "")
+  public String getLastDriftCheckTime() {
+    return lastDriftCheckTime;
+  }
+
+  public void setLastDriftCheckTime(String lastDriftCheckTime) {
+    this.lastDriftCheckTime = lastDriftCheckTime;
   }
 
   public StackInstanceForGetStackInstanceOutput lastOperationID(String lastOperationID) {
@@ -305,7 +431,13 @@ public class StackInstanceForGetStackInstanceOutput {
     }
     StackInstanceForGetStackInstanceOutput stackInstanceForGetStackInstanceOutput = (StackInstanceForGetStackInstanceOutput) o;
     return Objects.equals(this.createdTime, stackInstanceForGetStackInstanceOutput.createdTime) &&
+        Objects.equals(this.detectionID, stackInstanceForGetStackInstanceOutput.detectionID) &&
+        Objects.equals(this.detectionStatus, stackInstanceForGetStackInstanceOutput.detectionStatus) &&
+        Objects.equals(this.detectionStatusReason, stackInstanceForGetStackInstanceOutput.detectionStatusReason) &&
+        Objects.equals(this.driftStatus, stackInstanceForGetStackInstanceOutput.driftStatus) &&
+        Objects.equals(this.driftedStackResourceCount, stackInstanceForGetStackInstanceOutput.driftedStackResourceCount) &&
         Objects.equals(this.lastDeploymentID, stackInstanceForGetStackInstanceOutput.lastDeploymentID) &&
+        Objects.equals(this.lastDriftCheckTime, stackInstanceForGetStackInstanceOutput.lastDriftCheckTime) &&
         Objects.equals(this.lastOperationID, stackInstanceForGetStackInstanceOutput.lastOperationID) &&
         Objects.equals(this.stackInstanceID, stackInstanceForGetStackInstanceOutput.stackInstanceID) &&
         Objects.equals(this.stackSetID, stackInstanceForGetStackInstanceOutput.stackSetID) &&
@@ -320,7 +452,7 @@ public class StackInstanceForGetStackInstanceOutput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(createdTime, lastDeploymentID, lastOperationID, stackInstanceID, stackSetID, status, statusReason, targetAccountID, targetRegion, targetStackID, updatedTime, variableOverrides);
+    return Objects.hash(createdTime, detectionID, detectionStatus, detectionStatusReason, driftStatus, driftedStackResourceCount, lastDeploymentID, lastDriftCheckTime, lastOperationID, stackInstanceID, stackSetID, status, statusReason, targetAccountID, targetRegion, targetStackID, updatedTime, variableOverrides);
   }
 
 
@@ -330,7 +462,13 @@ public class StackInstanceForGetStackInstanceOutput {
     sb.append("class StackInstanceForGetStackInstanceOutput {\n");
     
     sb.append("    createdTime: ").append(toIndentedString(createdTime)).append("\n");
+    sb.append("    detectionID: ").append(toIndentedString(detectionID)).append("\n");
+    sb.append("    detectionStatus: ").append(toIndentedString(detectionStatus)).append("\n");
+    sb.append("    detectionStatusReason: ").append(toIndentedString(detectionStatusReason)).append("\n");
+    sb.append("    driftStatus: ").append(toIndentedString(driftStatus)).append("\n");
+    sb.append("    driftedStackResourceCount: ").append(toIndentedString(driftedStackResourceCount)).append("\n");
     sb.append("    lastDeploymentID: ").append(toIndentedString(lastDeploymentID)).append("\n");
+    sb.append("    lastDriftCheckTime: ").append(toIndentedString(lastDriftCheckTime)).append("\n");
     sb.append("    lastOperationID: ").append(toIndentedString(lastOperationID)).append("\n");
     sb.append("    stackInstanceID: ").append(toIndentedString(stackInstanceID)).append("\n");
     sb.append("    stackSetID: ").append(toIndentedString(stackSetID)).append("\n");

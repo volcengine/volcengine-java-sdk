@@ -95,6 +95,52 @@ public class CreateExecutionPlanRequest {
   @SerializedName("ExecutionPlanName")
   private String executionPlanName = null;
 
+  /**
+   * Gets or Sets mode
+   */
+  @JsonAdapter(ModeEnum.Adapter.class)
+  public enum ModeEnum {
+    @SerializedName("Normal")
+    NORMAL("Normal"),
+    @SerializedName("RefreshOnly")
+    REFRESHONLY("RefreshOnly");
+
+    private String value;
+
+    ModeEnum(String value) {
+      this.value = value;
+    }
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+    public static ModeEnum fromValue(String input) {
+      for (ModeEnum b : ModeEnum.values()) {
+        if (b.value.equals(input)) {
+          return b;
+        }
+      }
+      return null;
+    }
+    public static class Adapter extends TypeAdapter<ModeEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final ModeEnum enumeration) throws IOException {
+        jsonWriter.value(String.valueOf(enumeration.getValue()));
+      }
+
+      @Override
+      public ModeEnum read(final JsonReader jsonReader) throws IOException {
+        Object value = jsonReader.nextString();
+        return ModeEnum.fromValue((String)(value));
+      }
+    }
+  }  @SerializedName("Mode")
+  private ModeEnum mode = null;
+
   @SerializedName("ModuleID")
   private String moduleID = null;
 
@@ -115,6 +161,9 @@ public class CreateExecutionPlanRequest {
 
   @SerializedName("TemplateVersion")
   private Long templateVersion = null;
+
+  @SerializedName("UsePreviousVariables")
+  private Boolean usePreviousVariables = null;
 
   @SerializedName("Variables")
   private List<VariableForCreateExecutionPlanInput> variables = null;
@@ -146,8 +195,7 @@ public class CreateExecutionPlanRequest {
    * Get engineVersion
    * @return engineVersion
   **/
-  @NotNull
-  @Schema(required = true, description = "")
+  @Schema(description = "")
   public EngineVersionEnum getEngineVersion() {
     return engineVersion;
   }
@@ -173,6 +221,24 @@ public class CreateExecutionPlanRequest {
 
   public void setExecutionPlanName(String executionPlanName) {
     this.executionPlanName = executionPlanName;
+  }
+
+  public CreateExecutionPlanRequest mode(ModeEnum mode) {
+    this.mode = mode;
+    return this;
+  }
+
+   /**
+   * Get mode
+   * @return mode
+  **/
+  @Schema(description = "")
+  public ModeEnum getMode() {
+    return mode;
+  }
+
+  public void setMode(ModeEnum mode) {
+    this.mode = mode;
   }
 
   public CreateExecutionPlanRequest moduleID(String moduleID) {
@@ -304,6 +370,24 @@ public class CreateExecutionPlanRequest {
     this.templateVersion = templateVersion;
   }
 
+  public CreateExecutionPlanRequest usePreviousVariables(Boolean usePreviousVariables) {
+    this.usePreviousVariables = usePreviousVariables;
+    return this;
+  }
+
+   /**
+   * Get usePreviousVariables
+   * @return usePreviousVariables
+  **/
+  @Schema(description = "")
+  public Boolean isUsePreviousVariables() {
+    return usePreviousVariables;
+  }
+
+  public void setUsePreviousVariables(Boolean usePreviousVariables) {
+    this.usePreviousVariables = usePreviousVariables;
+  }
+
   public CreateExecutionPlanRequest variables(List<VariableForCreateExecutionPlanInput> variables) {
     this.variables = variables;
     return this;
@@ -344,6 +428,7 @@ public class CreateExecutionPlanRequest {
     return Objects.equals(this.description, createExecutionPlanRequest.description) &&
         Objects.equals(this.engineVersion, createExecutionPlanRequest.engineVersion) &&
         Objects.equals(this.executionPlanName, createExecutionPlanRequest.executionPlanName) &&
+        Objects.equals(this.mode, createExecutionPlanRequest.mode) &&
         Objects.equals(this.moduleID, createExecutionPlanRequest.moduleID) &&
         Objects.equals(this.moduleVersion, createExecutionPlanRequest.moduleVersion) &&
         Objects.equals(this.stackID, createExecutionPlanRequest.stackID) &&
@@ -351,12 +436,13 @@ public class CreateExecutionPlanRequest {
         Objects.equals(this.templatePath, createExecutionPlanRequest.templatePath) &&
         Objects.equals(this.templateURL, createExecutionPlanRequest.templateURL) &&
         Objects.equals(this.templateVersion, createExecutionPlanRequest.templateVersion) &&
+        Objects.equals(this.usePreviousVariables, createExecutionPlanRequest.usePreviousVariables) &&
         Objects.equals(this.variables, createExecutionPlanRequest.variables);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(description, engineVersion, executionPlanName, moduleID, moduleVersion, stackID, templateID, templatePath, templateURL, templateVersion, variables);
+    return Objects.hash(description, engineVersion, executionPlanName, mode, moduleID, moduleVersion, stackID, templateID, templatePath, templateURL, templateVersion, usePreviousVariables, variables);
   }
 
 
@@ -368,6 +454,7 @@ public class CreateExecutionPlanRequest {
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    engineVersion: ").append(toIndentedString(engineVersion)).append("\n");
     sb.append("    executionPlanName: ").append(toIndentedString(executionPlanName)).append("\n");
+    sb.append("    mode: ").append(toIndentedString(mode)).append("\n");
     sb.append("    moduleID: ").append(toIndentedString(moduleID)).append("\n");
     sb.append("    moduleVersion: ").append(toIndentedString(moduleVersion)).append("\n");
     sb.append("    stackID: ").append(toIndentedString(stackID)).append("\n");
@@ -375,6 +462,7 @@ public class CreateExecutionPlanRequest {
     sb.append("    templatePath: ").append(toIndentedString(templatePath)).append("\n");
     sb.append("    templateURL: ").append(toIndentedString(templateURL)).append("\n");
     sb.append("    templateVersion: ").append(toIndentedString(templateVersion)).append("\n");
+    sb.append("    usePreviousVariables: ").append(toIndentedString(usePreviousVariables)).append("\n");
     sb.append("    variables: ").append(toIndentedString(variables)).append("\n");
     sb.append("}");
     return sb.toString();
