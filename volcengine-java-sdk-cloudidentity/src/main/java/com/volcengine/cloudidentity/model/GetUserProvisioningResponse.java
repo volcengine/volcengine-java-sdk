@@ -63,6 +63,9 @@ public class GetUserProvisioningResponse extends com.volcengine.model.AbstractRe
   @SerializedName("TargetId")
   private String targetId = null;
 
+  @SerializedName("TargetName")
+  private String targetName = null;
+
   @SerializedName("UpdatedTime")
   private String updatedTime = null;
 
@@ -267,6 +270,24 @@ public class GetUserProvisioningResponse extends com.volcengine.model.AbstractRe
     this.targetId = targetId;
   }
 
+  public GetUserProvisioningResponse targetName(String targetName) {
+    this.targetName = targetName;
+    return this;
+  }
+
+   /**
+   * Get targetName
+   * @return targetName
+  **/
+  @Schema(description = "")
+  public String getTargetName() {
+    return targetName;
+  }
+
+  public void setTargetName(String targetName) {
+    this.targetName = targetName;
+  }
+
   public GetUserProvisioningResponse updatedTime(String updatedTime) {
     this.updatedTime = updatedTime;
     return this;
@@ -324,13 +345,14 @@ public class GetUserProvisioningResponse extends com.volcengine.model.AbstractRe
         Objects.equals(this.principalType, getUserProvisioningResponse.principalType) &&
         Objects.equals(this.provisionStatus, getUserProvisioningResponse.provisionStatus) &&
         Objects.equals(this.targetId, getUserProvisioningResponse.targetId) &&
+        Objects.equals(this.targetName, getUserProvisioningResponse.targetName) &&
         Objects.equals(this.updatedTime, getUserProvisioningResponse.updatedTime) &&
         Objects.equals(this.userProvisioningId, getUserProvisioningResponse.userProvisioningId);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(createdTime, deletionStrategy, description, duplicationStrategy, duplicationSuffix, identitySourceStrategy, principalId, principalName, principalType, provisionStatus, targetId, updatedTime, userProvisioningId);
+    return Objects.hash(createdTime, deletionStrategy, description, duplicationStrategy, duplicationSuffix, identitySourceStrategy, principalId, principalName, principalType, provisionStatus, targetId, targetName, updatedTime, userProvisioningId);
   }
 
 
@@ -350,6 +372,7 @@ public class GetUserProvisioningResponse extends com.volcengine.model.AbstractRe
     sb.append("    principalType: ").append(toIndentedString(principalType)).append("\n");
     sb.append("    provisionStatus: ").append(toIndentedString(provisionStatus)).append("\n");
     sb.append("    targetId: ").append(toIndentedString(targetId)).append("\n");
+    sb.append("    targetName: ").append(toIndentedString(targetName)).append("\n");
     sb.append("    updatedTime: ").append(toIndentedString(updatedTime)).append("\n");
     sb.append("    userProvisioningId: ").append(toIndentedString(userProvisioningId)).append("\n");
     sb.append("}");

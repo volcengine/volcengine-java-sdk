@@ -36,6 +36,9 @@ public class GetPortalLoginConfigResponse extends com.volcengine.model.AbstractR
   @SerializedName("PortalURL")
   private String portalURL = null;
 
+  @SerializedName("SessionDuration")
+  private Long sessionDuration = null;
+
   @SerializedName("Subdomain")
   private String subdomain = null;
 
@@ -75,6 +78,24 @@ public class GetPortalLoginConfigResponse extends com.volcengine.model.AbstractR
     this.portalURL = portalURL;
   }
 
+  public GetPortalLoginConfigResponse sessionDuration(Long sessionDuration) {
+    this.sessionDuration = sessionDuration;
+    return this;
+  }
+
+   /**
+   * Get sessionDuration
+   * @return sessionDuration
+  **/
+  @Schema(description = "")
+  public Long getSessionDuration() {
+    return sessionDuration;
+  }
+
+  public void setSessionDuration(Long sessionDuration) {
+    this.sessionDuration = sessionDuration;
+  }
+
   public GetPortalLoginConfigResponse subdomain(String subdomain) {
     this.subdomain = subdomain;
     return this;
@@ -105,12 +126,13 @@ public class GetPortalLoginConfigResponse extends com.volcengine.model.AbstractR
     GetPortalLoginConfigResponse getPortalLoginConfigResponse = (GetPortalLoginConfigResponse) o;
     return Objects.equals(this.loginType, getPortalLoginConfigResponse.loginType) &&
         Objects.equals(this.portalURL, getPortalLoginConfigResponse.portalURL) &&
+        Objects.equals(this.sessionDuration, getPortalLoginConfigResponse.sessionDuration) &&
         Objects.equals(this.subdomain, getPortalLoginConfigResponse.subdomain);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(loginType, portalURL, subdomain);
+    return Objects.hash(loginType, portalURL, sessionDuration, subdomain);
   }
 
 
@@ -121,6 +143,7 @@ public class GetPortalLoginConfigResponse extends com.volcengine.model.AbstractR
     
     sb.append("    loginType: ").append(toIndentedString(loginType)).append("\n");
     sb.append("    portalURL: ").append(toIndentedString(portalURL)).append("\n");
+    sb.append("    sessionDuration: ").append(toIndentedString(sessionDuration)).append("\n");
     sb.append("    subdomain: ").append(toIndentedString(subdomain)).append("\n");
     sb.append("}");
     return sb.toString();

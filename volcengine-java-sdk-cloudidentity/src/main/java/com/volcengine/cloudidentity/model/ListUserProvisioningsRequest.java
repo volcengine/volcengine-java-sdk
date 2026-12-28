@@ -39,6 +39,12 @@ public class ListUserProvisioningsRequest {
   @SerializedName("PageSize")
   private Integer pageSize = null;
 
+  @SerializedName("PrincipalId")
+  private String principalId = null;
+
+  @SerializedName("PrincipalType")
+  private String principalType = null;
+
   public ListUserProvisioningsRequest accountId(String accountId) {
     this.accountId = accountId;
     return this;
@@ -93,6 +99,42 @@ public class ListUserProvisioningsRequest {
     this.pageSize = pageSize;
   }
 
+  public ListUserProvisioningsRequest principalId(String principalId) {
+    this.principalId = principalId;
+    return this;
+  }
+
+   /**
+   * Get principalId
+   * @return principalId
+  **/
+  @Schema(description = "")
+  public String getPrincipalId() {
+    return principalId;
+  }
+
+  public void setPrincipalId(String principalId) {
+    this.principalId = principalId;
+  }
+
+  public ListUserProvisioningsRequest principalType(String principalType) {
+    this.principalType = principalType;
+    return this;
+  }
+
+   /**
+   * Get principalType
+   * @return principalType
+  **/
+  @Schema(description = "")
+  public String getPrincipalType() {
+    return principalType;
+  }
+
+  public void setPrincipalType(String principalType) {
+    this.principalType = principalType;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -105,12 +147,14 @@ public class ListUserProvisioningsRequest {
     ListUserProvisioningsRequest listUserProvisioningsRequest = (ListUserProvisioningsRequest) o;
     return Objects.equals(this.accountId, listUserProvisioningsRequest.accountId) &&
         Objects.equals(this.pageNumber, listUserProvisioningsRequest.pageNumber) &&
-        Objects.equals(this.pageSize, listUserProvisioningsRequest.pageSize);
+        Objects.equals(this.pageSize, listUserProvisioningsRequest.pageSize) &&
+        Objects.equals(this.principalId, listUserProvisioningsRequest.principalId) &&
+        Objects.equals(this.principalType, listUserProvisioningsRequest.principalType);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(accountId, pageNumber, pageSize);
+    return Objects.hash(accountId, pageNumber, pageSize, principalId, principalType);
   }
 
 
@@ -122,6 +166,8 @@ public class ListUserProvisioningsRequest {
     sb.append("    accountId: ").append(toIndentedString(accountId)).append("\n");
     sb.append("    pageNumber: ").append(toIndentedString(pageNumber)).append("\n");
     sb.append("    pageSize: ").append(toIndentedString(pageSize)).append("\n");
+    sb.append("    principalId: ").append(toIndentedString(principalId)).append("\n");
+    sb.append("    principalType: ").append(toIndentedString(principalType)).append("\n");
     sb.append("}");
     return sb.toString();
   }
