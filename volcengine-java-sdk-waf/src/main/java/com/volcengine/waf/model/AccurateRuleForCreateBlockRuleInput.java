@@ -33,6 +33,9 @@ public class AccurateRuleForCreateBlockRuleInput {
   @SerializedName("HttpObj")
   private String httpObj = null;
 
+  @SerializedName("Id")
+  private Integer id = null;
+
   @SerializedName("ObjType")
   private Integer objType = null;
 
@@ -61,6 +64,24 @@ public class AccurateRuleForCreateBlockRuleInput {
 
   public void setHttpObj(String httpObj) {
     this.httpObj = httpObj;
+  }
+
+  public AccurateRuleForCreateBlockRuleInput id(Integer id) {
+    this.id = id;
+    return this;
+  }
+
+   /**
+   * Get id
+   * @return id
+  **/
+  @Schema(description = "")
+  public Integer getId() {
+    return id;
+  }
+
+  public void setId(Integer id) {
+    this.id = id;
   }
 
   public AccurateRuleForCreateBlockRuleInput objType(Integer objType) {
@@ -146,6 +167,7 @@ public class AccurateRuleForCreateBlockRuleInput {
     }
     AccurateRuleForCreateBlockRuleInput accurateRuleForCreateBlockRuleInput = (AccurateRuleForCreateBlockRuleInput) o;
     return Objects.equals(this.httpObj, accurateRuleForCreateBlockRuleInput.httpObj) &&
+        Objects.equals(this.id, accurateRuleForCreateBlockRuleInput.id) &&
         Objects.equals(this.objType, accurateRuleForCreateBlockRuleInput.objType) &&
         Objects.equals(this.opretar, accurateRuleForCreateBlockRuleInput.opretar) &&
         Objects.equals(this.property, accurateRuleForCreateBlockRuleInput.property) &&
@@ -154,7 +176,7 @@ public class AccurateRuleForCreateBlockRuleInput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(httpObj, objType, opretar, property, valueString);
+    return Objects.hash(httpObj, id, objType, opretar, property, valueString);
   }
 
 
@@ -164,6 +186,7 @@ public class AccurateRuleForCreateBlockRuleInput {
     sb.append("class AccurateRuleForCreateBlockRuleInput {\n");
     
     sb.append("    httpObj: ").append(toIndentedString(httpObj)).append("\n");
+    sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    objType: ").append(toIndentedString(objType)).append("\n");
     sb.append("    opretar: ").append(toIndentedString(opretar)).append("\n");
     sb.append("    property: ").append(toIndentedString(property)).append("\n");

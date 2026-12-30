@@ -20,8 +20,6 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import com.volcengine.waf.model.DataForListCustomPageOutput;
-import com.volcengine.waf.model.PageInfoForListCustomPageOutput;
-import com.volcengine.waf.model.ResultForListCustomPageOutput;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -35,23 +33,38 @@ import javax.validation.Valid;
 
 
 public class ListCustomPageResponse extends com.volcengine.model.AbstractResponse {
+  @SerializedName("Count")
+  private Integer count = null;
+
   @SerializedName("CurrentPage")
   private Integer currentPage = null;
 
   @SerializedName("Data")
   private List<DataForListCustomPageOutput> data = null;
 
-  @SerializedName("PageInfo")
-  private PageInfoForListCustomPageOutput pageInfo = null;
-
-  @SerializedName("PageNumber")
-  private Integer pageNumber = null;
-
   @SerializedName("PageSize")
   private Integer pageSize = null;
 
-  @SerializedName("Result")
-  private List<ResultForListCustomPageOutput> result = null;
+  @SerializedName("TotalCount")
+  private Integer totalCount = null;
+
+  public ListCustomPageResponse count(Integer count) {
+    this.count = count;
+    return this;
+  }
+
+   /**
+   * Get count
+   * @return count
+  **/
+  @Schema(description = "")
+  public Integer getCount() {
+    return count;
+  }
+
+  public void setCount(Integer count) {
+    this.count = count;
+  }
 
   public ListCustomPageResponse currentPage(Integer currentPage) {
     this.currentPage = currentPage;
@@ -98,43 +111,6 @@ public class ListCustomPageResponse extends com.volcengine.model.AbstractRespons
     this.data = data;
   }
 
-  public ListCustomPageResponse pageInfo(PageInfoForListCustomPageOutput pageInfo) {
-    this.pageInfo = pageInfo;
-    return this;
-  }
-
-   /**
-   * Get pageInfo
-   * @return pageInfo
-  **/
-  @Valid
-  @Schema(description = "")
-  public PageInfoForListCustomPageOutput getPageInfo() {
-    return pageInfo;
-  }
-
-  public void setPageInfo(PageInfoForListCustomPageOutput pageInfo) {
-    this.pageInfo = pageInfo;
-  }
-
-  public ListCustomPageResponse pageNumber(Integer pageNumber) {
-    this.pageNumber = pageNumber;
-    return this;
-  }
-
-   /**
-   * Get pageNumber
-   * @return pageNumber
-  **/
-  @Schema(description = "")
-  public Integer getPageNumber() {
-    return pageNumber;
-  }
-
-  public void setPageNumber(Integer pageNumber) {
-    this.pageNumber = pageNumber;
-  }
-
   public ListCustomPageResponse pageSize(Integer pageSize) {
     this.pageSize = pageSize;
     return this;
@@ -153,31 +129,22 @@ public class ListCustomPageResponse extends com.volcengine.model.AbstractRespons
     this.pageSize = pageSize;
   }
 
-  public ListCustomPageResponse result(List<ResultForListCustomPageOutput> result) {
-    this.result = result;
-    return this;
-  }
-
-  public ListCustomPageResponse addResultItem(ResultForListCustomPageOutput resultItem) {
-    if (this.result == null) {
-      this.result = new ArrayList<ResultForListCustomPageOutput>();
-    }
-    this.result.add(resultItem);
+  public ListCustomPageResponse totalCount(Integer totalCount) {
+    this.totalCount = totalCount;
     return this;
   }
 
    /**
-   * Get result
-   * @return result
+   * Get totalCount
+   * @return totalCount
   **/
-  @Valid
   @Schema(description = "")
-  public List<ResultForListCustomPageOutput> getResult() {
-    return result;
+  public Integer getTotalCount() {
+    return totalCount;
   }
 
-  public void setResult(List<ResultForListCustomPageOutput> result) {
-    this.result = result;
+  public void setTotalCount(Integer totalCount) {
+    this.totalCount = totalCount;
   }
 
 
@@ -190,18 +157,16 @@ public class ListCustomPageResponse extends com.volcengine.model.AbstractRespons
       return false;
     }
     ListCustomPageResponse listCustomPageResponse = (ListCustomPageResponse) o;
-    return Objects.equals(this.currentPage, listCustomPageResponse.currentPage) &&
+    return Objects.equals(this.count, listCustomPageResponse.count) &&
+        Objects.equals(this.currentPage, listCustomPageResponse.currentPage) &&
         Objects.equals(this.data, listCustomPageResponse.data) &&
-        Objects.equals(this.pageInfo, listCustomPageResponse.pageInfo) &&
-        Objects.equals(this.pageNumber, listCustomPageResponse.pageNumber) &&
         Objects.equals(this.pageSize, listCustomPageResponse.pageSize) &&
-        Objects.equals(this.responseMetadata, listCustomPageResponse.responseMetadata) &&
-        Objects.equals(this.result, listCustomPageResponse.result);
+        Objects.equals(this.totalCount, listCustomPageResponse.totalCount);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(currentPage, data, pageInfo, pageNumber, pageSize, responseMetadata, result);
+    return Objects.hash(count, currentPage, data, pageSize, totalCount);
   }
 
 
@@ -210,13 +175,11 @@ public class ListCustomPageResponse extends com.volcengine.model.AbstractRespons
     StringBuilder sb = new StringBuilder();
     sb.append("class ListCustomPageResponse {\n");
     
+    sb.append("    count: ").append(toIndentedString(count)).append("\n");
     sb.append("    currentPage: ").append(toIndentedString(currentPage)).append("\n");
     sb.append("    data: ").append(toIndentedString(data)).append("\n");
-    sb.append("    pageInfo: ").append(toIndentedString(pageInfo)).append("\n");
-    sb.append("    pageNumber: ").append(toIndentedString(pageNumber)).append("\n");
     sb.append("    pageSize: ").append(toIndentedString(pageSize)).append("\n");
-    sb.append("    responseMetadata: ").append(toIndentedString(responseMetadata)).append("\n");
-    sb.append("    result: ").append(toIndentedString(result)).append("\n");
+    sb.append("    totalCount: ").append(toIndentedString(totalCount)).append("\n");
     sb.append("}");
     return sb.toString();
   }

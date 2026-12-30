@@ -43,12 +43,6 @@ public class ListSystemBotConfigRequest {
   @SerializedName("Name")
   private String name = null;
 
-  @SerializedName("Page")
-  private Integer page = null;
-
-  @SerializedName("PageSize")
-  private Integer pageSize = null;
-
   @SerializedName("ProjectName")
   private String projectName = null;
 
@@ -131,42 +125,6 @@ public class ListSystemBotConfigRequest {
     this.name = name;
   }
 
-  public ListSystemBotConfigRequest page(Integer page) {
-    this.page = page;
-    return this;
-  }
-
-   /**
-   * Get page
-   * @return page
-  **/
-  @Schema(description = "")
-  public Integer getPage() {
-    return page;
-  }
-
-  public void setPage(Integer page) {
-    this.page = page;
-  }
-
-  public ListSystemBotConfigRequest pageSize(Integer pageSize) {
-    this.pageSize = pageSize;
-    return this;
-  }
-
-   /**
-   * Get pageSize
-   * @return pageSize
-  **/
-  @Schema(description = "")
-  public Integer getPageSize() {
-    return pageSize;
-  }
-
-  public void setPageSize(Integer pageSize) {
-    this.pageSize = pageSize;
-  }
-
   public ListSystemBotConfigRequest projectName(String projectName) {
     this.projectName = projectName;
     return this;
@@ -235,8 +193,6 @@ public class ListSystemBotConfigRequest {
         Objects.equals(this.host, listSystemBotConfigRequest.host) &&
         Objects.equals(this.ipMatch, listSystemBotConfigRequest.ipMatch) &&
         Objects.equals(this.name, listSystemBotConfigRequest.name) &&
-        Objects.equals(this.page, listSystemBotConfigRequest.page) &&
-        Objects.equals(this.pageSize, listSystemBotConfigRequest.pageSize) &&
         Objects.equals(this.projectName, listSystemBotConfigRequest.projectName) &&
         Objects.equals(this.ruleTag, listSystemBotConfigRequest.ruleTag) &&
         Objects.equals(this.waFInstanceID, listSystemBotConfigRequest.waFInstanceID);
@@ -244,7 +200,7 @@ public class ListSystemBotConfigRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(filerByRuleMatch, host, ipMatch, name, page, pageSize, projectName, ruleTag, waFInstanceID);
+    return Objects.hash(filerByRuleMatch, host, ipMatch, name, projectName, ruleTag, waFInstanceID);
   }
 
 
@@ -257,8 +213,6 @@ public class ListSystemBotConfigRequest {
     sb.append("    host: ").append(toIndentedString(host)).append("\n");
     sb.append("    ipMatch: ").append(toIndentedString(ipMatch)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
-    sb.append("    page: ").append(toIndentedString(page)).append("\n");
-    sb.append("    pageSize: ").append(toIndentedString(pageSize)).append("\n");
     sb.append("    projectName: ").append(toIndentedString(projectName)).append("\n");
     sb.append("    ruleTag: ").append(toIndentedString(ruleTag)).append("\n");
     sb.append("    waFInstanceID: ").append(toIndentedString(waFInstanceID)).append("\n");

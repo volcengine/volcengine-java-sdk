@@ -76,6 +76,9 @@ public class CreateCCRuleRequest {
   @SerializedName("PathThreshold")
   private Integer pathThreshold = null;
 
+  @SerializedName("Priority")
+  private Integer priority = null;
+
   @SerializedName("ProjectName")
   private String projectName = null;
 
@@ -418,6 +421,24 @@ public class CreateCCRuleRequest {
     this.pathThreshold = pathThreshold;
   }
 
+  public CreateCCRuleRequest priority(Integer priority) {
+    this.priority = priority;
+    return this;
+  }
+
+   /**
+   * Get priority
+   * @return priority
+  **/
+  @Schema(description = "")
+  public Integer getPriority() {
+    return priority;
+  }
+
+  public void setPriority(Integer priority) {
+    this.priority = priority;
+  }
+
   public CreateCCRuleRequest projectName(String projectName) {
     this.projectName = projectName;
     return this;
@@ -445,8 +466,7 @@ public class CreateCCRuleRequest {
    * Get rulePriority
    * @return rulePriority
   **/
-  @NotNull
-  @Schema(required = true, description = "")
+  @Schema(description = "")
   public Integer getRulePriority() {
     return rulePriority;
   }
@@ -624,6 +644,7 @@ public class CreateCCRuleRequest {
         Objects.equals(this.host, createCCRuleRequest.host) &&
         Objects.equals(this.name, createCCRuleRequest.name) &&
         Objects.equals(this.pathThreshold, createCCRuleRequest.pathThreshold) &&
+        Objects.equals(this.priority, createCCRuleRequest.priority) &&
         Objects.equals(this.projectName, createCCRuleRequest.projectName) &&
         Objects.equals(this.rulePriority, createCCRuleRequest.rulePriority) &&
         Objects.equals(this.ruleTag, createCCRuleRequest.ruleTag) &&
@@ -638,7 +659,7 @@ public class CreateCCRuleRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(accurateGroup, accurateGroupPriority, ccType, countTime, cronConfs, cronEnable, customResponsePageID, effectTime, enable, exemptionTime, field, host, name, pathThreshold, projectName, rulePriority, ruleTag, singleThreshold, url, waFInstanceID, wsCdnByteThreshold, wsCdnEnable, wsCdnFrameThreshold, wsCdnUnit);
+    return Objects.hash(accurateGroup, accurateGroupPriority, ccType, countTime, cronConfs, cronEnable, customResponsePageID, effectTime, enable, exemptionTime, field, host, name, pathThreshold, priority, projectName, rulePriority, ruleTag, singleThreshold, url, waFInstanceID, wsCdnByteThreshold, wsCdnEnable, wsCdnFrameThreshold, wsCdnUnit);
   }
 
 
@@ -661,6 +682,7 @@ public class CreateCCRuleRequest {
     sb.append("    host: ").append(toIndentedString(host)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    pathThreshold: ").append(toIndentedString(pathThreshold)).append("\n");
+    sb.append("    priority: ").append(toIndentedString(priority)).append("\n");
     sb.append("    projectName: ").append(toIndentedString(projectName)).append("\n");
     sb.append("    rulePriority: ").append(toIndentedString(rulePriority)).append("\n");
     sb.append("    ruleTag: ").append(toIndentedString(ruleTag)).append("\n");

@@ -35,8 +35,65 @@ public class CreateVulWhiteFieldRequest {
   @SerializedName("Enable")
   private Integer enable = null;
 
-  @SerializedName("FieldArea")
-  private String fieldArea = null;
+  /**
+   * Gets or Sets fieldArea
+   */
+  @JsonAdapter(FieldAreaEnum.Adapter.class)
+  public enum FieldAreaEnum {
+    @SerializedName("url")
+    URL("url"),
+    @SerializedName("args")
+    ARGS("args"),
+    @SerializedName("headers")
+    HEADERS("headers"),
+    @SerializedName("cookies")
+    COOKIES("cookies"),
+    @SerializedName("bodydetail")
+    BODYDETAIL("bodydetail"),
+    @SerializedName("bodyparam")
+    BODYPARAM("bodyparam"),
+    @SerializedName("body")
+    BODY("body"),
+    @SerializedName("bodyjson")
+    BODYJSON("bodyjson"),
+    @SerializedName("bodyxml")
+    BODYXML("bodyxml");
+
+    private String value;
+
+    FieldAreaEnum(String value) {
+      this.value = value;
+    }
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+    public static FieldAreaEnum fromValue(String input) {
+      for (FieldAreaEnum b : FieldAreaEnum.values()) {
+        if (b.value.equals(input)) {
+          return b;
+        }
+      }
+      return null;
+    }
+    public static class Adapter extends TypeAdapter<FieldAreaEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final FieldAreaEnum enumeration) throws IOException {
+        jsonWriter.value(String.valueOf(enumeration.getValue()));
+      }
+
+      @Override
+      public FieldAreaEnum read(final JsonReader jsonReader) throws IOException {
+        Object value = jsonReader.nextString();
+        return FieldAreaEnum.fromValue((String)(value));
+      }
+    }
+  }  @SerializedName("FieldArea")
+  private FieldAreaEnum fieldArea = null;
 
   @SerializedName("FieldList")
   private String fieldList = null;
@@ -55,6 +112,9 @@ public class CreateVulWhiteFieldRequest {
 
   @SerializedName("ProjectName")
   private String projectName = null;
+
+  @SerializedName("RuleIDList")
+  private List<String> ruleIDList = null;
 
   @SerializedName("WAFInstanceID")
   private String waFInstanceID = null;
@@ -77,7 +137,7 @@ public class CreateVulWhiteFieldRequest {
     this.enable = enable;
   }
 
-  public CreateVulWhiteFieldRequest fieldArea(String fieldArea) {
+  public CreateVulWhiteFieldRequest fieldArea(FieldAreaEnum fieldArea) {
     this.fieldArea = fieldArea;
     return this;
   }
@@ -86,13 +146,12 @@ public class CreateVulWhiteFieldRequest {
    * Get fieldArea
    * @return fieldArea
   **/
-  @NotNull
-  @Schema(required = true, description = "")
-  public String getFieldArea() {
+  @Schema(description = "")
+  public FieldAreaEnum getFieldArea() {
     return fieldArea;
   }
 
-  public void setFieldArea(String fieldArea) {
+  public void setFieldArea(FieldAreaEnum fieldArea) {
     this.fieldArea = fieldArea;
   }
 
@@ -213,6 +272,32 @@ public class CreateVulWhiteFieldRequest {
     this.projectName = projectName;
   }
 
+  public CreateVulWhiteFieldRequest ruleIDList(List<String> ruleIDList) {
+    this.ruleIDList = ruleIDList;
+    return this;
+  }
+
+  public CreateVulWhiteFieldRequest addRuleIDListItem(String ruleIDListItem) {
+    if (this.ruleIDList == null) {
+      this.ruleIDList = new ArrayList<String>();
+    }
+    this.ruleIDList.add(ruleIDListItem);
+    return this;
+  }
+
+   /**
+   * Get ruleIDList
+   * @return ruleIDList
+  **/
+  @Schema(description = "")
+  public List<String> getRuleIDList() {
+    return ruleIDList;
+  }
+
+  public void setRuleIDList(List<String> ruleIDList) {
+    this.ruleIDList = ruleIDList;
+  }
+
   public CreateVulWhiteFieldRequest waFInstanceID(String waFInstanceID) {
     this.waFInstanceID = waFInstanceID;
     return this;
@@ -249,12 +334,13 @@ public class CreateVulWhiteFieldRequest {
         Objects.equals(this.hostList, createVulWhiteFieldRequest.hostList) &&
         Objects.equals(this.name, createVulWhiteFieldRequest.name) &&
         Objects.equals(this.projectName, createVulWhiteFieldRequest.projectName) &&
+        Objects.equals(this.ruleIDList, createVulWhiteFieldRequest.ruleIDList) &&
         Objects.equals(this.waFInstanceID, createVulWhiteFieldRequest.waFInstanceID);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(enable, fieldArea, fieldList, host, hostAddType, hostList, name, projectName, waFInstanceID);
+    return Objects.hash(enable, fieldArea, fieldList, host, hostAddType, hostList, name, projectName, ruleIDList, waFInstanceID);
   }
 
 
@@ -271,6 +357,7 @@ public class CreateVulWhiteFieldRequest {
     sb.append("    hostList: ").append(toIndentedString(hostList)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    projectName: ").append(toIndentedString(projectName)).append("\n");
+    sb.append("    ruleIDList: ").append(toIndentedString(ruleIDList)).append("\n");
     sb.append("    waFInstanceID: ").append(toIndentedString(waFInstanceID)).append("\n");
     sb.append("}");
     return sb.toString();

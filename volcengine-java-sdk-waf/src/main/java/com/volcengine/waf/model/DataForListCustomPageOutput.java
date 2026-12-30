@@ -82,6 +82,9 @@ public class DataForListCustomPageOutput {
   @SerializedName("RedirectUrl")
   private String redirectUrl = null;
 
+  @SerializedName("Render")
+  private Integer render = null;
+
   @SerializedName("RuleTag")
   private String ruleTag = null;
 
@@ -398,6 +401,24 @@ public class DataForListCustomPageOutput {
     this.redirectUrl = redirectUrl;
   }
 
+  public DataForListCustomPageOutput render(Integer render) {
+    this.render = render;
+    return this;
+  }
+
+   /**
+   * Get render
+   * @return render
+  **/
+  @Schema(description = "")
+  public Integer getRender() {
+    return render;
+  }
+
+  public void setRender(Integer render) {
+    this.render = render;
+  }
+
   public DataForListCustomPageOutput ruleTag(String ruleTag) {
     this.ruleTag = ruleTag;
     return this;
@@ -479,6 +500,7 @@ public class DataForListCustomPageOutput {
         Objects.equals(this.pageMode, dataForListCustomPageOutput.pageMode) &&
         Objects.equals(this.policy, dataForListCustomPageOutput.policy) &&
         Objects.equals(this.redirectUrl, dataForListCustomPageOutput.redirectUrl) &&
+        Objects.equals(this.render, dataForListCustomPageOutput.render) &&
         Objects.equals(this.ruleTag, dataForListCustomPageOutput.ruleTag) &&
         Objects.equals(this.updateTime, dataForListCustomPageOutput.updateTime) &&
         Objects.equals(this.url, dataForListCustomPageOutput.url);
@@ -486,7 +508,7 @@ public class DataForListCustomPageOutput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(accurate, advanced, body, clientIp, code, contentType, description, enable, groupId, header, host, id, isolationId, name, pageMode, policy, redirectUrl, ruleTag, updateTime, url);
+    return Objects.hash(accurate, advanced, body, clientIp, code, contentType, description, enable, groupId, header, host, id, isolationId, name, pageMode, policy, redirectUrl, render, ruleTag, updateTime, url);
   }
 
 
@@ -512,6 +534,7 @@ public class DataForListCustomPageOutput {
     sb.append("    pageMode: ").append(toIndentedString(pageMode)).append("\n");
     sb.append("    policy: ").append(toIndentedString(policy)).append("\n");
     sb.append("    redirectUrl: ").append(toIndentedString(redirectUrl)).append("\n");
+    sb.append("    render: ").append(toIndentedString(render)).append("\n");
     sb.append("    ruleTag: ").append(toIndentedString(ruleTag)).append("\n");
     sb.append("    updateTime: ").append(toIndentedString(updateTime)).append("\n");
     sb.append("    url: ").append(toIndentedString(url)).append("\n");

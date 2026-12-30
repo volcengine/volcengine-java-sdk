@@ -27,24 +27,48 @@ import java.util.List;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
- * ConvertGroupForListCCRuleOutput
+ * AccurateGroupForListCCRuleOutput
  */
 
 
 
-public class ConvertGroupForListCCRuleOutput {
+public class AccurateGroupForListCCRuleOutput {
+  @SerializedName("AccurateGroupPriority")
+  private Integer accurateGroupPriority = null;
+
   @SerializedName("AccurateRules")
   private List<AccurateRuleForListCCRuleOutput> accurateRules = null;
+
+  @SerializedName("Id")
+  private Integer id = null;
 
   @SerializedName("Logic")
   private Integer logic = null;
 
-  public ConvertGroupForListCCRuleOutput accurateRules(List<AccurateRuleForListCCRuleOutput> accurateRules) {
+  public AccurateGroupForListCCRuleOutput accurateGroupPriority(Integer accurateGroupPriority) {
+    this.accurateGroupPriority = accurateGroupPriority;
+    return this;
+  }
+
+   /**
+   * Get accurateGroupPriority
+   * @return accurateGroupPriority
+  **/
+  @Schema(description = "")
+  public Integer getAccurateGroupPriority() {
+    return accurateGroupPriority;
+  }
+
+  public void setAccurateGroupPriority(Integer accurateGroupPriority) {
+    this.accurateGroupPriority = accurateGroupPriority;
+  }
+
+  public AccurateGroupForListCCRuleOutput accurateRules(List<AccurateRuleForListCCRuleOutput> accurateRules) {
     this.accurateRules = accurateRules;
     return this;
   }
 
-  public ConvertGroupForListCCRuleOutput addAccurateRulesItem(AccurateRuleForListCCRuleOutput accurateRulesItem) {
+  public AccurateGroupForListCCRuleOutput addAccurateRulesItem(AccurateRuleForListCCRuleOutput accurateRulesItem) {
     if (this.accurateRules == null) {
       this.accurateRules = new ArrayList<AccurateRuleForListCCRuleOutput>();
     }
@@ -66,7 +90,25 @@ public class ConvertGroupForListCCRuleOutput {
     this.accurateRules = accurateRules;
   }
 
-  public ConvertGroupForListCCRuleOutput logic(Integer logic) {
+  public AccurateGroupForListCCRuleOutput id(Integer id) {
+    this.id = id;
+    return this;
+  }
+
+   /**
+   * Get id
+   * @return id
+  **/
+  @Schema(description = "")
+  public Integer getId() {
+    return id;
+  }
+
+  public void setId(Integer id) {
+    this.id = id;
+  }
+
+  public AccurateGroupForListCCRuleOutput logic(Integer logic) {
     this.logic = logic;
     return this;
   }
@@ -93,23 +135,27 @@ public class ConvertGroupForListCCRuleOutput {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    ConvertGroupForListCCRuleOutput convertGroupForListCCRuleOutput = (ConvertGroupForListCCRuleOutput) o;
-    return Objects.equals(this.accurateRules, convertGroupForListCCRuleOutput.accurateRules) &&
-        Objects.equals(this.logic, convertGroupForListCCRuleOutput.logic);
+    AccurateGroupForListCCRuleOutput accurateGroupForListCCRuleOutput = (AccurateGroupForListCCRuleOutput) o;
+    return Objects.equals(this.accurateGroupPriority, accurateGroupForListCCRuleOutput.accurateGroupPriority) &&
+        Objects.equals(this.accurateRules, accurateGroupForListCCRuleOutput.accurateRules) &&
+        Objects.equals(this.id, accurateGroupForListCCRuleOutput.id) &&
+        Objects.equals(this.logic, accurateGroupForListCCRuleOutput.logic);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(accurateRules, logic);
+    return Objects.hash(accurateGroupPriority, accurateRules, id, logic);
   }
 
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class ConvertGroupForListCCRuleOutput {\n");
+    sb.append("class AccurateGroupForListCCRuleOutput {\n");
     
+    sb.append("    accurateGroupPriority: ").append(toIndentedString(accurateGroupPriority)).append("\n");
     sb.append("    accurateRules: ").append(toIndentedString(accurateRules)).append("\n");
+    sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    logic: ").append(toIndentedString(logic)).append("\n");
     sb.append("}");
     return sb.toString();

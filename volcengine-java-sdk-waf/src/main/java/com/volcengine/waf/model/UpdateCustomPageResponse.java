@@ -14,13 +14,6 @@ package com.volcengine.waf.model;
 
 import java.util.Objects;
 import java.util.Arrays;
-import com.google.gson.TypeAdapter;
-import com.google.gson.annotations.JsonAdapter;
-import com.google.gson.annotations.SerializedName;
-import com.google.gson.stream.JsonReader;
-import com.google.gson.stream.JsonWriter;
-import io.swagger.v3.oas.annotations.media.Schema;
-import java.io.IOException;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
@@ -39,13 +32,12 @@ public class UpdateCustomPageResponse extends com.volcengine.model.AbstractRespo
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    UpdateCustomPageResponse updateCustomPageResponse = (UpdateCustomPageResponse) o;
-    return Objects.equals(this.responseMetadata, updateCustomPageResponse.responseMetadata);
+    return true;
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(responseMetadata);
+    return Objects.hash();
   }
 
 
@@ -54,7 +46,6 @@ public class UpdateCustomPageResponse extends com.volcengine.model.AbstractRespo
     StringBuilder sb = new StringBuilder();
     sb.append("class UpdateCustomPageResponse {\n");
     
-    sb.append("    responseMetadata: ").append(toIndentedString(responseMetadata)).append("\n");
     sb.append("}");
     return sb.toString();
   }

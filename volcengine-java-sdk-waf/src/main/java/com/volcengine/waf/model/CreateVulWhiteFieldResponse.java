@@ -21,6 +21,8 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
@@ -30,8 +32,37 @@ import javax.validation.Valid;
 
 
 public class CreateVulWhiteFieldResponse extends com.volcengine.model.AbstractResponse {
+  @SerializedName("IDList")
+  private List<Integer> idList = null;
+
   @SerializedName("Id")
   private Integer id = null;
+
+  public CreateVulWhiteFieldResponse idList(List<Integer> idList) {
+    this.idList = idList;
+    return this;
+  }
+
+  public CreateVulWhiteFieldResponse addIdListItem(Integer idListItem) {
+    if (this.idList == null) {
+      this.idList = new ArrayList<Integer>();
+    }
+    this.idList.add(idListItem);
+    return this;
+  }
+
+   /**
+   * Get idList
+   * @return idList
+  **/
+  @Schema(description = "")
+  public List<Integer> getIdList() {
+    return idList;
+  }
+
+  public void setIdList(List<Integer> idList) {
+    this.idList = idList;
+  }
 
   public CreateVulWhiteFieldResponse id(Integer id) {
     this.id = id;
@@ -61,12 +92,13 @@ public class CreateVulWhiteFieldResponse extends com.volcengine.model.AbstractRe
       return false;
     }
     CreateVulWhiteFieldResponse createVulWhiteFieldResponse = (CreateVulWhiteFieldResponse) o;
-    return Objects.equals(this.id, createVulWhiteFieldResponse.id);
+    return Objects.equals(this.idList, createVulWhiteFieldResponse.idList) &&
+        Objects.equals(this.id, createVulWhiteFieldResponse.id);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id);
+    return Objects.hash(idList, id);
   }
 
 
@@ -75,6 +107,7 @@ public class CreateVulWhiteFieldResponse extends com.volcengine.model.AbstractRe
     StringBuilder sb = new StringBuilder();
     sb.append("class CreateVulWhiteFieldResponse {\n");
     
+    sb.append("    idList: ").append(toIndentedString(idList)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("}");
     return sb.toString();

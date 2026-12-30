@@ -79,6 +79,9 @@ public class RuleForListCCRuleOutput {
   @SerializedName("PathThreshold")
   private Integer pathThreshold = null;
 
+  @SerializedName("Priority")
+  private Integer priority = null;
+
   @SerializedName("RulePriority")
   private Integer rulePriority = null;
 
@@ -431,6 +434,24 @@ public class RuleForListCCRuleOutput {
     this.pathThreshold = pathThreshold;
   }
 
+  public RuleForListCCRuleOutput priority(Integer priority) {
+    this.priority = priority;
+    return this;
+  }
+
+   /**
+   * Get priority
+   * @return priority
+  **/
+  @Schema(description = "")
+  public Integer getPriority() {
+    return priority;
+  }
+
+  public void setPriority(Integer priority) {
+    this.priority = priority;
+  }
+
   public RuleForListCCRuleOutput rulePriority(Integer rulePriority) {
     this.rulePriority = rulePriority;
     return this;
@@ -618,6 +639,7 @@ public class RuleForListCCRuleOutput {
         Objects.equals(this.id, ruleForListCCRuleOutput.id) &&
         Objects.equals(this.name, ruleForListCCRuleOutput.name) &&
         Objects.equals(this.pathThreshold, ruleForListCCRuleOutput.pathThreshold) &&
+        Objects.equals(this.priority, ruleForListCCRuleOutput.priority) &&
         Objects.equals(this.rulePriority, ruleForListCCRuleOutput.rulePriority) &&
         Objects.equals(this.ruleTag, ruleForListCCRuleOutput.ruleTag) &&
         Objects.equals(this.singleThreshold, ruleForListCCRuleOutput.singleThreshold) &&
@@ -631,7 +653,7 @@ public class RuleForListCCRuleOutput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(accurateGroup, accurateGroupPriority, ccType, countTime, cronConfs, cronEnable, customResponsePageID, effectTime, enable, exemptionTime, field, host, id, name, pathThreshold, rulePriority, ruleTag, singleThreshold, updateTime, url, wsCdnByteThreshold, wsCdnEnable, wsCdnFrameThreshold, wsCdnUnit);
+    return Objects.hash(accurateGroup, accurateGroupPriority, ccType, countTime, cronConfs, cronEnable, customResponsePageID, effectTime, enable, exemptionTime, field, host, id, name, pathThreshold, priority, rulePriority, ruleTag, singleThreshold, updateTime, url, wsCdnByteThreshold, wsCdnEnable, wsCdnFrameThreshold, wsCdnUnit);
   }
 
 
@@ -655,6 +677,7 @@ public class RuleForListCCRuleOutput {
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    pathThreshold: ").append(toIndentedString(pathThreshold)).append("\n");
+    sb.append("    priority: ").append(toIndentedString(priority)).append("\n");
     sb.append("    rulePriority: ").append(toIndentedString(rulePriority)).append("\n");
     sb.append("    ruleTag: ").append(toIndentedString(ruleTag)).append("\n");
     sb.append("    singleThreshold: ").append(toIndentedString(singleThreshold)).append("\n");

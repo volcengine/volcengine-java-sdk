@@ -24,61 +24,61 @@ import java.io.IOException;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
- * PageInfoForListCustomPageOutput
+ * ListCustomResponsePagesRequest
  */
 
 
 
-public class PageInfoForListCustomPageOutput {
-  @SerializedName("Count")
-  private Integer count = null;
+public class ListCustomResponsePagesRequest {
+  @SerializedName("Name")
+  private String name = null;
 
-  @SerializedName("CurrentPage")
-  private Integer currentPage = null;
+  @SerializedName("Page")
+  private Integer page = null;
 
   @SerializedName("PageSize")
   private Integer pageSize = null;
 
-  @SerializedName("TotalCount")
-  private Integer totalCount = null;
+  @SerializedName("ProjectName")
+  private String projectName = null;
 
-  public PageInfoForListCustomPageOutput count(Integer count) {
-    this.count = count;
+  public ListCustomResponsePagesRequest name(String name) {
+    this.name = name;
     return this;
   }
 
    /**
-   * Get count
-   * @return count
+   * Get name
+   * @return name
   **/
   @Schema(description = "")
-  public Integer getCount() {
-    return count;
+  public String getName() {
+    return name;
   }
 
-  public void setCount(Integer count) {
-    this.count = count;
+  public void setName(String name) {
+    this.name = name;
   }
 
-  public PageInfoForListCustomPageOutput currentPage(Integer currentPage) {
-    this.currentPage = currentPage;
+  public ListCustomResponsePagesRequest page(Integer page) {
+    this.page = page;
     return this;
   }
 
    /**
-   * Get currentPage
-   * @return currentPage
+   * Get page
+   * @return page
   **/
   @Schema(description = "")
-  public Integer getCurrentPage() {
-    return currentPage;
+  public Integer getPage() {
+    return page;
   }
 
-  public void setCurrentPage(Integer currentPage) {
-    this.currentPage = currentPage;
+  public void setPage(Integer page) {
+    this.page = page;
   }
 
-  public PageInfoForListCustomPageOutput pageSize(Integer pageSize) {
+  public ListCustomResponsePagesRequest pageSize(Integer pageSize) {
     this.pageSize = pageSize;
     return this;
   }
@@ -96,22 +96,22 @@ public class PageInfoForListCustomPageOutput {
     this.pageSize = pageSize;
   }
 
-  public PageInfoForListCustomPageOutput totalCount(Integer totalCount) {
-    this.totalCount = totalCount;
+  public ListCustomResponsePagesRequest projectName(String projectName) {
+    this.projectName = projectName;
     return this;
   }
 
    /**
-   * Get totalCount
-   * @return totalCount
+   * Get projectName
+   * @return projectName
   **/
   @Schema(description = "")
-  public Integer getTotalCount() {
-    return totalCount;
+  public String getProjectName() {
+    return projectName;
   }
 
-  public void setTotalCount(Integer totalCount) {
-    this.totalCount = totalCount;
+  public void setProjectName(String projectName) {
+    this.projectName = projectName;
   }
 
 
@@ -123,28 +123,28 @@ public class PageInfoForListCustomPageOutput {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    PageInfoForListCustomPageOutput pageInfoForListCustomPageOutput = (PageInfoForListCustomPageOutput) o;
-    return Objects.equals(this.count, pageInfoForListCustomPageOutput.count) &&
-        Objects.equals(this.currentPage, pageInfoForListCustomPageOutput.currentPage) &&
-        Objects.equals(this.pageSize, pageInfoForListCustomPageOutput.pageSize) &&
-        Objects.equals(this.totalCount, pageInfoForListCustomPageOutput.totalCount);
+    ListCustomResponsePagesRequest listCustomResponsePagesRequest = (ListCustomResponsePagesRequest) o;
+    return Objects.equals(this.name, listCustomResponsePagesRequest.name) &&
+        Objects.equals(this.page, listCustomResponsePagesRequest.page) &&
+        Objects.equals(this.pageSize, listCustomResponsePagesRequest.pageSize) &&
+        Objects.equals(this.projectName, listCustomResponsePagesRequest.projectName);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(count, currentPage, pageSize, totalCount);
+    return Objects.hash(name, page, pageSize, projectName);
   }
 
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class PageInfoForListCustomPageOutput {\n");
+    sb.append("class ListCustomResponsePagesRequest {\n");
     
-    sb.append("    count: ").append(toIndentedString(count)).append("\n");
-    sb.append("    currentPage: ").append(toIndentedString(currentPage)).append("\n");
+    sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append("    page: ").append(toIndentedString(page)).append("\n");
     sb.append("    pageSize: ").append(toIndentedString(pageSize)).append("\n");
-    sb.append("    totalCount: ").append(toIndentedString(totalCount)).append("\n");
+    sb.append("    projectName: ").append(toIndentedString(projectName)).append("\n");
     sb.append("}");
     return sb.toString();
   }

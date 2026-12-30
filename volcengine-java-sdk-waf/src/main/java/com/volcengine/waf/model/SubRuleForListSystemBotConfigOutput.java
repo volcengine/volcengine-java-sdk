@@ -54,6 +54,9 @@ public class SubRuleForListSystemBotConfigOutput {
   @SerializedName("VerificationExemptionTime")
   private Integer verificationExemptionTime = null;
 
+  @SerializedName("WBAAvailable")
+  private Boolean wbAAvailable = null;
+
   public SubRuleForListSystemBotConfigOutput action(String action) {
     this.action = action;
     return this;
@@ -198,6 +201,24 @@ public class SubRuleForListSystemBotConfigOutput {
     this.verificationExemptionTime = verificationExemptionTime;
   }
 
+  public SubRuleForListSystemBotConfigOutput wbAAvailable(Boolean wbAAvailable) {
+    this.wbAAvailable = wbAAvailable;
+    return this;
+  }
+
+   /**
+   * Get wbAAvailable
+   * @return wbAAvailable
+  **/
+  @Schema(description = "")
+  public Boolean isWbAAvailable() {
+    return wbAAvailable;
+  }
+
+  public void setWbAAvailable(Boolean wbAAvailable) {
+    this.wbAAvailable = wbAAvailable;
+  }
+
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -215,12 +236,13 @@ public class SubRuleForListSystemBotConfigOutput {
         Objects.equals(this.ipMatch, subRuleForListSystemBotConfigOutput.ipMatch) &&
         Objects.equals(this.name, subRuleForListSystemBotConfigOutput.name) &&
         Objects.equals(this.ruleTag, subRuleForListSystemBotConfigOutput.ruleTag) &&
-        Objects.equals(this.verificationExemptionTime, subRuleForListSystemBotConfigOutput.verificationExemptionTime);
+        Objects.equals(this.verificationExemptionTime, subRuleForListSystemBotConfigOutput.verificationExemptionTime) &&
+        Objects.equals(this.wbAAvailable, subRuleForListSystemBotConfigOutput.wbAAvailable);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(action, botType, description, enable, ipMatch, name, ruleTag, verificationExemptionTime);
+    return Objects.hash(action, botType, description, enable, ipMatch, name, ruleTag, verificationExemptionTime, wbAAvailable);
   }
 
 
@@ -237,6 +259,7 @@ public class SubRuleForListSystemBotConfigOutput {
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    ruleTag: ").append(toIndentedString(ruleTag)).append("\n");
     sb.append("    verificationExemptionTime: ").append(toIndentedString(verificationExemptionTime)).append("\n");
+    sb.append("    wbAAvailable: ").append(toIndentedString(wbAAvailable)).append("\n");
     sb.append("}");
     return sb.toString();
   }

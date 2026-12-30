@@ -19,8 +19,8 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
-import com.volcengine.waf.model.ConvertRuleGroupForListCCRuleOutput;
 import com.volcengine.waf.model.DataForListCCRuleOutput;
+import com.volcengine.waf.model.PriorityRuleForListCCRuleOutput;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -34,8 +34,14 @@ import javax.validation.Valid;
 
 
 public class ListCCRuleResponse extends com.volcengine.model.AbstractResponse {
+  @SerializedName("CanCreateRuleCount")
+  private Integer canCreateRuleCount = null;
+
   @SerializedName("Count")
   private Integer count = null;
+
+  @SerializedName("CurrentDomainRuleCount")
+  private Integer currentDomainRuleCount = null;
 
   @SerializedName("CurrentPage")
   private Integer currentPage = null;
@@ -43,23 +49,32 @@ public class ListCCRuleResponse extends com.volcengine.model.AbstractResponse {
   @SerializedName("Data")
   private List<DataForListCCRuleOutput> data = null;
 
-  @SerializedName("EnableCount")
-  private Integer enableCount = null;
-
-  @SerializedName("InsertTime")
-  private String insertTime = null;
-
   @SerializedName("PageSize")
   private Integer pageSize = null;
 
-  @SerializedName("RuleGroup")
-  private List<ConvertRuleGroupForListCCRuleOutput> ruleGroup = null;
+  @SerializedName("PriorityRules")
+  private List<PriorityRuleForListCCRuleOutput> priorityRules = null;
 
   @SerializedName("TotalCount")
   private Integer totalCount = null;
 
-  @SerializedName("Url")
-  private String url = null;
+  public ListCCRuleResponse canCreateRuleCount(Integer canCreateRuleCount) {
+    this.canCreateRuleCount = canCreateRuleCount;
+    return this;
+  }
+
+   /**
+   * Get canCreateRuleCount
+   * @return canCreateRuleCount
+  **/
+  @Schema(description = "")
+  public Integer getCanCreateRuleCount() {
+    return canCreateRuleCount;
+  }
+
+  public void setCanCreateRuleCount(Integer canCreateRuleCount) {
+    this.canCreateRuleCount = canCreateRuleCount;
+  }
 
   public ListCCRuleResponse count(Integer count) {
     this.count = count;
@@ -77,6 +92,24 @@ public class ListCCRuleResponse extends com.volcengine.model.AbstractResponse {
 
   public void setCount(Integer count) {
     this.count = count;
+  }
+
+  public ListCCRuleResponse currentDomainRuleCount(Integer currentDomainRuleCount) {
+    this.currentDomainRuleCount = currentDomainRuleCount;
+    return this;
+  }
+
+   /**
+   * Get currentDomainRuleCount
+   * @return currentDomainRuleCount
+  **/
+  @Schema(description = "")
+  public Integer getCurrentDomainRuleCount() {
+    return currentDomainRuleCount;
+  }
+
+  public void setCurrentDomainRuleCount(Integer currentDomainRuleCount) {
+    this.currentDomainRuleCount = currentDomainRuleCount;
   }
 
   public ListCCRuleResponse currentPage(Integer currentPage) {
@@ -124,42 +157,6 @@ public class ListCCRuleResponse extends com.volcengine.model.AbstractResponse {
     this.data = data;
   }
 
-  public ListCCRuleResponse enableCount(Integer enableCount) {
-    this.enableCount = enableCount;
-    return this;
-  }
-
-   /**
-   * Get enableCount
-   * @return enableCount
-  **/
-  @Schema(description = "")
-  public Integer getEnableCount() {
-    return enableCount;
-  }
-
-  public void setEnableCount(Integer enableCount) {
-    this.enableCount = enableCount;
-  }
-
-  public ListCCRuleResponse insertTime(String insertTime) {
-    this.insertTime = insertTime;
-    return this;
-  }
-
-   /**
-   * Get insertTime
-   * @return insertTime
-  **/
-  @Schema(description = "")
-  public String getInsertTime() {
-    return insertTime;
-  }
-
-  public void setInsertTime(String insertTime) {
-    this.insertTime = insertTime;
-  }
-
   public ListCCRuleResponse pageSize(Integer pageSize) {
     this.pageSize = pageSize;
     return this;
@@ -178,31 +175,31 @@ public class ListCCRuleResponse extends com.volcengine.model.AbstractResponse {
     this.pageSize = pageSize;
   }
 
-  public ListCCRuleResponse ruleGroup(List<ConvertRuleGroupForListCCRuleOutput> ruleGroup) {
-    this.ruleGroup = ruleGroup;
+  public ListCCRuleResponse priorityRules(List<PriorityRuleForListCCRuleOutput> priorityRules) {
+    this.priorityRules = priorityRules;
     return this;
   }
 
-  public ListCCRuleResponse addRuleGroupItem(ConvertRuleGroupForListCCRuleOutput ruleGroupItem) {
-    if (this.ruleGroup == null) {
-      this.ruleGroup = new ArrayList<ConvertRuleGroupForListCCRuleOutput>();
+  public ListCCRuleResponse addPriorityRulesItem(PriorityRuleForListCCRuleOutput priorityRulesItem) {
+    if (this.priorityRules == null) {
+      this.priorityRules = new ArrayList<PriorityRuleForListCCRuleOutput>();
     }
-    this.ruleGroup.add(ruleGroupItem);
+    this.priorityRules.add(priorityRulesItem);
     return this;
   }
 
    /**
-   * Get ruleGroup
-   * @return ruleGroup
+   * Get priorityRules
+   * @return priorityRules
   **/
   @Valid
   @Schema(description = "")
-  public List<ConvertRuleGroupForListCCRuleOutput> getRuleGroup() {
-    return ruleGroup;
+  public List<PriorityRuleForListCCRuleOutput> getPriorityRules() {
+    return priorityRules;
   }
 
-  public void setRuleGroup(List<ConvertRuleGroupForListCCRuleOutput> ruleGroup) {
-    this.ruleGroup = ruleGroup;
+  public void setPriorityRules(List<PriorityRuleForListCCRuleOutput> priorityRules) {
+    this.priorityRules = priorityRules;
   }
 
   public ListCCRuleResponse totalCount(Integer totalCount) {
@@ -223,24 +220,6 @@ public class ListCCRuleResponse extends com.volcengine.model.AbstractResponse {
     this.totalCount = totalCount;
   }
 
-  public ListCCRuleResponse url(String url) {
-    this.url = url;
-    return this;
-  }
-
-   /**
-   * Get url
-   * @return url
-  **/
-  @Schema(description = "")
-  public String getUrl() {
-    return url;
-  }
-
-  public void setUrl(String url) {
-    this.url = url;
-  }
-
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -251,20 +230,19 @@ public class ListCCRuleResponse extends com.volcengine.model.AbstractResponse {
       return false;
     }
     ListCCRuleResponse listCCRuleResponse = (ListCCRuleResponse) o;
-    return Objects.equals(this.count, listCCRuleResponse.count) &&
+    return Objects.equals(this.canCreateRuleCount, listCCRuleResponse.canCreateRuleCount) &&
+        Objects.equals(this.count, listCCRuleResponse.count) &&
+        Objects.equals(this.currentDomainRuleCount, listCCRuleResponse.currentDomainRuleCount) &&
         Objects.equals(this.currentPage, listCCRuleResponse.currentPage) &&
         Objects.equals(this.data, listCCRuleResponse.data) &&
-        Objects.equals(this.enableCount, listCCRuleResponse.enableCount) &&
-        Objects.equals(this.insertTime, listCCRuleResponse.insertTime) &&
         Objects.equals(this.pageSize, listCCRuleResponse.pageSize) &&
-        Objects.equals(this.ruleGroup, listCCRuleResponse.ruleGroup) &&
-        Objects.equals(this.totalCount, listCCRuleResponse.totalCount) &&
-        Objects.equals(this.url, listCCRuleResponse.url);
+        Objects.equals(this.priorityRules, listCCRuleResponse.priorityRules) &&
+        Objects.equals(this.totalCount, listCCRuleResponse.totalCount);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(count, currentPage, data, enableCount, insertTime, pageSize, ruleGroup, totalCount, url);
+    return Objects.hash(canCreateRuleCount, count, currentDomainRuleCount, currentPage, data, pageSize, priorityRules, totalCount);
   }
 
 
@@ -273,15 +251,14 @@ public class ListCCRuleResponse extends com.volcengine.model.AbstractResponse {
     StringBuilder sb = new StringBuilder();
     sb.append("class ListCCRuleResponse {\n");
     
+    sb.append("    canCreateRuleCount: ").append(toIndentedString(canCreateRuleCount)).append("\n");
     sb.append("    count: ").append(toIndentedString(count)).append("\n");
+    sb.append("    currentDomainRuleCount: ").append(toIndentedString(currentDomainRuleCount)).append("\n");
     sb.append("    currentPage: ").append(toIndentedString(currentPage)).append("\n");
     sb.append("    data: ").append(toIndentedString(data)).append("\n");
-    sb.append("    enableCount: ").append(toIndentedString(enableCount)).append("\n");
-    sb.append("    insertTime: ").append(toIndentedString(insertTime)).append("\n");
     sb.append("    pageSize: ").append(toIndentedString(pageSize)).append("\n");
-    sb.append("    ruleGroup: ").append(toIndentedString(ruleGroup)).append("\n");
+    sb.append("    priorityRules: ").append(toIndentedString(priorityRules)).append("\n");
     sb.append("    totalCount: ").append(toIndentedString(totalCount)).append("\n");
-    sb.append("    url: ").append(toIndentedString(url)).append("\n");
     sb.append("}");
     return sb.toString();
   }
