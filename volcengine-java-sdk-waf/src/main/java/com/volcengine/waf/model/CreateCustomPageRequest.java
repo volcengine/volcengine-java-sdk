@@ -67,14 +67,14 @@ public class CreateCustomPageRequest {
   @SerializedName("Policy")
   private Integer policy = null;
 
-  @SerializedName("PrefixSwitch")
-  private Integer prefixSwitch = null;
-
   @SerializedName("ProjectName")
   private String projectName = null;
 
   @SerializedName("RedirectUrl")
   private String redirectUrl = null;
+
+  @SerializedName("Render")
+  private Integer render = null;
 
   @SerializedName("Url")
   private String url = null;
@@ -305,24 +305,6 @@ public class CreateCustomPageRequest {
     this.policy = policy;
   }
 
-  public CreateCustomPageRequest prefixSwitch(Integer prefixSwitch) {
-    this.prefixSwitch = prefixSwitch;
-    return this;
-  }
-
-   /**
-   * Get prefixSwitch
-   * @return prefixSwitch
-  **/
-  @Schema(description = "")
-  public Integer getPrefixSwitch() {
-    return prefixSwitch;
-  }
-
-  public void setPrefixSwitch(Integer prefixSwitch) {
-    this.prefixSwitch = prefixSwitch;
-  }
-
   public CreateCustomPageRequest projectName(String projectName) {
     this.projectName = projectName;
     return this;
@@ -357,6 +339,24 @@ public class CreateCustomPageRequest {
 
   public void setRedirectUrl(String redirectUrl) {
     this.redirectUrl = redirectUrl;
+  }
+
+  public CreateCustomPageRequest render(Integer render) {
+    this.render = render;
+    return this;
+  }
+
+   /**
+   * Get render
+   * @return render
+  **/
+  @Schema(description = "")
+  public Integer getRender() {
+    return render;
+  }
+
+  public void setRender(Integer render) {
+    this.render = render;
   }
 
   public CreateCustomPageRequest url(String url) {
@@ -418,16 +418,16 @@ public class CreateCustomPageRequest {
         Objects.equals(this.name, createCustomPageRequest.name) &&
         Objects.equals(this.pageMode, createCustomPageRequest.pageMode) &&
         Objects.equals(this.policy, createCustomPageRequest.policy) &&
-        Objects.equals(this.prefixSwitch, createCustomPageRequest.prefixSwitch) &&
         Objects.equals(this.projectName, createCustomPageRequest.projectName) &&
         Objects.equals(this.redirectUrl, createCustomPageRequest.redirectUrl) &&
+        Objects.equals(this.render, createCustomPageRequest.render) &&
         Objects.equals(this.url, createCustomPageRequest.url) &&
         Objects.equals(this.waFInstanceID, createCustomPageRequest.waFInstanceID);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(accurate, advanced, body, clientIp, code, contentType, description, enable, host, name, pageMode, policy, prefixSwitch, projectName, redirectUrl, url, waFInstanceID);
+    return Objects.hash(accurate, advanced, body, clientIp, code, contentType, description, enable, host, name, pageMode, policy, projectName, redirectUrl, render, url, waFInstanceID);
   }
 
 
@@ -448,9 +448,9 @@ public class CreateCustomPageRequest {
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    pageMode: ").append(toIndentedString(pageMode)).append("\n");
     sb.append("    policy: ").append(toIndentedString(policy)).append("\n");
-    sb.append("    prefixSwitch: ").append(toIndentedString(prefixSwitch)).append("\n");
     sb.append("    projectName: ").append(toIndentedString(projectName)).append("\n");
     sb.append("    redirectUrl: ").append(toIndentedString(redirectUrl)).append("\n");
+    sb.append("    render: ").append(toIndentedString(render)).append("\n");
     sb.append("    url: ").append(toIndentedString(url)).append("\n");
     sb.append("    waFInstanceID: ").append(toIndentedString(waFInstanceID)).append("\n");
     sb.append("}");

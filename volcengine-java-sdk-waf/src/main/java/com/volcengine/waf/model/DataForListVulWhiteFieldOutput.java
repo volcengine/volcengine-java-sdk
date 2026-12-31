@@ -35,8 +35,65 @@ public class DataForListVulWhiteFieldOutput {
   @SerializedName("Enable")
   private Integer enable = null;
 
-  @SerializedName("FieldArea")
-  private String fieldArea = null;
+  /**
+   * Gets or Sets fieldArea
+   */
+  @JsonAdapter(FieldAreaEnum.Adapter.class)
+  public enum FieldAreaEnum {
+    @SerializedName("url")
+    URL("url"),
+    @SerializedName("args")
+    ARGS("args"),
+    @SerializedName("headers")
+    HEADERS("headers"),
+    @SerializedName("cookies")
+    COOKIES("cookies"),
+    @SerializedName("bodydetail")
+    BODYDETAIL("bodydetail"),
+    @SerializedName("bodyparam")
+    BODYPARAM("bodyparam"),
+    @SerializedName("body")
+    BODY("body"),
+    @SerializedName("bodyjson")
+    BODYJSON("bodyjson"),
+    @SerializedName("bodyxml")
+    BODYXML("bodyxml");
+
+    private String value;
+
+    FieldAreaEnum(String value) {
+      this.value = value;
+    }
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+    public static FieldAreaEnum fromValue(String input) {
+      for (FieldAreaEnum b : FieldAreaEnum.values()) {
+        if (b.value.equals(input)) {
+          return b;
+        }
+      }
+      return null;
+    }
+    public static class Adapter extends TypeAdapter<FieldAreaEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final FieldAreaEnum enumeration) throws IOException {
+        jsonWriter.value(String.valueOf(enumeration.getValue()));
+      }
+
+      @Override
+      public FieldAreaEnum read(final JsonReader jsonReader) throws IOException {
+        Object value = jsonReader.nextString();
+        return FieldAreaEnum.fromValue((String)(value));
+      }
+    }
+  }  @SerializedName("FieldArea")
+  private FieldAreaEnum fieldArea = null;
 
   @SerializedName("FieldList")
   private String fieldList = null;
@@ -55,6 +112,9 @@ public class DataForListVulWhiteFieldOutput {
 
   @SerializedName("Name")
   private String name = null;
+
+  @SerializedName("RuleIDList")
+  private List<String> ruleIDList = null;
 
   @SerializedName("RuleTag")
   private String ruleTag = null;
@@ -80,7 +140,7 @@ public class DataForListVulWhiteFieldOutput {
     this.enable = enable;
   }
 
-  public DataForListVulWhiteFieldOutput fieldArea(String fieldArea) {
+  public DataForListVulWhiteFieldOutput fieldArea(FieldAreaEnum fieldArea) {
     this.fieldArea = fieldArea;
     return this;
   }
@@ -90,11 +150,11 @@ public class DataForListVulWhiteFieldOutput {
    * @return fieldArea
   **/
   @Schema(description = "")
-  public String getFieldArea() {
+  public FieldAreaEnum getFieldArea() {
     return fieldArea;
   }
 
-  public void setFieldArea(String fieldArea) {
+  public void setFieldArea(FieldAreaEnum fieldArea) {
     this.fieldArea = fieldArea;
   }
 
@@ -214,6 +274,32 @@ public class DataForListVulWhiteFieldOutput {
     this.name = name;
   }
 
+  public DataForListVulWhiteFieldOutput ruleIDList(List<String> ruleIDList) {
+    this.ruleIDList = ruleIDList;
+    return this;
+  }
+
+  public DataForListVulWhiteFieldOutput addRuleIDListItem(String ruleIDListItem) {
+    if (this.ruleIDList == null) {
+      this.ruleIDList = new ArrayList<String>();
+    }
+    this.ruleIDList.add(ruleIDListItem);
+    return this;
+  }
+
+   /**
+   * Get ruleIDList
+   * @return ruleIDList
+  **/
+  @Schema(description = "")
+  public List<String> getRuleIDList() {
+    return ruleIDList;
+  }
+
+  public void setRuleIDList(List<String> ruleIDList) {
+    this.ruleIDList = ruleIDList;
+  }
+
   public DataForListVulWhiteFieldOutput ruleTag(String ruleTag) {
     this.ruleTag = ruleTag;
     return this;
@@ -268,13 +354,14 @@ public class DataForListVulWhiteFieldOutput {
         Objects.equals(this.hostList, dataForListVulWhiteFieldOutput.hostList) &&
         Objects.equals(this.ID, dataForListVulWhiteFieldOutput.ID) &&
         Objects.equals(this.name, dataForListVulWhiteFieldOutput.name) &&
+        Objects.equals(this.ruleIDList, dataForListVulWhiteFieldOutput.ruleIDList) &&
         Objects.equals(this.ruleTag, dataForListVulWhiteFieldOutput.ruleTag) &&
         Objects.equals(this.updateTime, dataForListVulWhiteFieldOutput.updateTime);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(enable, fieldArea, fieldList, host, hostAddType, hostList, ID, name, ruleTag, updateTime);
+    return Objects.hash(enable, fieldArea, fieldList, host, hostAddType, hostList, ID, name, ruleIDList, ruleTag, updateTime);
   }
 
 
@@ -291,6 +378,7 @@ public class DataForListVulWhiteFieldOutput {
     sb.append("    hostList: ").append(toIndentedString(hostList)).append("\n");
     sb.append("    ID: ").append(toIndentedString(ID)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append("    ruleIDList: ").append(toIndentedString(ruleIDList)).append("\n");
     sb.append("    ruleTag: ").append(toIndentedString(ruleTag)).append("\n");
     sb.append("    updateTime: ").append(toIndentedString(updateTime)).append("\n");
     sb.append("}");

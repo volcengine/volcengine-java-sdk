@@ -42,12 +42,6 @@ public class ListCustomBotConfigResponse extends com.volcengine.model.AbstractRe
   @SerializedName("Data")
   private List<DataForListCustomBotConfigOutput> data = null;
 
-  @SerializedName("Page")
-  private Integer page = null;
-
-  @SerializedName("PageNumber")
-  private Integer pageNumber = null;
-
   @SerializedName("PageSize")
   private Integer pageSize = null;
 
@@ -117,42 +111,6 @@ public class ListCustomBotConfigResponse extends com.volcengine.model.AbstractRe
     this.data = data;
   }
 
-  public ListCustomBotConfigResponse page(Integer page) {
-    this.page = page;
-    return this;
-  }
-
-   /**
-   * Get page
-   * @return page
-  **/
-  @Schema(description = "")
-  public Integer getPage() {
-    return page;
-  }
-
-  public void setPage(Integer page) {
-    this.page = page;
-  }
-
-  public ListCustomBotConfigResponse pageNumber(Integer pageNumber) {
-    this.pageNumber = pageNumber;
-    return this;
-  }
-
-   /**
-   * Get pageNumber
-   * @return pageNumber
-  **/
-  @Schema(description = "")
-  public Integer getPageNumber() {
-    return pageNumber;
-  }
-
-  public void setPageNumber(Integer pageNumber) {
-    this.pageNumber = pageNumber;
-  }
-
   public ListCustomBotConfigResponse pageSize(Integer pageSize) {
     this.pageSize = pageSize;
     return this;
@@ -202,15 +160,13 @@ public class ListCustomBotConfigResponse extends com.volcengine.model.AbstractRe
     return Objects.equals(this.count, listCustomBotConfigResponse.count) &&
         Objects.equals(this.currentPage, listCustomBotConfigResponse.currentPage) &&
         Objects.equals(this.data, listCustomBotConfigResponse.data) &&
-        Objects.equals(this.page, listCustomBotConfigResponse.page) &&
-        Objects.equals(this.pageNumber, listCustomBotConfigResponse.pageNumber) &&
         Objects.equals(this.pageSize, listCustomBotConfigResponse.pageSize) &&
         Objects.equals(this.totalCount, listCustomBotConfigResponse.totalCount);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(count, currentPage, data, page, pageNumber, pageSize, totalCount);
+    return Objects.hash(count, currentPage, data, pageSize, totalCount);
   }
 
 
@@ -222,8 +178,6 @@ public class ListCustomBotConfigResponse extends com.volcengine.model.AbstractRe
     sb.append("    count: ").append(toIndentedString(count)).append("\n");
     sb.append("    currentPage: ").append(toIndentedString(currentPage)).append("\n");
     sb.append("    data: ").append(toIndentedString(data)).append("\n");
-    sb.append("    page: ").append(toIndentedString(page)).append("\n");
-    sb.append("    pageNumber: ").append(toIndentedString(pageNumber)).append("\n");
     sb.append("    pageSize: ").append(toIndentedString(pageSize)).append("\n");
     sb.append("    totalCount: ").append(toIndentedString(totalCount)).append("\n");
     sb.append("}");

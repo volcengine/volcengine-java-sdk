@@ -83,12 +83,6 @@ public class ListBotAnalyseProtectRulePriorityAvailableRequest {
   @SerializedName("Host")
   private String host = null;
 
-  @SerializedName("Page")
-  private Integer page = null;
-
-  @SerializedName("PageSize")
-  private Integer pageSize = null;
-
   @SerializedName("Path")
   private String path = null;
 
@@ -153,42 +147,6 @@ public class ListBotAnalyseProtectRulePriorityAvailableRequest {
 
   public void setHost(String host) {
     this.host = host;
-  }
-
-  public ListBotAnalyseProtectRulePriorityAvailableRequest page(Integer page) {
-    this.page = page;
-    return this;
-  }
-
-   /**
-   * Get page
-   * @return page
-  **/
-  @Schema(description = "")
-  public Integer getPage() {
-    return page;
-  }
-
-  public void setPage(Integer page) {
-    this.page = page;
-  }
-
-  public ListBotAnalyseProtectRulePriorityAvailableRequest pageSize(Integer pageSize) {
-    this.pageSize = pageSize;
-    return this;
-  }
-
-   /**
-   * Get pageSize
-   * @return pageSize
-  **/
-  @Schema(description = "")
-  public Integer getPageSize() {
-    return pageSize;
-  }
-
-  public void setPageSize(Integer pageSize) {
-    this.pageSize = pageSize;
   }
 
   public ListBotAnalyseProtectRulePriorityAvailableRequest path(String path) {
@@ -259,8 +217,6 @@ public class ListBotAnalyseProtectRulePriorityAvailableRequest {
     return Objects.equals(this.accurateGroup, listBotAnalyseProtectRulePriorityAvailableRequest.accurateGroup) &&
         Objects.equals(this.botSpace, listBotAnalyseProtectRulePriorityAvailableRequest.botSpace) &&
         Objects.equals(this.host, listBotAnalyseProtectRulePriorityAvailableRequest.host) &&
-        Objects.equals(this.page, listBotAnalyseProtectRulePriorityAvailableRequest.page) &&
-        Objects.equals(this.pageSize, listBotAnalyseProtectRulePriorityAvailableRequest.pageSize) &&
         Objects.equals(this.path, listBotAnalyseProtectRulePriorityAvailableRequest.path) &&
         Objects.equals(this.projectName, listBotAnalyseProtectRulePriorityAvailableRequest.projectName) &&
         Objects.equals(this.waFInstanceID, listBotAnalyseProtectRulePriorityAvailableRequest.waFInstanceID);
@@ -268,7 +224,7 @@ public class ListBotAnalyseProtectRulePriorityAvailableRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(accurateGroup, botSpace, host, page, pageSize, path, projectName, waFInstanceID);
+    return Objects.hash(accurateGroup, botSpace, host, path, projectName, waFInstanceID);
   }
 
 
@@ -280,8 +236,6 @@ public class ListBotAnalyseProtectRulePriorityAvailableRequest {
     sb.append("    accurateGroup: ").append(toIndentedString(accurateGroup)).append("\n");
     sb.append("    botSpace: ").append(toIndentedString(botSpace)).append("\n");
     sb.append("    host: ").append(toIndentedString(host)).append("\n");
-    sb.append("    page: ").append(toIndentedString(page)).append("\n");
-    sb.append("    pageSize: ").append(toIndentedString(pageSize)).append("\n");
     sb.append("    path: ").append(toIndentedString(path)).append("\n");
     sb.append("    projectName: ").append(toIndentedString(projectName)).append("\n");
     sb.append("    waFInstanceID: ").append(toIndentedString(waFInstanceID)).append("\n");

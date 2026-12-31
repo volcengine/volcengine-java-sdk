@@ -38,6 +38,52 @@ public class ListCCRuleRequest {
   @SerializedName("Host")
   private String host = null;
 
+  /**
+   * Gets or Sets orderByPriority
+   */
+  @JsonAdapter(OrderByPriorityEnum.Adapter.class)
+  public enum OrderByPriorityEnum {
+    @SerializedName("ASC")
+    ASC("ASC"),
+    @SerializedName("DESC")
+    DESC("DESC");
+
+    private String value;
+
+    OrderByPriorityEnum(String value) {
+      this.value = value;
+    }
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+    public static OrderByPriorityEnum fromValue(String input) {
+      for (OrderByPriorityEnum b : OrderByPriorityEnum.values()) {
+        if (b.value.equals(input)) {
+          return b;
+        }
+      }
+      return null;
+    }
+    public static class Adapter extends TypeAdapter<OrderByPriorityEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final OrderByPriorityEnum enumeration) throws IOException {
+        jsonWriter.value(String.valueOf(enumeration.getValue()));
+      }
+
+      @Override
+      public OrderByPriorityEnum read(final JsonReader jsonReader) throws IOException {
+        Object value = jsonReader.nextString();
+        return OrderByPriorityEnum.fromValue((String)(value));
+      }
+    }
+  }  @SerializedName("OrderByPriority")
+  private OrderByPriorityEnum orderByPriority = null;
+
   @SerializedName("Page")
   private Integer page = null;
 
@@ -99,8 +145,100 @@ public class ListCCRuleRequest {
   @SerializedName("RuleTag")
   private String ruleTag = null;
 
+  /**
+   * Gets or Sets timeOrderBy
+   */
+  @JsonAdapter(TimeOrderByEnum.Adapter.class)
+  public enum TimeOrderByEnum {
+    @SerializedName("ASC")
+    ASC("ASC"),
+    @SerializedName("DESC")
+    DESC("DESC");
+
+    private String value;
+
+    TimeOrderByEnum(String value) {
+      this.value = value;
+    }
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+    public static TimeOrderByEnum fromValue(String input) {
+      for (TimeOrderByEnum b : TimeOrderByEnum.values()) {
+        if (b.value.equals(input)) {
+          return b;
+        }
+      }
+      return null;
+    }
+    public static class Adapter extends TypeAdapter<TimeOrderByEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final TimeOrderByEnum enumeration) throws IOException {
+        jsonWriter.value(String.valueOf(enumeration.getValue()));
+      }
+
+      @Override
+      public TimeOrderByEnum read(final JsonReader jsonReader) throws IOException {
+        Object value = jsonReader.nextString();
+        return TimeOrderByEnum.fromValue((String)(value));
+      }
+    }
+  }  @SerializedName("TimeOrderBy")
+  private TimeOrderByEnum timeOrderBy = null;
+
   @SerializedName("Url")
   private String url = null;
+
+  /**
+   * Gets or Sets viewMode
+   */
+  @JsonAdapter(ViewModeEnum.Adapter.class)
+  public enum ViewModeEnum {
+    @SerializedName("group_legacy")
+    GROUP_LEGACY("group_legacy"),
+    @SerializedName("priority_flat")
+    PRIORITY_FLAT("priority_flat");
+
+    private String value;
+
+    ViewModeEnum(String value) {
+      this.value = value;
+    }
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+    public static ViewModeEnum fromValue(String input) {
+      for (ViewModeEnum b : ViewModeEnum.values()) {
+        if (b.value.equals(input)) {
+          return b;
+        }
+      }
+      return null;
+    }
+    public static class Adapter extends TypeAdapter<ViewModeEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final ViewModeEnum enumeration) throws IOException {
+        jsonWriter.value(String.valueOf(enumeration.getValue()));
+      }
+
+      @Override
+      public ViewModeEnum read(final JsonReader jsonReader) throws IOException {
+        Object value = jsonReader.nextString();
+        return ViewModeEnum.fromValue((String)(value));
+      }
+    }
+  }  @SerializedName("ViewMode")
+  private ViewModeEnum viewMode = null;
 
   @SerializedName("WAFInstanceID")
   private String waFInstanceID = null;
@@ -148,6 +286,24 @@ public class ListCCRuleRequest {
 
   public void setHost(String host) {
     this.host = host;
+  }
+
+  public ListCCRuleRequest orderByPriority(OrderByPriorityEnum orderByPriority) {
+    this.orderByPriority = orderByPriority;
+    return this;
+  }
+
+   /**
+   * Get orderByPriority
+   * @return orderByPriority
+  **/
+  @Schema(description = "")
+  public OrderByPriorityEnum getOrderByPriority() {
+    return orderByPriority;
+  }
+
+  public void setOrderByPriority(OrderByPriorityEnum orderByPriority) {
+    this.orderByPriority = orderByPriority;
   }
 
   public ListCCRuleRequest page(Integer page) {
@@ -258,6 +414,24 @@ public class ListCCRuleRequest {
     this.ruleTag = ruleTag;
   }
 
+  public ListCCRuleRequest timeOrderBy(TimeOrderByEnum timeOrderBy) {
+    this.timeOrderBy = timeOrderBy;
+    return this;
+  }
+
+   /**
+   * Get timeOrderBy
+   * @return timeOrderBy
+  **/
+  @Schema(description = "")
+  public TimeOrderByEnum getTimeOrderBy() {
+    return timeOrderBy;
+  }
+
+  public void setTimeOrderBy(TimeOrderByEnum timeOrderBy) {
+    this.timeOrderBy = timeOrderBy;
+  }
+
   public ListCCRuleRequest url(String url) {
     this.url = url;
     return this;
@@ -274,6 +448,24 @@ public class ListCCRuleRequest {
 
   public void setUrl(String url) {
     this.url = url;
+  }
+
+  public ListCCRuleRequest viewMode(ViewModeEnum viewMode) {
+    this.viewMode = viewMode;
+    return this;
+  }
+
+   /**
+   * Get viewMode
+   * @return viewMode
+  **/
+  @Schema(description = "")
+  public ViewModeEnum getViewMode() {
+    return viewMode;
+  }
+
+  public void setViewMode(ViewModeEnum viewMode) {
+    this.viewMode = viewMode;
   }
 
   public ListCCRuleRequest waFInstanceID(String waFInstanceID) {
@@ -306,19 +498,22 @@ public class ListCCRuleRequest {
     ListCCRuleRequest listCCRuleRequest = (ListCCRuleRequest) o;
     return Objects.equals(this.ccType, listCCRuleRequest.ccType) &&
         Objects.equals(this.host, listCCRuleRequest.host) &&
+        Objects.equals(this.orderByPriority, listCCRuleRequest.orderByPriority) &&
         Objects.equals(this.page, listCCRuleRequest.page) &&
         Objects.equals(this.pageSize, listCCRuleRequest.pageSize) &&
         Objects.equals(this.pathOrderBy, listCCRuleRequest.pathOrderBy) &&
         Objects.equals(this.projectName, listCCRuleRequest.projectName) &&
         Objects.equals(this.ruleName, listCCRuleRequest.ruleName) &&
         Objects.equals(this.ruleTag, listCCRuleRequest.ruleTag) &&
+        Objects.equals(this.timeOrderBy, listCCRuleRequest.timeOrderBy) &&
         Objects.equals(this.url, listCCRuleRequest.url) &&
+        Objects.equals(this.viewMode, listCCRuleRequest.viewMode) &&
         Objects.equals(this.waFInstanceID, listCCRuleRequest.waFInstanceID);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(ccType, host, page, pageSize, pathOrderBy, projectName, ruleName, ruleTag, url, waFInstanceID);
+    return Objects.hash(ccType, host, orderByPriority, page, pageSize, pathOrderBy, projectName, ruleName, ruleTag, timeOrderBy, url, viewMode, waFInstanceID);
   }
 
 
@@ -329,13 +524,16 @@ public class ListCCRuleRequest {
     
     sb.append("    ccType: ").append(toIndentedString(ccType)).append("\n");
     sb.append("    host: ").append(toIndentedString(host)).append("\n");
+    sb.append("    orderByPriority: ").append(toIndentedString(orderByPriority)).append("\n");
     sb.append("    page: ").append(toIndentedString(page)).append("\n");
     sb.append("    pageSize: ").append(toIndentedString(pageSize)).append("\n");
     sb.append("    pathOrderBy: ").append(toIndentedString(pathOrderBy)).append("\n");
     sb.append("    projectName: ").append(toIndentedString(projectName)).append("\n");
     sb.append("    ruleName: ").append(toIndentedString(ruleName)).append("\n");
     sb.append("    ruleTag: ").append(toIndentedString(ruleTag)).append("\n");
+    sb.append("    timeOrderBy: ").append(toIndentedString(timeOrderBy)).append("\n");
     sb.append("    url: ").append(toIndentedString(url)).append("\n");
+    sb.append("    viewMode: ").append(toIndentedString(viewMode)).append("\n");
     sb.append("    waFInstanceID: ").append(toIndentedString(waFInstanceID)).append("\n");
     sb.append("}");
     return sb.toString();

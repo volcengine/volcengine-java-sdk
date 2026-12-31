@@ -38,54 +38,8 @@ public class RuleForListAclRuleOutput {
   @SerializedName("AccurateGroup")
   private AccurateGroupForListAclRuleOutput accurateGroup = null;
 
-  /**
-   * Gets or Sets action
-   */
-  @JsonAdapter(ActionEnum.Adapter.class)
-  public enum ActionEnum {
-    @SerializedName("block")
-    BLOCK("block"),
-    @SerializedName("observe")
-    OBSERVE("observe");
-
-    private String value;
-
-    ActionEnum(String value) {
-      this.value = value;
-    }
-    public String getValue() {
-      return value;
-    }
-
-    @Override
-    public String toString() {
-      return String.valueOf(value);
-    }
-    public static ActionEnum fromValue(String input) {
-      for (ActionEnum b : ActionEnum.values()) {
-        if (b.value.equals(input)) {
-          return b;
-        }
-      }
-      return null;
-    }
-    public static class Adapter extends TypeAdapter<ActionEnum> {
-      @Override
-      public void write(final JsonWriter jsonWriter, final ActionEnum enumeration) throws IOException {
-        jsonWriter.value(String.valueOf(enumeration.getValue()));
-      }
-
-      @Override
-      public ActionEnum read(final JsonReader jsonReader) throws IOException {
-        Object value = jsonReader.nextString();
-        return ActionEnum.fromValue((String)(value));
-      }
-    }
-  }  @SerializedName("Action")
-  private ActionEnum action = null;
-
-  @SerializedName("AddSrc")
-  private Integer addSrc = null;
+  @SerializedName("Action")
+  private String action = null;
 
   @SerializedName("Advanced")
   private Integer advanced = null;
@@ -93,14 +47,14 @@ public class RuleForListAclRuleOutput {
   @SerializedName("ClientIp")
   private String clientIp = null;
 
+  @SerializedName("CustomResponsePageID")
+  private String customResponsePageID = null;
+
   @SerializedName("Description")
   private String description = null;
 
   @SerializedName("Enable")
   private Integer enable = null;
-
-  @SerializedName("Host")
-  private String host = null;
 
   @SerializedName("HostAddType")
   private Integer hostAddType = null;
@@ -214,8 +168,8 @@ public class RuleForListAclRuleOutput {
   }  @SerializedName("PermitFeature")
   private List<PermitFeatureEnum> permitFeature = null;
 
-  @SerializedName("PrefixSwitch")
-  private Integer prefixSwitch = null;
+  @SerializedName("Priority")
+  private Integer priority = null;
 
   @SerializedName("RuleTag")
   private String ruleTag = null;
@@ -245,7 +199,7 @@ public class RuleForListAclRuleOutput {
     this.accurateGroup = accurateGroup;
   }
 
-  public RuleForListAclRuleOutput action(ActionEnum action) {
+  public RuleForListAclRuleOutput action(String action) {
     this.action = action;
     return this;
   }
@@ -255,30 +209,12 @@ public class RuleForListAclRuleOutput {
    * @return action
   **/
   @Schema(description = "")
-  public ActionEnum getAction() {
+  public String getAction() {
     return action;
   }
 
-  public void setAction(ActionEnum action) {
+  public void setAction(String action) {
     this.action = action;
-  }
-
-  public RuleForListAclRuleOutput addSrc(Integer addSrc) {
-    this.addSrc = addSrc;
-    return this;
-  }
-
-   /**
-   * Get addSrc
-   * @return addSrc
-  **/
-  @Schema(description = "")
-  public Integer getAddSrc() {
-    return addSrc;
-  }
-
-  public void setAddSrc(Integer addSrc) {
-    this.addSrc = addSrc;
   }
 
   public RuleForListAclRuleOutput advanced(Integer advanced) {
@@ -317,6 +253,24 @@ public class RuleForListAclRuleOutput {
     this.clientIp = clientIp;
   }
 
+  public RuleForListAclRuleOutput customResponsePageID(String customResponsePageID) {
+    this.customResponsePageID = customResponsePageID;
+    return this;
+  }
+
+   /**
+   * Get customResponsePageID
+   * @return customResponsePageID
+  **/
+  @Schema(description = "")
+  public String getCustomResponsePageID() {
+    return customResponsePageID;
+  }
+
+  public void setCustomResponsePageID(String customResponsePageID) {
+    this.customResponsePageID = customResponsePageID;
+  }
+
   public RuleForListAclRuleOutput description(String description) {
     this.description = description;
     return this;
@@ -351,24 +305,6 @@ public class RuleForListAclRuleOutput {
 
   public void setEnable(Integer enable) {
     this.enable = enable;
-  }
-
-  public RuleForListAclRuleOutput host(String host) {
-    this.host = host;
-    return this;
-  }
-
-   /**
-   * Get host
-   * @return host
-  **/
-  @Schema(description = "")
-  public String getHost() {
-    return host;
-  }
-
-  public void setHost(String host) {
-    this.host = host;
   }
 
   public RuleForListAclRuleOutput hostAddType(Integer hostAddType) {
@@ -679,22 +615,24 @@ public class RuleForListAclRuleOutput {
     this.permitFeature = permitFeature;
   }
 
-  public RuleForListAclRuleOutput prefixSwitch(Integer prefixSwitch) {
-    this.prefixSwitch = prefixSwitch;
+  public RuleForListAclRuleOutput priority(Integer priority) {
+    this.priority = priority;
     return this;
   }
 
    /**
-   * Get prefixSwitch
-   * @return prefixSwitch
+   * Get priority
+   * minimum: 1
+   * maximum: 99
+   * @return priority
   **/
-  @Schema(description = "")
-  public Integer getPrefixSwitch() {
-    return prefixSwitch;
+ @Min(1) @Max(99)  @Schema(description = "")
+  public Integer getPriority() {
+    return priority;
   }
 
-  public void setPrefixSwitch(Integer prefixSwitch) {
-    this.prefixSwitch = prefixSwitch;
+  public void setPriority(Integer priority) {
+    this.priority = priority;
   }
 
   public RuleForListAclRuleOutput ruleTag(String ruleTag) {
@@ -763,12 +701,11 @@ public class RuleForListAclRuleOutput {
     RuleForListAclRuleOutput ruleForListAclRuleOutput = (RuleForListAclRuleOutput) o;
     return Objects.equals(this.accurateGroup, ruleForListAclRuleOutput.accurateGroup) &&
         Objects.equals(this.action, ruleForListAclRuleOutput.action) &&
-        Objects.equals(this.addSrc, ruleForListAclRuleOutput.addSrc) &&
         Objects.equals(this.advanced, ruleForListAclRuleOutput.advanced) &&
         Objects.equals(this.clientIp, ruleForListAclRuleOutput.clientIp) &&
+        Objects.equals(this.customResponsePageID, ruleForListAclRuleOutput.customResponsePageID) &&
         Objects.equals(this.description, ruleForListAclRuleOutput.description) &&
         Objects.equals(this.enable, ruleForListAclRuleOutput.enable) &&
-        Objects.equals(this.host, ruleForListAclRuleOutput.host) &&
         Objects.equals(this.hostAddType, ruleForListAclRuleOutput.hostAddType) &&
         Objects.equals(this.hostGroupId, ruleForListAclRuleOutput.hostGroupId) &&
         Objects.equals(this.hostGroups, ruleForListAclRuleOutput.hostGroups) &&
@@ -782,7 +719,7 @@ public class RuleForListAclRuleOutput {
         Objects.equals(this.ipLocationSubregion, ruleForListAclRuleOutput.ipLocationSubregion) &&
         Objects.equals(this.name, ruleForListAclRuleOutput.name) &&
         Objects.equals(this.permitFeature, ruleForListAclRuleOutput.permitFeature) &&
-        Objects.equals(this.prefixSwitch, ruleForListAclRuleOutput.prefixSwitch) &&
+        Objects.equals(this.priority, ruleForListAclRuleOutput.priority) &&
         Objects.equals(this.ruleTag, ruleForListAclRuleOutput.ruleTag) &&
         Objects.equals(this.updateTime, ruleForListAclRuleOutput.updateTime) &&
         Objects.equals(this.url, ruleForListAclRuleOutput.url);
@@ -790,7 +727,7 @@ public class RuleForListAclRuleOutput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(accurateGroup, action, addSrc, advanced, clientIp, description, enable, host, hostAddType, hostGroupId, hostGroups, hostList, ID, ipAddType, ipGroupId, ipGroups, ipList, ipLocationCountry, ipLocationSubregion, name, permitFeature, prefixSwitch, ruleTag, updateTime, url);
+    return Objects.hash(accurateGroup, action, advanced, clientIp, customResponsePageID, description, enable, hostAddType, hostGroupId, hostGroups, hostList, ID, ipAddType, ipGroupId, ipGroups, ipList, ipLocationCountry, ipLocationSubregion, name, permitFeature, priority, ruleTag, updateTime, url);
   }
 
 
@@ -801,12 +738,11 @@ public class RuleForListAclRuleOutput {
     
     sb.append("    accurateGroup: ").append(toIndentedString(accurateGroup)).append("\n");
     sb.append("    action: ").append(toIndentedString(action)).append("\n");
-    sb.append("    addSrc: ").append(toIndentedString(addSrc)).append("\n");
     sb.append("    advanced: ").append(toIndentedString(advanced)).append("\n");
     sb.append("    clientIp: ").append(toIndentedString(clientIp)).append("\n");
+    sb.append("    customResponsePageID: ").append(toIndentedString(customResponsePageID)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    enable: ").append(toIndentedString(enable)).append("\n");
-    sb.append("    host: ").append(toIndentedString(host)).append("\n");
     sb.append("    hostAddType: ").append(toIndentedString(hostAddType)).append("\n");
     sb.append("    hostGroupId: ").append(toIndentedString(hostGroupId)).append("\n");
     sb.append("    hostGroups: ").append(toIndentedString(hostGroups)).append("\n");
@@ -820,7 +756,7 @@ public class RuleForListAclRuleOutput {
     sb.append("    ipLocationSubregion: ").append(toIndentedString(ipLocationSubregion)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    permitFeature: ").append(toIndentedString(permitFeature)).append("\n");
-    sb.append("    prefixSwitch: ").append(toIndentedString(prefixSwitch)).append("\n");
+    sb.append("    priority: ").append(toIndentedString(priority)).append("\n");
     sb.append("    ruleTag: ").append(toIndentedString(ruleTag)).append("\n");
     sb.append("    updateTime: ").append(toIndentedString(updateTime)).append("\n");
     sb.append("    url: ").append(toIndentedString(url)).append("\n");

@@ -83,7 +83,7 @@ public class UpdateBotAnalyseProtectRuleRequest {
   private Integer rulePriority = null;
 
   @SerializedName("SingleProportion")
-  private Double singleProportion = null;
+  private Float singleProportion = null;
 
   @SerializedName("SingleThreshold")
   private Integer singleThreshold = null;
@@ -406,7 +406,7 @@ public class UpdateBotAnalyseProtectRuleRequest {
     this.rulePriority = rulePriority;
   }
 
-  public UpdateBotAnalyseProtectRuleRequest singleProportion(Double singleProportion) {
+  public UpdateBotAnalyseProtectRuleRequest singleProportion(Float singleProportion) {
     this.singleProportion = singleProportion;
     return this;
   }
@@ -416,11 +416,11 @@ public class UpdateBotAnalyseProtectRuleRequest {
    * @return singleProportion
   **/
   @Schema(description = "")
-  public Double getSingleProportion() {
+  public Float getSingleProportion() {
     return singleProportion;
   }
 
-  public void setSingleProportion(Double singleProportion) {
+  public void setSingleProportion(Float singleProportion) {
     this.singleProportion = singleProportion;
   }
 

@@ -131,6 +131,9 @@ public class UpdateAclRuleRequest {
   @SerializedName("Advanced")
   private Integer advanced = null;
 
+  @SerializedName("CustomResponsePageID")
+  private String customResponsePageID = null;
+
   @SerializedName("Description")
   private String description = null;
 
@@ -243,6 +246,9 @@ public class UpdateAclRuleRequest {
   }  @SerializedName("PermitFeature")
   private List<PermitFeatureEnum> permitFeature = null;
 
+  @SerializedName("Priority")
+  private Integer priority = null;
+
   @SerializedName("ProjectName")
   private String projectName = null;
 
@@ -324,6 +330,24 @@ public class UpdateAclRuleRequest {
 
   public void setAdvanced(Integer advanced) {
     this.advanced = advanced;
+  }
+
+  public UpdateAclRuleRequest customResponsePageID(String customResponsePageID) {
+    this.customResponsePageID = customResponsePageID;
+    return this;
+  }
+
+   /**
+   * Get customResponsePageID
+   * @return customResponsePageID
+  **/
+  @Schema(description = "")
+  public String getCustomResponsePageID() {
+    return customResponsePageID;
+  }
+
+  public void setCustomResponsePageID(String customResponsePageID) {
+    this.customResponsePageID = customResponsePageID;
   }
 
   public UpdateAclRuleRequest description(String description) {
@@ -621,6 +645,26 @@ public class UpdateAclRuleRequest {
     this.permitFeature = permitFeature;
   }
 
+  public UpdateAclRuleRequest priority(Integer priority) {
+    this.priority = priority;
+    return this;
+  }
+
+   /**
+   * Get priority
+   * minimum: 1
+   * maximum: 99
+   * @return priority
+  **/
+ @Min(1) @Max(99)  @Schema(description = "")
+  public Integer getPriority() {
+    return priority;
+  }
+
+  public void setPriority(Integer priority) {
+    this.priority = priority;
+  }
+
   public UpdateAclRuleRequest projectName(String projectName) {
     this.projectName = projectName;
     return this;
@@ -690,6 +734,7 @@ public class UpdateAclRuleRequest {
         Objects.equals(this.aclType, updateAclRuleRequest.aclType) &&
         Objects.equals(this.action, updateAclRuleRequest.action) &&
         Objects.equals(this.advanced, updateAclRuleRequest.advanced) &&
+        Objects.equals(this.customResponsePageID, updateAclRuleRequest.customResponsePageID) &&
         Objects.equals(this.description, updateAclRuleRequest.description) &&
         Objects.equals(this.enable, updateAclRuleRequest.enable) &&
         Objects.equals(this.hostAddType, updateAclRuleRequest.hostAddType) &&
@@ -703,6 +748,7 @@ public class UpdateAclRuleRequest {
         Objects.equals(this.ipLocationSubregion, updateAclRuleRequest.ipLocationSubregion) &&
         Objects.equals(this.name, updateAclRuleRequest.name) &&
         Objects.equals(this.permitFeature, updateAclRuleRequest.permitFeature) &&
+        Objects.equals(this.priority, updateAclRuleRequest.priority) &&
         Objects.equals(this.projectName, updateAclRuleRequest.projectName) &&
         Objects.equals(this.url, updateAclRuleRequest.url) &&
         Objects.equals(this.waFInstanceID, updateAclRuleRequest.waFInstanceID);
@@ -710,7 +756,7 @@ public class UpdateAclRuleRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(accurateGroup, aclType, action, advanced, description, enable, hostAddType, hostGroupId, hostList, ID, ipAddType, ipGroupId, ipList, ipLocationCountry, ipLocationSubregion, name, permitFeature, projectName, url, waFInstanceID);
+    return Objects.hash(accurateGroup, aclType, action, advanced, customResponsePageID, description, enable, hostAddType, hostGroupId, hostList, ID, ipAddType, ipGroupId, ipList, ipLocationCountry, ipLocationSubregion, name, permitFeature, priority, projectName, url, waFInstanceID);
   }
 
 
@@ -723,6 +769,7 @@ public class UpdateAclRuleRequest {
     sb.append("    aclType: ").append(toIndentedString(aclType)).append("\n");
     sb.append("    action: ").append(toIndentedString(action)).append("\n");
     sb.append("    advanced: ").append(toIndentedString(advanced)).append("\n");
+    sb.append("    customResponsePageID: ").append(toIndentedString(customResponsePageID)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    enable: ").append(toIndentedString(enable)).append("\n");
     sb.append("    hostAddType: ").append(toIndentedString(hostAddType)).append("\n");
@@ -736,6 +783,7 @@ public class UpdateAclRuleRequest {
     sb.append("    ipLocationSubregion: ").append(toIndentedString(ipLocationSubregion)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    permitFeature: ").append(toIndentedString(permitFeature)).append("\n");
+    sb.append("    priority: ").append(toIndentedString(priority)).append("\n");
     sb.append("    projectName: ").append(toIndentedString(projectName)).append("\n");
     sb.append("    url: ").append(toIndentedString(url)).append("\n");
     sb.append("    waFInstanceID: ").append(toIndentedString(waFInstanceID)).append("\n");

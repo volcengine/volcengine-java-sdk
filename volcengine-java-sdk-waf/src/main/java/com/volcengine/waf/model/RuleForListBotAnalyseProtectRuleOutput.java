@@ -74,7 +74,7 @@ public class RuleForListBotAnalyseProtectRuleOutput {
   private String name = null;
 
   @SerializedName("PassRatio")
-  private Double passRatio = null;
+  private Float passRatio = null;
 
   @SerializedName("Path")
   private String path = null;
@@ -347,7 +347,7 @@ public class RuleForListBotAnalyseProtectRuleOutput {
     this.name = name;
   }
 
-  public RuleForListBotAnalyseProtectRuleOutput passRatio(Double passRatio) {
+  public RuleForListBotAnalyseProtectRuleOutput passRatio(Float passRatio) {
     this.passRatio = passRatio;
     return this;
   }
@@ -357,11 +357,11 @@ public class RuleForListBotAnalyseProtectRuleOutput {
    * @return passRatio
   **/
   @Schema(description = "")
-  public Double getPassRatio() {
+  public Float getPassRatio() {
     return passRatio;
   }
 
-  public void setPassRatio(Double passRatio) {
+  public void setPassRatio(Float passRatio) {
     this.passRatio = passRatio;
   }
 

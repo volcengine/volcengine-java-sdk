@@ -50,6 +50,9 @@ public class ListVulWhiteFieldRequest {
   @SerializedName("ProjectName")
   private String projectName = null;
 
+  @SerializedName("RuleIDList")
+  private List<String> ruleIDList = null;
+
   @SerializedName("RuleTag")
   private String ruleTag = null;
 
@@ -172,6 +175,32 @@ public class ListVulWhiteFieldRequest {
     this.projectName = projectName;
   }
 
+  public ListVulWhiteFieldRequest ruleIDList(List<String> ruleIDList) {
+    this.ruleIDList = ruleIDList;
+    return this;
+  }
+
+  public ListVulWhiteFieldRequest addRuleIDListItem(String ruleIDListItem) {
+    if (this.ruleIDList == null) {
+      this.ruleIDList = new ArrayList<String>();
+    }
+    this.ruleIDList.add(ruleIDListItem);
+    return this;
+  }
+
+   /**
+   * Get ruleIDList
+   * @return ruleIDList
+  **/
+  @Schema(description = "")
+  public List<String> getRuleIDList() {
+    return ruleIDList;
+  }
+
+  public void setRuleIDList(List<String> ruleIDList) {
+    this.ruleIDList = ruleIDList;
+  }
+
   public ListVulWhiteFieldRequest ruleTag(String ruleTag) {
     this.ruleTag = ruleTag;
     return this;
@@ -224,13 +253,14 @@ public class ListVulWhiteFieldRequest {
         Objects.equals(this.page, listVulWhiteFieldRequest.page) &&
         Objects.equals(this.pageSize, listVulWhiteFieldRequest.pageSize) &&
         Objects.equals(this.projectName, listVulWhiteFieldRequest.projectName) &&
+        Objects.equals(this.ruleIDList, listVulWhiteFieldRequest.ruleIDList) &&
         Objects.equals(this.ruleTag, listVulWhiteFieldRequest.ruleTag) &&
         Objects.equals(this.waFInstanceID, listVulWhiteFieldRequest.waFInstanceID);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(host, hostAddType, hostList, page, pageSize, projectName, ruleTag, waFInstanceID);
+    return Objects.hash(host, hostAddType, hostList, page, pageSize, projectName, ruleIDList, ruleTag, waFInstanceID);
   }
 
 
@@ -245,6 +275,7 @@ public class ListVulWhiteFieldRequest {
     sb.append("    page: ").append(toIndentedString(page)).append("\n");
     sb.append("    pageSize: ").append(toIndentedString(pageSize)).append("\n");
     sb.append("    projectName: ").append(toIndentedString(projectName)).append("\n");
+    sb.append("    ruleIDList: ").append(toIndentedString(ruleIDList)).append("\n");
     sb.append("    ruleTag: ").append(toIndentedString(ruleTag)).append("\n");
     sb.append("    waFInstanceID: ").append(toIndentedString(waFInstanceID)).append("\n");
     sb.append("}");

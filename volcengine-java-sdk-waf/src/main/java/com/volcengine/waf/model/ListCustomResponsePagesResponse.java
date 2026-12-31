@@ -19,22 +19,28 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import com.volcengine.waf.model.DataForListCustomResponsePagesOutput;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
- * PageInfoForUpdateAclRuleOutput
+ * ListCustomResponsePagesResponse
  */
 
 
 
-public class PageInfoForUpdateAclRuleOutput {
+public class ListCustomResponsePagesResponse extends com.volcengine.model.AbstractResponse {
   @SerializedName("Count")
   private Integer count = null;
 
   @SerializedName("CurrentPage")
   private Integer currentPage = null;
+
+  @SerializedName("Data")
+  private List<DataForListCustomResponsePagesOutput> data = null;
 
   @SerializedName("PageSize")
   private Integer pageSize = null;
@@ -42,7 +48,7 @@ public class PageInfoForUpdateAclRuleOutput {
   @SerializedName("TotalCount")
   private Integer totalCount = null;
 
-  public PageInfoForUpdateAclRuleOutput count(Integer count) {
+  public ListCustomResponsePagesResponse count(Integer count) {
     this.count = count;
     return this;
   }
@@ -60,7 +66,7 @@ public class PageInfoForUpdateAclRuleOutput {
     this.count = count;
   }
 
-  public PageInfoForUpdateAclRuleOutput currentPage(Integer currentPage) {
+  public ListCustomResponsePagesResponse currentPage(Integer currentPage) {
     this.currentPage = currentPage;
     return this;
   }
@@ -78,7 +84,34 @@ public class PageInfoForUpdateAclRuleOutput {
     this.currentPage = currentPage;
   }
 
-  public PageInfoForUpdateAclRuleOutput pageSize(Integer pageSize) {
+  public ListCustomResponsePagesResponse data(List<DataForListCustomResponsePagesOutput> data) {
+    this.data = data;
+    return this;
+  }
+
+  public ListCustomResponsePagesResponse addDataItem(DataForListCustomResponsePagesOutput dataItem) {
+    if (this.data == null) {
+      this.data = new ArrayList<DataForListCustomResponsePagesOutput>();
+    }
+    this.data.add(dataItem);
+    return this;
+  }
+
+   /**
+   * Get data
+   * @return data
+  **/
+  @Valid
+  @Schema(description = "")
+  public List<DataForListCustomResponsePagesOutput> getData() {
+    return data;
+  }
+
+  public void setData(List<DataForListCustomResponsePagesOutput> data) {
+    this.data = data;
+  }
+
+  public ListCustomResponsePagesResponse pageSize(Integer pageSize) {
     this.pageSize = pageSize;
     return this;
   }
@@ -96,7 +129,7 @@ public class PageInfoForUpdateAclRuleOutput {
     this.pageSize = pageSize;
   }
 
-  public PageInfoForUpdateAclRuleOutput totalCount(Integer totalCount) {
+  public ListCustomResponsePagesResponse totalCount(Integer totalCount) {
     this.totalCount = totalCount;
     return this;
   }
@@ -123,26 +156,28 @@ public class PageInfoForUpdateAclRuleOutput {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    PageInfoForUpdateAclRuleOutput pageInfoForUpdateAclRuleOutput = (PageInfoForUpdateAclRuleOutput) o;
-    return Objects.equals(this.count, pageInfoForUpdateAclRuleOutput.count) &&
-        Objects.equals(this.currentPage, pageInfoForUpdateAclRuleOutput.currentPage) &&
-        Objects.equals(this.pageSize, pageInfoForUpdateAclRuleOutput.pageSize) &&
-        Objects.equals(this.totalCount, pageInfoForUpdateAclRuleOutput.totalCount);
+    ListCustomResponsePagesResponse listCustomResponsePagesResponse = (ListCustomResponsePagesResponse) o;
+    return Objects.equals(this.count, listCustomResponsePagesResponse.count) &&
+        Objects.equals(this.currentPage, listCustomResponsePagesResponse.currentPage) &&
+        Objects.equals(this.data, listCustomResponsePagesResponse.data) &&
+        Objects.equals(this.pageSize, listCustomResponsePagesResponse.pageSize) &&
+        Objects.equals(this.totalCount, listCustomResponsePagesResponse.totalCount);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(count, currentPage, pageSize, totalCount);
+    return Objects.hash(count, currentPage, data, pageSize, totalCount);
   }
 
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class PageInfoForUpdateAclRuleOutput {\n");
+    sb.append("class ListCustomResponsePagesResponse {\n");
     
     sb.append("    count: ").append(toIndentedString(count)).append("\n");
     sb.append("    currentPage: ").append(toIndentedString(currentPage)).append("\n");
+    sb.append("    data: ").append(toIndentedString(data)).append("\n");
     sb.append("    pageSize: ").append(toIndentedString(pageSize)).append("\n");
     sb.append("    totalCount: ").append(toIndentedString(totalCount)).append("\n");
     sb.append("}");

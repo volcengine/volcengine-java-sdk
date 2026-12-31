@@ -14,43 +14,15 @@ package com.volcengine.waf.model;
 
 import java.util.Objects;
 import java.util.Arrays;
-import com.google.gson.TypeAdapter;
-import com.google.gson.annotations.JsonAdapter;
-import com.google.gson.annotations.SerializedName;
-import com.google.gson.stream.JsonReader;
-import com.google.gson.stream.JsonWriter;
-import io.swagger.v3.oas.annotations.media.Schema;
-import java.io.IOException;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
- * ResultForUpdateAclRuleOutput
+ * ErrorForListAreaBlockRuleOutput
  */
 
 
 
-public class ResultForUpdateAclRuleOutput {
-  @SerializedName("Id")
-  private Integer id = null;
-
-  public ResultForUpdateAclRuleOutput id(Integer id) {
-    this.id = id;
-    return this;
-  }
-
-   /**
-   * Get id
-   * @return id
-  **/
-  @Schema(description = "")
-  public Integer getId() {
-    return id;
-  }
-
-  public void setId(Integer id) {
-    this.id = id;
-  }
-
+public class ErrorForListAreaBlockRuleOutput {
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -60,22 +32,20 @@ public class ResultForUpdateAclRuleOutput {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    ResultForUpdateAclRuleOutput resultForUpdateAclRuleOutput = (ResultForUpdateAclRuleOutput) o;
-    return Objects.equals(this.id, resultForUpdateAclRuleOutput.id);
+    return true;
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id);
+    return Objects.hash();
   }
 
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class ResultForUpdateAclRuleOutput {\n");
+    sb.append("class ErrorForListAreaBlockRuleOutput {\n");
     
-    sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("}");
     return sb.toString();
   }

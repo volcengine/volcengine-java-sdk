@@ -24,31 +24,52 @@ import java.io.IOException;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
- * ResultForCreateAclRuleOutput
+ * HeaderForUpdateCustomResponsePageInput
  */
 
 
 
-public class ResultForCreateAclRuleOutput {
-  @SerializedName("Id")
-  private Integer id = null;
+public class HeaderForUpdateCustomResponsePageInput {
+  @SerializedName("Key")
+  private String key = null;
 
-  public ResultForCreateAclRuleOutput id(Integer id) {
-    this.id = id;
+  @SerializedName("Value")
+  private String value = null;
+
+  public HeaderForUpdateCustomResponsePageInput key(String key) {
+    this.key = key;
     return this;
   }
 
    /**
-   * Get id
-   * @return id
+   * Get key
+   * @return key
   **/
   @Schema(description = "")
-  public Integer getId() {
-    return id;
+  public String getKey() {
+    return key;
   }
 
-  public void setId(Integer id) {
-    this.id = id;
+  public void setKey(String key) {
+    this.key = key;
+  }
+
+  public HeaderForUpdateCustomResponsePageInput value(String value) {
+    this.value = value;
+    return this;
+  }
+
+   /**
+   * Get value
+   * @return value
+  **/
+  @Schema(description = "")
+  public String getValue() {
+    return value;
+  }
+
+  public void setValue(String value) {
+    this.value = value;
   }
 
 
@@ -60,22 +81,24 @@ public class ResultForCreateAclRuleOutput {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    ResultForCreateAclRuleOutput resultForCreateAclRuleOutput = (ResultForCreateAclRuleOutput) o;
-    return Objects.equals(this.id, resultForCreateAclRuleOutput.id);
+    HeaderForUpdateCustomResponsePageInput headerForUpdateCustomResponsePageInput = (HeaderForUpdateCustomResponsePageInput) o;
+    return Objects.equals(this.key, headerForUpdateCustomResponsePageInput.key) &&
+        Objects.equals(this.value, headerForUpdateCustomResponsePageInput.value);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id);
+    return Objects.hash(key, value);
   }
 
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class ResultForCreateAclRuleOutput {\n");
+    sb.append("class HeaderForUpdateCustomResponsePageInput {\n");
     
-    sb.append("    id: ").append(toIndentedString(id)).append("\n");
+    sb.append("    key: ").append(toIndentedString(key)).append("\n");
+    sb.append("    value: ").append(toIndentedString(value)).append("\n");
     sb.append("}");
     return sb.toString();
   }
