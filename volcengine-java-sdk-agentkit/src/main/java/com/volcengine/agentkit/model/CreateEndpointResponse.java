@@ -19,7 +19,6 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
-import com.volcengine.agentkit.model.ResponseMetadataForCreateEndpointOutput;
 import com.volcengine.agentkit.model.ResultForCreateEndpointOutput;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.IOException;
@@ -32,30 +31,8 @@ import javax.validation.Valid;
 
 
 public class CreateEndpointResponse extends com.volcengine.model.AbstractResponse {
-  @SerializedName("ResponseMetadata")
-  private ResponseMetadataForCreateEndpointOutput responseMetadata = null;
-
   @SerializedName("Result")
   private ResultForCreateEndpointOutput result = null;
-
-  public CreateEndpointResponse responseMetadata(ResponseMetadataForCreateEndpointOutput responseMetadata) {
-    this.responseMetadata = responseMetadata;
-    return this;
-  }
-
-   /**
-   * Get responseMetadata
-   * @return responseMetadata
-  **/
-  @Valid
-  @Schema(description = "")
-  public ResponseMetadataForCreateEndpointOutput getResponseMetadata() {
-    return responseMetadata;
-  }
-
-  public void setResponseMetadata(ResponseMetadataForCreateEndpointOutput responseMetadata) {
-    this.responseMetadata = responseMetadata;
-  }
 
   public CreateEndpointResponse result(ResultForCreateEndpointOutput result) {
     this.result = result;
@@ -86,13 +63,12 @@ public class CreateEndpointResponse extends com.volcengine.model.AbstractRespons
       return false;
     }
     CreateEndpointResponse createEndpointResponse = (CreateEndpointResponse) o;
-    return Objects.equals(this.responseMetadata, createEndpointResponse.responseMetadata) &&
-        Objects.equals(this.result, createEndpointResponse.result);
+    return Objects.equals(this.result, createEndpointResponse.result);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(responseMetadata, result);
+    return Objects.hash(result);
   }
 
 
@@ -101,7 +77,6 @@ public class CreateEndpointResponse extends com.volcengine.model.AbstractRespons
     StringBuilder sb = new StringBuilder();
     sb.append("class CreateEndpointResponse {\n");
     
-    sb.append("    responseMetadata: ").append(toIndentedString(responseMetadata)).append("\n");
     sb.append("    result: ").append(toIndentedString(result)).append("\n");
     sb.append("}");
     return sb.toString();

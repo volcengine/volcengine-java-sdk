@@ -19,7 +19,6 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
-import com.volcengine.agentkit.model.ResponseMetadataForListRuntimeTemplatesOutput;
 import com.volcengine.agentkit.model.ResultForListRuntimeTemplatesOutput;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.IOException;
@@ -32,30 +31,8 @@ import javax.validation.Valid;
 
 
 public class ListRuntimeTemplatesResponse extends com.volcengine.model.AbstractResponse {
-  @SerializedName("ResponseMetadata")
-  private ResponseMetadataForListRuntimeTemplatesOutput responseMetadata = null;
-
   @SerializedName("Result")
   private ResultForListRuntimeTemplatesOutput result = null;
-
-  public ListRuntimeTemplatesResponse responseMetadata(ResponseMetadataForListRuntimeTemplatesOutput responseMetadata) {
-    this.responseMetadata = responseMetadata;
-    return this;
-  }
-
-   /**
-   * Get responseMetadata
-   * @return responseMetadata
-  **/
-  @Valid
-  @Schema(description = "")
-  public ResponseMetadataForListRuntimeTemplatesOutput getResponseMetadata() {
-    return responseMetadata;
-  }
-
-  public void setResponseMetadata(ResponseMetadataForListRuntimeTemplatesOutput responseMetadata) {
-    this.responseMetadata = responseMetadata;
-  }
 
   public ListRuntimeTemplatesResponse result(ResultForListRuntimeTemplatesOutput result) {
     this.result = result;
@@ -86,13 +63,12 @@ public class ListRuntimeTemplatesResponse extends com.volcengine.model.AbstractR
       return false;
     }
     ListRuntimeTemplatesResponse listRuntimeTemplatesResponse = (ListRuntimeTemplatesResponse) o;
-    return Objects.equals(this.responseMetadata, listRuntimeTemplatesResponse.responseMetadata) &&
-        Objects.equals(this.result, listRuntimeTemplatesResponse.result);
+    return Objects.equals(this.result, listRuntimeTemplatesResponse.result);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(responseMetadata, result);
+    return Objects.hash(result);
   }
 
 
@@ -101,7 +77,6 @@ public class ListRuntimeTemplatesResponse extends com.volcengine.model.AbstractR
     StringBuilder sb = new StringBuilder();
     sb.append("class ListRuntimeTemplatesResponse {\n");
     
-    sb.append("    responseMetadata: ").append(toIndentedString(responseMetadata)).append("\n");
     sb.append("    result: ").append(toIndentedString(result)).append("\n");
     sb.append("}");
     return sb.toString();
