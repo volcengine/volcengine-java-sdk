@@ -19,8 +19,11 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import com.volcengine.dbw.model.InstanceForDescribeInstancesOutput;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
 /**
@@ -30,8 +33,38 @@ import javax.validation.Valid;
 
 
 public class DescribeInstancesResponse extends com.volcengine.model.AbstractResponse {
+  @SerializedName("Instances")
+  private List<InstanceForDescribeInstancesOutput> instances = null;
+
   @SerializedName("Total")
   private Integer total = null;
+
+  public DescribeInstancesResponse instances(List<InstanceForDescribeInstancesOutput> instances) {
+    this.instances = instances;
+    return this;
+  }
+
+  public DescribeInstancesResponse addInstancesItem(InstanceForDescribeInstancesOutput instancesItem) {
+    if (this.instances == null) {
+      this.instances = new ArrayList<InstanceForDescribeInstancesOutput>();
+    }
+    this.instances.add(instancesItem);
+    return this;
+  }
+
+   /**
+   * Get instances
+   * @return instances
+  **/
+  @Valid
+  @Schema(description = "")
+  public List<InstanceForDescribeInstancesOutput> getInstances() {
+    return instances;
+  }
+
+  public void setInstances(List<InstanceForDescribeInstancesOutput> instances) {
+    this.instances = instances;
+  }
 
   public DescribeInstancesResponse total(Integer total) {
     this.total = total;
@@ -61,12 +94,13 @@ public class DescribeInstancesResponse extends com.volcengine.model.AbstractResp
       return false;
     }
     DescribeInstancesResponse describeInstancesResponse = (DescribeInstancesResponse) o;
-    return Objects.equals(this.total, describeInstancesResponse.total);
+    return Objects.equals(this.instances, describeInstancesResponse.instances) &&
+        Objects.equals(this.total, describeInstancesResponse.total);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(total);
+    return Objects.hash(instances, total);
   }
 
 
@@ -75,6 +109,7 @@ public class DescribeInstancesResponse extends com.volcengine.model.AbstractResp
     StringBuilder sb = new StringBuilder();
     sb.append("class DescribeInstancesResponse {\n");
     
+    sb.append("    instances: ").append(toIndentedString(instances)).append("\n");
     sb.append("    total: ").append(toIndentedString(total)).append("\n");
     sb.append("}");
     return sb.toString();
