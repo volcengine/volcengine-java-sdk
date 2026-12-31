@@ -39,6 +39,9 @@ public class InstanceForGetServiceStatusOutput {
   @SerializedName("InstanceName")
   private String instanceName = null;
 
+  @SerializedName("InstanceType")
+  private String instanceType = null;
+
   @SerializedName("Region")
   private String region = null;
 
@@ -142,6 +145,24 @@ public class InstanceForGetServiceStatusOutput {
     this.instanceName = instanceName;
   }
 
+  public InstanceForGetServiceStatusOutput instanceType(String instanceType) {
+    this.instanceType = instanceType;
+    return this;
+  }
+
+   /**
+   * Get instanceType
+   * @return instanceType
+  **/
+  @Schema(description = "")
+  public String getInstanceType() {
+    return instanceType;
+  }
+
+  public void setInstanceType(String instanceType) {
+    this.instanceType = instanceType;
+  }
+
   public InstanceForGetServiceStatusOutput region(String region) {
     this.region = region;
     return this;
@@ -191,13 +212,14 @@ public class InstanceForGetServiceStatusOutput {
     return Objects.equals(this.createdTime, instanceForGetServiceStatusOutput.createdTime) &&
         Objects.equals(this.instanceId, instanceForGetServiceStatusOutput.instanceId) &&
         Objects.equals(this.instanceName, instanceForGetServiceStatusOutput.instanceName) &&
+        Objects.equals(this.instanceType, instanceForGetServiceStatusOutput.instanceType) &&
         Objects.equals(this.region, instanceForGetServiceStatusOutput.region) &&
         Objects.equals(this.status, instanceForGetServiceStatusOutput.status);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(createdTime, instanceId, instanceName, region, status);
+    return Objects.hash(createdTime, instanceId, instanceName, instanceType, region, status);
   }
 
 
@@ -209,6 +231,7 @@ public class InstanceForGetServiceStatusOutput {
     sb.append("    createdTime: ").append(toIndentedString(createdTime)).append("\n");
     sb.append("    instanceId: ").append(toIndentedString(instanceId)).append("\n");
     sb.append("    instanceName: ").append(toIndentedString(instanceName)).append("\n");
+    sb.append("    instanceType: ").append(toIndentedString(instanceType)).append("\n");
     sb.append("    region: ").append(toIndentedString(region)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("}");
