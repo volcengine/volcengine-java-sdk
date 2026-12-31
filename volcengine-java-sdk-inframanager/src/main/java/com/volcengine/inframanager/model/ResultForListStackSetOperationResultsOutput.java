@@ -30,6 +30,15 @@ import javax.validation.Valid;
 
 
 public class ResultForListStackSetOperationResultsOutput {
+  @SerializedName("DetectionID")
+  private String detectionID = null;
+
+  @SerializedName("DriftStatus")
+  private String driftStatus = null;
+
+  @SerializedName("DriftedStackResourceCount")
+  private Integer driftedStackResourceCount = null;
+
   @SerializedName("EndedTime")
   private String endedTime = null;
 
@@ -50,6 +59,60 @@ public class ResultForListStackSetOperationResultsOutput {
 
   @SerializedName("TargetRegion")
   private String targetRegion = null;
+
+  public ResultForListStackSetOperationResultsOutput detectionID(String detectionID) {
+    this.detectionID = detectionID;
+    return this;
+  }
+
+   /**
+   * Get detectionID
+   * @return detectionID
+  **/
+  @Schema(description = "")
+  public String getDetectionID() {
+    return detectionID;
+  }
+
+  public void setDetectionID(String detectionID) {
+    this.detectionID = detectionID;
+  }
+
+  public ResultForListStackSetOperationResultsOutput driftStatus(String driftStatus) {
+    this.driftStatus = driftStatus;
+    return this;
+  }
+
+   /**
+   * Get driftStatus
+   * @return driftStatus
+  **/
+  @Schema(description = "")
+  public String getDriftStatus() {
+    return driftStatus;
+  }
+
+  public void setDriftStatus(String driftStatus) {
+    this.driftStatus = driftStatus;
+  }
+
+  public ResultForListStackSetOperationResultsOutput driftedStackResourceCount(Integer driftedStackResourceCount) {
+    this.driftedStackResourceCount = driftedStackResourceCount;
+    return this;
+  }
+
+   /**
+   * Get driftedStackResourceCount
+   * @return driftedStackResourceCount
+  **/
+  @Schema(description = "")
+  public Integer getDriftedStackResourceCount() {
+    return driftedStackResourceCount;
+  }
+
+  public void setDriftedStackResourceCount(Integer driftedStackResourceCount) {
+    this.driftedStackResourceCount = driftedStackResourceCount;
+  }
 
   public ResultForListStackSetOperationResultsOutput endedTime(String endedTime) {
     this.endedTime = endedTime;
@@ -187,7 +250,10 @@ public class ResultForListStackSetOperationResultsOutput {
       return false;
     }
     ResultForListStackSetOperationResultsOutput resultForListStackSetOperationResultsOutput = (ResultForListStackSetOperationResultsOutput) o;
-    return Objects.equals(this.endedTime, resultForListStackSetOperationResultsOutput.endedTime) &&
+    return Objects.equals(this.detectionID, resultForListStackSetOperationResultsOutput.detectionID) &&
+        Objects.equals(this.driftStatus, resultForListStackSetOperationResultsOutput.driftStatus) &&
+        Objects.equals(this.driftedStackResourceCount, resultForListStackSetOperationResultsOutput.driftedStackResourceCount) &&
+        Objects.equals(this.endedTime, resultForListStackSetOperationResultsOutput.endedTime) &&
         Objects.equals(this.stackInstanceID, resultForListStackSetOperationResultsOutput.stackInstanceID) &&
         Objects.equals(this.startedTime, resultForListStackSetOperationResultsOutput.startedTime) &&
         Objects.equals(this.status, resultForListStackSetOperationResultsOutput.status) &&
@@ -198,7 +264,7 @@ public class ResultForListStackSetOperationResultsOutput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(endedTime, stackInstanceID, startedTime, status, statusReason, targetAccountID, targetRegion);
+    return Objects.hash(detectionID, driftStatus, driftedStackResourceCount, endedTime, stackInstanceID, startedTime, status, statusReason, targetAccountID, targetRegion);
   }
 
 
@@ -207,6 +273,9 @@ public class ResultForListStackSetOperationResultsOutput {
     StringBuilder sb = new StringBuilder();
     sb.append("class ResultForListStackSetOperationResultsOutput {\n");
     
+    sb.append("    detectionID: ").append(toIndentedString(detectionID)).append("\n");
+    sb.append("    driftStatus: ").append(toIndentedString(driftStatus)).append("\n");
+    sb.append("    driftedStackResourceCount: ").append(toIndentedString(driftedStackResourceCount)).append("\n");
     sb.append("    endedTime: ").append(toIndentedString(endedTime)).append("\n");
     sb.append("    stackInstanceID: ").append(toIndentedString(stackInstanceID)).append("\n");
     sb.append("    startedTime: ").append(toIndentedString(startedTime)).append("\n");

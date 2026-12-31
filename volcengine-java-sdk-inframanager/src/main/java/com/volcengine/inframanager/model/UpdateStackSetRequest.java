@@ -133,6 +133,9 @@ public class UpdateStackSetRequest {
   @SerializedName("TemplateVersion")
   private Long templateVersion = null;
 
+  @SerializedName("UsePreviousVariables")
+  private Boolean usePreviousVariables = null;
+
   @SerializedName("Variables")
   private List<VariableForUpdateStackSetInput> variables = null;
 
@@ -413,6 +416,24 @@ public class UpdateStackSetRequest {
     this.templateVersion = templateVersion;
   }
 
+  public UpdateStackSetRequest usePreviousVariables(Boolean usePreviousVariables) {
+    this.usePreviousVariables = usePreviousVariables;
+    return this;
+  }
+
+   /**
+   * Get usePreviousVariables
+   * @return usePreviousVariables
+  **/
+  @Schema(description = "")
+  public Boolean isUsePreviousVariables() {
+    return usePreviousVariables;
+  }
+
+  public void setUsePreviousVariables(Boolean usePreviousVariables) {
+    this.usePreviousVariables = usePreviousVariables;
+  }
+
   public UpdateStackSetRequest variables(List<VariableForUpdateStackSetInput> variables) {
     this.variables = variables;
     return this;
@@ -465,12 +486,13 @@ public class UpdateStackSetRequest {
         Objects.equals(this.templatePath, updateStackSetRequest.templatePath) &&
         Objects.equals(this.templateURL, updateStackSetRequest.templateURL) &&
         Objects.equals(this.templateVersion, updateStackSetRequest.templateVersion) &&
+        Objects.equals(this.usePreviousVariables, updateStackSetRequest.usePreviousVariables) &&
         Objects.equals(this.variables, updateStackSetRequest.variables);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(administrationRoleName, autoDeployment, description, engineVersion, executionRoleName, moduleID, moduleVersion, operationPreferences, parallelism, sourceStackTRN, stackSetID, templateID, templatePath, templateURL, templateVersion, variables);
+    return Objects.hash(administrationRoleName, autoDeployment, description, engineVersion, executionRoleName, moduleID, moduleVersion, operationPreferences, parallelism, sourceStackTRN, stackSetID, templateID, templatePath, templateURL, templateVersion, usePreviousVariables, variables);
   }
 
 
@@ -494,6 +516,7 @@ public class UpdateStackSetRequest {
     sb.append("    templatePath: ").append(toIndentedString(templatePath)).append("\n");
     sb.append("    templateURL: ").append(toIndentedString(templateURL)).append("\n");
     sb.append("    templateVersion: ").append(toIndentedString(templateVersion)).append("\n");
+    sb.append("    usePreviousVariables: ").append(toIndentedString(usePreviousVariables)).append("\n");
     sb.append("    variables: ").append(toIndentedString(variables)).append("\n");
     sb.append("}");
     return sb.toString();

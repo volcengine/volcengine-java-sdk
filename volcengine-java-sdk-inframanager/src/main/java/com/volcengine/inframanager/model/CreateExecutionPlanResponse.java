@@ -33,6 +33,9 @@ public class CreateExecutionPlanResponse extends com.volcengine.model.AbstractRe
   @SerializedName("ExecutionPlanID")
   private String executionPlanID = null;
 
+  @SerializedName("Mode")
+  private String mode = null;
+
   @SerializedName("StackID")
   private String stackID = null;
 
@@ -55,6 +58,24 @@ public class CreateExecutionPlanResponse extends com.volcengine.model.AbstractRe
 
   public void setExecutionPlanID(String executionPlanID) {
     this.executionPlanID = executionPlanID;
+  }
+
+  public CreateExecutionPlanResponse mode(String mode) {
+    this.mode = mode;
+    return this;
+  }
+
+   /**
+   * Get mode
+   * @return mode
+  **/
+  @Schema(description = "")
+  public String getMode() {
+    return mode;
+  }
+
+  public void setMode(String mode) {
+    this.mode = mode;
   }
 
   public CreateExecutionPlanResponse stackID(String stackID) {
@@ -104,13 +125,14 @@ public class CreateExecutionPlanResponse extends com.volcengine.model.AbstractRe
     }
     CreateExecutionPlanResponse createExecutionPlanResponse = (CreateExecutionPlanResponse) o;
     return Objects.equals(this.executionPlanID, createExecutionPlanResponse.executionPlanID) &&
+        Objects.equals(this.mode, createExecutionPlanResponse.mode) &&
         Objects.equals(this.stackID, createExecutionPlanResponse.stackID) &&
         Objects.equals(this.status, createExecutionPlanResponse.status);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(executionPlanID, stackID, status);
+    return Objects.hash(executionPlanID, mode, stackID, status);
   }
 
 
@@ -120,6 +142,7 @@ public class CreateExecutionPlanResponse extends com.volcengine.model.AbstractRe
     sb.append("class CreateExecutionPlanResponse {\n");
     
     sb.append("    executionPlanID: ").append(toIndentedString(executionPlanID)).append("\n");
+    sb.append("    mode: ").append(toIndentedString(mode)).append("\n");
     sb.append("    stackID: ").append(toIndentedString(stackID)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("}");

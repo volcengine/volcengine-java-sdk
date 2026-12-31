@@ -128,6 +128,9 @@ public class UpdateStackRequest {
   @SerializedName("TimeoutInMinutes")
   private Integer timeoutInMinutes = null;
 
+  @SerializedName("UsePreviousVariables")
+  private Boolean usePreviousVariables = null;
+
   @SerializedName("Variables")
   private List<VariableForUpdateStackInput> variables = null;
 
@@ -390,6 +393,24 @@ public class UpdateStackRequest {
     this.timeoutInMinutes = timeoutInMinutes;
   }
 
+  public UpdateStackRequest usePreviousVariables(Boolean usePreviousVariables) {
+    this.usePreviousVariables = usePreviousVariables;
+    return this;
+  }
+
+   /**
+   * Get usePreviousVariables
+   * @return usePreviousVariables
+  **/
+  @Schema(description = "")
+  public Boolean isUsePreviousVariables() {
+    return usePreviousVariables;
+  }
+
+  public void setUsePreviousVariables(Boolean usePreviousVariables) {
+    this.usePreviousVariables = usePreviousVariables;
+  }
+
   public UpdateStackRequest variables(List<VariableForUpdateStackInput> variables) {
     this.variables = variables;
     return this;
@@ -441,12 +462,13 @@ public class UpdateStackRequest {
         Objects.equals(this.templateURL, updateStackRequest.templateURL) &&
         Objects.equals(this.templateVersion, updateStackRequest.templateVersion) &&
         Objects.equals(this.timeoutInMinutes, updateStackRequest.timeoutInMinutes) &&
+        Objects.equals(this.usePreviousVariables, updateStackRequest.usePreviousVariables) &&
         Objects.equals(this.variables, updateStackRequest.variables);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(deletionProtection, description, disableRollback, engineVersion, moduleID, moduleVersion, parallelism, roleName, stackID, templateID, templatePath, templateURL, templateVersion, timeoutInMinutes, variables);
+    return Objects.hash(deletionProtection, description, disableRollback, engineVersion, moduleID, moduleVersion, parallelism, roleName, stackID, templateID, templatePath, templateURL, templateVersion, timeoutInMinutes, usePreviousVariables, variables);
   }
 
 
@@ -469,6 +491,7 @@ public class UpdateStackRequest {
     sb.append("    templateURL: ").append(toIndentedString(templateURL)).append("\n");
     sb.append("    templateVersion: ").append(toIndentedString(templateVersion)).append("\n");
     sb.append("    timeoutInMinutes: ").append(toIndentedString(timeoutInMinutes)).append("\n");
+    sb.append("    usePreviousVariables: ").append(toIndentedString(usePreviousVariables)).append("\n");
     sb.append("    variables: ").append(toIndentedString(variables)).append("\n");
     sb.append("}");
     return sb.toString();

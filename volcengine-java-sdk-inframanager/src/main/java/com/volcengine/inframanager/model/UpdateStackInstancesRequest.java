@@ -56,6 +56,9 @@ public class UpdateStackInstancesRequest {
   @SerializedName("TimeoutInMinutes")
   private Integer timeoutInMinutes = null;
 
+  @SerializedName("UsePreviousVariables")
+  private Boolean usePreviousVariables = null;
+
   @SerializedName("VariableOverrides")
   private List<VariableOverrideForUpdateStackInstancesInput> variableOverrides = null;
 
@@ -206,6 +209,24 @@ public class UpdateStackInstancesRequest {
     this.timeoutInMinutes = timeoutInMinutes;
   }
 
+  public UpdateStackInstancesRequest usePreviousVariables(Boolean usePreviousVariables) {
+    this.usePreviousVariables = usePreviousVariables;
+    return this;
+  }
+
+   /**
+   * Get usePreviousVariables
+   * @return usePreviousVariables
+  **/
+  @Schema(description = "")
+  public Boolean isUsePreviousVariables() {
+    return usePreviousVariables;
+  }
+
+  public void setUsePreviousVariables(Boolean usePreviousVariables) {
+    this.usePreviousVariables = usePreviousVariables;
+  }
+
   public UpdateStackInstancesRequest variableOverrides(List<VariableOverrideForUpdateStackInstancesInput> variableOverrides) {
     this.variableOverrides = variableOverrides;
     return this;
@@ -250,12 +271,13 @@ public class UpdateStackInstancesRequest {
         Objects.equals(this.regions, updateStackInstancesRequest.regions) &&
         Objects.equals(this.stackSetID, updateStackInstancesRequest.stackSetID) &&
         Objects.equals(this.timeoutInMinutes, updateStackInstancesRequest.timeoutInMinutes) &&
+        Objects.equals(this.usePreviousVariables, updateStackInstancesRequest.usePreviousVariables) &&
         Objects.equals(this.variableOverrides, updateStackInstancesRequest.variableOverrides);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(accountIDs, deploymentTargets, disableRollback, operationPreferences, regions, stackSetID, timeoutInMinutes, variableOverrides);
+    return Objects.hash(accountIDs, deploymentTargets, disableRollback, operationPreferences, regions, stackSetID, timeoutInMinutes, usePreviousVariables, variableOverrides);
   }
 
 
@@ -271,6 +293,7 @@ public class UpdateStackInstancesRequest {
     sb.append("    regions: ").append(toIndentedString(regions)).append("\n");
     sb.append("    stackSetID: ").append(toIndentedString(stackSetID)).append("\n");
     sb.append("    timeoutInMinutes: ").append(toIndentedString(timeoutInMinutes)).append("\n");
+    sb.append("    usePreviousVariables: ").append(toIndentedString(usePreviousVariables)).append("\n");
     sb.append("    variableOverrides: ").append(toIndentedString(variableOverrides)).append("\n");
     sb.append("}");
     return sb.toString();
