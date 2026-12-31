@@ -996,6 +996,14 @@ public class DefaultEndpointProvider implements EndpointResolver {
                 ENDPOINT,
                 createRegionEndpointMap()
         ));
+        // --------------------------- agentkit ---------------------------
+        DEFAULT_ENDPOINT_MAP.put("agentkit", new ServiceEndpointInfo(
+                "agentkit",
+                false,
+                "",
+                ENDPOINT,
+                createRegionEndpointMap()
+        ));
     }
 
     // 创建区域端点映射的辅助方法
